@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "t-shirts",
+    "name": "T-Shirts & Polos",
+    "description": "Crew necks, oversized cotton tees, and piqué knit polos packed for retail counters.",
+    "icon": "tshirt"
+  },
+  {
+    "slug": "shirts",
+    "name": "Shirts",
+    "description": "Everyday casual, linen-blend, and formal woven shirts supplied in assorted size sets.",
+    "icon": "shirt"
+  },
+  {
+    "slug": "denim-trousers",
+    "name": "Denim & Trousers",
+    "description": "Stretch denim, twill chinos, and cargo joggers bundled in waist-ratio lots.",
+    "icon": "trouser"
+  },
+  {
+    "slug": "hoodies-fleece",
+    "name": "Hoodies & Fleece",
+    "description": "Pullover hoodies, crewneck sweatshirts, and seasonal fleece outerwear.",
+    "icon": "hoodie"
+  },
+  {
+    "slug": "ethnic-kurtas",
+    "name": "Kurtas & Ethnic",
+    "description": "Cotton and festive-blend kurtas prepared in color-wise wholesale bundles.",
+    "icon": "kurta"
+  }
+]

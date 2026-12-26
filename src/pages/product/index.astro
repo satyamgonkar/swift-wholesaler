@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProductDetailLive from '@/components/ProductDetailLive';
+import defaultSite from '@/data/site.json';
+import defaultCategories from '@/data/categories.json';
+import defaultProducts from '@/data/products.json';
+import type { Category, Product, SiteConfig } from '@/lib/types';
+
+const site = defaultSite as SiteConfig;
+const categories = defaultCategories as Category[];
+const products = defaultProducts as Product[];
+---
+
+<BaseLayout
+  title={`Product Preview | ${site.brandName}`}
+  description="Dynamic preview page for newly uploaded admin products."
+  canonicalPath="/product/"
+  noindex={true}
+>
+  <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+    <ProductDetailLive
+      client:load
+      initialProduct={null}
+      initialProducts={products}
+      initialCategories={categories}
+      initialSite={site}
+    />
+  </section>
+</BaseLayout>

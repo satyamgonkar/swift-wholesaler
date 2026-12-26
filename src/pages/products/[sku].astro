@@ -1,0 +1,61 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProductDetailLive from '@/components/ProductDetailLive';
+import defaultSite from '@/data/site.json';
+import defaultCategories from '@/data/categories.json';
+import defaultProducts from '@/data/products.json';
+import { formatInr, formatMoq, hasValidMoq, hasValidPrice, slugifySku } from '@/lib/filter';
+import { buildBreadcrumbJsonLd, buildProductJsonLd } from '@/lib/seo';
+import type { Category, Product, SiteConfig } from '@/lib/types';
+
+export function getStaticPaths() {
+  const products = defaultProducts as Product[];
+  return products.map((product) => ({
+    params: { sku: slugifySku(product.sku) },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const site = defaultSite as SiteConfig;
+const categories = defaultCategories as Category[];
+const products = defaultProducts as Product[];
+const category = categories.find((c) => c.slug === product.category);
+
+const metaParts = [
+  `${product.name} (${product.sku})`,
+  hasValidPrice(product.priceInr) ? `Rate: ${formatInr(product.priceInr)}/${product.priceUnit || 'pc'}` : 'Wholesale rate on WhatsApp',
+  hasValidMoq(product.moq) ? `MOQ: ${formatMoq(product.moq, product.moqUnit)}` : 'MOQ on inquiry',
+];
+
+const jsonLd = [
+  buildProductJsonLd(site, product, category),
+  buildBreadcrumbJsonLd(site, [
+    { name: 'Home', path: '/' },
+    { name: category?.name ?? product.category, path: `/?category=${encodeURIComponent(product.category)}#categories` },
+    { name: product.name, path: `/products/${slugifySku(product.sku)}/` },
+  ]),
+];
+---
+
+<BaseLayout
+  title={`${product.name} (${product.sku}) — Wholesale`}
+  description={`${metaParts.join(' · ')}. Enquire directly with ${site.brandName} on WhatsApp.`}
+  canonicalPath={`/products/${slugifySku(product.sku)}/`}
+  jsonLd={jsonLd}
+>
+  <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+    <ProductDetailLive
+      client:load
+      initialProduct={product}
+      initialProducts={products}
+      initialCategories={categories}
+      initialSite={site}
+      skuParam={product.sku}
+    />
+  </section>
+</BaseLayout>

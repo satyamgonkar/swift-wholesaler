@@ -1,0 +1,143 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import defaultSite from '@/data/site.json';
+import { buildGeneralWhatsappUrl } from '@/lib/whatsapp';
+import { buildBreadcrumbJsonLd, buildOrganizationJsonLd } from '@/lib/seo';
+import type { SiteConfig } from '@/lib/types';
+
+const site = defaultSite as SiteConfig;
+const whatsappUrl = buildGeneralWhatsappUrl(site);
+
+const faqs = [
+  {
+    q: 'Why is there no shopping cart or online payment gateway?',
+    a: 'Wholesale garment orders depend on live stock, color/size ratio availability, and transport charges. Connecting directly on WhatsApp ensures you receive an accurate quote before confirming any order.',
+  },
+  {
+    q: 'How do MOQ and bulk rates work?',
+    a: 'Each product lists its minimum order quantity (MOQ) and wholesale rate in ₹/INR per piece or set once published by the admin. Larger bale or carton orders can be discussed directly on WhatsApp.',
+  },
+  {
+    q: 'Do buyers need to create an account?',
+    a: 'No. Retailers and business buyers can browse every category, search SKUs, check pack specs, and message the wholesaler without signing up.',
+  },
+  {
+    q: 'How are product listings kept up to date?',
+    a: 'Product photos, minimum order quantities, and wholesale ₹/INR prices are managed exclusively by our verified wholesale desk and published straight to this catalog.',
+  },
+];
+
+const jsonLd = [
+  buildOrganizationJsonLd(site),
+  buildBreadcrumbJsonLd(site, [
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title={`About ${site.brandName} — B2B Wholesale Details`}
+  description={`Learn how to order bulk apparel directly from ${site.brandName} over WhatsApp with transparent MOQ and INR rates.`}
+  canonicalPath="/about/"
+  jsonLd={jsonLd}
+>
+  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <span class="inline-flex rounded-full border border-line bg-surface px-3 py-1 text-[11px] font-bold tracking-[0.12em] text-brand uppercase">
+      About &amp; Trade Desk
+    </span>
+    <h1 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-5xl">
+      Built for fast, direct B2B garment buying.
+    </h1>
+    <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+      {site.brandName} connects retail shops and bulk buyers straight to the wholesale desk. Browse categories, verify MOQ and ₹/INR rates, and send a pre-filled WhatsApp inquiry in one tap.
+    </p>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <div class="rounded-2xl border border-line bg-surface p-6">
+        <h2 class="font-display text-lg font-bold text-ink">Business Details</h2>
+        <p class="mt-1 text-xs text-ink-subtle">
+          Update business details in <code class="font-mono">src/data/site.json</code> or from the verified Admin panel.
+        </p>
+        <dl class="mt-5 divide-y divide-line text-sm">
+          <div class="py-3">
+            <dt class="text-xs font-semibold tracking-wider text-ink-subtle uppercase">Business Name</dt>
+            <dd class="mt-1 font-medium text-ink">{site.legalName}</dd>
+          </div>
+          <div class="py-3">
+            <dt class="text-xs font-semibold tracking-wider text-ink-subtle uppercase">Address</dt>
+            <dd class="mt-1 text-ink">{site.address}</dd>
+          </div>
+          <div class="py-3">
+            <dt class="text-xs font-semibold tracking-wider text-ink-subtle uppercase">Hours</dt>
+            <dd class="mt-1 text-ink">{site.businessHours}</dd>
+          </div>
+          <div class="py-3">
+            <dt class="text-xs font-semibold tracking-wider text-ink-subtle uppercase">Phone / WhatsApp</dt>
+            <dd class="mt-1 font-mono text-xs font-semibold text-ink">{site.phoneDisplay}</dd>
+          </div>
+          <div class="py-3">
+            <dt class="text-xs font-semibold tracking-wider text-ink-subtle uppercase">GSTIN</dt>
+            <dd class="mt-1 font-mono text-xs text-ink">{site.gstin}</dd>
+          </div>
+          <div class="py-3">
+            <dt class="text-xs font-semibold tracking-wider text-ink-subtle uppercase">Email</dt>
+            <dd class="mt-1 text-ink">
+              <a href={`mailto:${site.email}`} class="hover:text-brand hover:underline">{site.email}</a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="flex flex-col justify-between gap-6 rounded-2xl border border-line bg-surface p-6">
+        <div>
+          <h2 class="font-display text-lg font-bold text-ink">Direct Ordering Policy</h2>
+          <ul class="mt-4 space-y-3 text-sm text-ink-muted">
+            <li class="flex gap-2.5">
+              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"></span>
+              <span>Wholesale B2B catalog only — no cart, checkout, or online card/UPI collection on the website.</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"></span>
+              <span>All listed rates are in Indian Rupees (₹/INR) and confirmed with latest lot availability on WhatsApp.</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"></span>
+              <span>Product photos, MOQ, and prices are published only after verification by our wholesale team.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-2.5 sm:flex-row">
+          {whatsappUrl && (
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-11 flex-1 items-center justify-center rounded-xl bg-whatsapp px-5 text-sm font-bold text-white hover:bg-whatsapp-hover"
+            >
+              Chat on WhatsApp
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12">
+      <h2 class="font-display text-2xl font-extrabold tracking-tight text-ink">
+        Frequently Asked Questions
+      </h2>
+      <div class="mt-5 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+        {faqs.map((faq) => (
+          <details class="group p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-bold text-ink">
+              {faq.q}
+              <span class="shrink-0 text-ink-subtle transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

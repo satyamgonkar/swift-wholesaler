@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import defaultSite from '@/data/site.json';
+import { buildGeneralWhatsappUrl } from '@/lib/whatsapp';
+import type { SiteConfig } from '@/lib/types';
+
+const site = defaultSite as SiteConfig;
+const whatsappUrl = buildGeneralWhatsappUrl(site);
+---
+
+<BaseLayout title={`Page Not Found | ${site.brandName}`} noindex={true} canonicalPath="/404/">
+  <section class="mx-auto max-w-2xl px-4 py-24 text-center sm:px-6">
+    <p class="font-mono text-sm font-bold tracking-widest text-brand uppercase">404</p>
+    <h1 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+      Page not found
+    </h1>
+    <p class="mt-3 text-sm text-ink-muted sm:text-base">
+      The wholesale item or page you requested could not be found. Browse the full catalog or reach us directly on WhatsApp.
+    </p>
+    <div class="mt-7 flex flex-wrap justify-center gap-3">
+      <a
+        href="/"
+        class="inline-flex h-11 items-center rounded-xl bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-hover"
+      >
+        Browse Catalog
+      </a>
+      {whatsappUrl && (
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-11 items-center rounded-xl bg-whatsapp px-5 text-sm font-semibold text-white hover:bg-whatsapp-hover"
+        >
+          WhatsApp Us
+        </a>
+      )}
+    </div>
+  </section>
+</BaseLayout>

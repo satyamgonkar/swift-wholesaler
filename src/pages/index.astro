@@ -1,0 +1,170 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SearchAndFilter from '@/components/SearchAndFilter';
+import defaultSite from '@/data/site.json';
+import defaultCategories from '@/data/categories.json';
+import defaultProducts from '@/data/products.json';
+import { buildCatalogItemListJsonLd, buildOrganizationJsonLd, buildWebSiteJsonLd } from '@/lib/seo';
+import { buildGeneralWhatsappUrl } from '@/lib/whatsapp';
+import type { Category, Product, SiteConfig } from '@/lib/types';
+
+const site = defaultSite as SiteConfig;
+const categories = defaultCategories as Category[];
+const products = defaultProducts as Product[];
+const whatsappUrl = buildGeneralWhatsappUrl(site);
+
+const jsonLd = [
+  buildOrganizationJsonLd(site),
+  buildWebSiteJsonLd(site),
+  buildCatalogItemListJsonLd(site, products),
+];
+---
+
+<BaseLayout
+  title={`${site.brandName} — Wholesale Apparel Catalog, MOQ & Bulk INR Rates`}
+  description={site.description}
+  canonicalPath="/"
+  jsonLd={jsonLd}
+>
+  <!-- Editorial Hero (zero fake images — pure B2B trade hierarchy) -->
+  <section class="border-b border-line bg-surface">
+    <div class="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:py-16">
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-3 py-1 text-[11px] font-bold tracking-[0.12em] text-brand uppercase">
+          <span class="h-1.5 w-1.5 rounded-full bg-whatsapp" aria-hidden="true"></span>
+          Direct B2B Apparel Supply
+        </div>
+
+        <h1 class="mt-4 font-display text-3xl leading-[1.08] font-extrabold tracking-tight text-ink sm:text-5xl">
+          Wholesale garments with clear MOQ, bulk ₹ rates &amp; instant WhatsApp ordering.
+        </h1>
+
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+          Browse multi-category clothing lots, search by product name or SKU, inspect pack specs, and connect directly with the wholesaler — no buyer account, cart, or checkout needed.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href="#categories"
+            class="inline-flex h-12 items-center gap-2 rounded-xl bg-brand px-6 text-sm font-bold text-white shadow-xs transition-colors hover:bg-brand-hover"
+          >
+            Browse Catalog
+            <svg viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                d="M10 3a.75.75 0 0 1 .75.75v10.638l3.96-4.158a.75.75 0 1 1 1.08 1.04l-5.25 5.5a.75.75 0 0 1-1.08 0l-5.25-5.5a.75.75 0 1 1 1.08-1.04l3.96 4.158V3.75A.75.75 0 0 1 10 3Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </a>
+
+          {whatsappUrl && (
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-12 items-center gap-2 rounded-xl bg-whatsapp px-6 text-sm font-bold text-white shadow-xs transition-colors hover:bg-whatsapp-hover"
+            >
+              WhatsApp Inquiry
+            </a>
+          )}
+        </div>
+      </div>
+
+      <!-- Structured Wholesale Trade Overview Panel -->
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl border border-line bg-canvas p-5 sm:p-6">
+          <div class="flex items-center justify-between border-b border-line pb-3.5">
+            <span class="font-display text-sm font-bold text-ink">Catalog Overview</span>
+            <span class="rounded-full border border-line bg-surface px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink-muted">
+              INR (₹)
+            </span>
+          </div>
+
+          <div class="mt-4 grid grid-cols-2 gap-3">
+            <div class="rounded-xl border border-line bg-surface p-3.5">
+              <span class="text-[11px] font-semibold tracking-wider text-ink-subtle uppercase">
+                Categories
+              </span>
+              <p class="mt-1 font-mono text-2xl font-bold text-ink tabular-nums">
+                {categories.length}
+              </p>
+            </div>
+            <div class="rounded-xl border border-line bg-surface p-3.5">
+              <span class="text-[11px] font-semibold tracking-wider text-ink-subtle uppercase">
+                Catalog Slots
+              </span>
+              <p class="mt-1 font-mono text-2xl font-bold text-ink tabular-nums">
+                {products.length}
+              </p>
+            </div>
+          </div>
+
+          <ol class="mt-5 space-y-3 border-t border-line pt-4">
+            <li class="flex items-start gap-3">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand font-mono text-[11px] font-bold text-white">
+                1
+              </span>
+              <div>
+                <p class="text-sm font-semibold text-ink">Find items &amp; check MOQ</p>
+                <p class="text-xs text-ink-muted">Filter categories, switch to Rate List, or search SKUs instantly.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand font-mono text-[11px] font-bold text-white">
+                2
+              </span>
+              <div>
+                <p class="text-sm font-semibold text-ink">Tap WhatsApp on any product</p>
+                <p class="text-xs text-ink-muted">Opens a pre-filled message with product name, SKU, MOQ &amp; rate.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-whatsapp font-mono text-[11px] font-bold text-white">
+                3
+              </span>
+              <div>
+                <p class="text-sm font-semibold text-ink">Confirm lot &amp; dispatch directly</p>
+                <p class="text-xs text-ink-muted">Zero middlemen, zero payment gateway, direct retailer support.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Catalog (pre-rendered at build time + synced with Admin browser uploads) -->
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+    <SearchAndFilter
+      client:load
+      initialProducts={products}
+      initialCategories={categories}
+      initialSite={site}
+    />
+  </section>
+
+  <!-- Direct Wholesale Strip -->
+  <section class="mx-auto max-w-7xl px-4 pt-2 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-start justify-between gap-5 rounded-2xl border border-brand/15 bg-brand px-6 py-8 text-white sm:flex-row sm:items-center sm:px-8">
+      <div>
+        <h2 class="font-display text-2xl font-extrabold tracking-tight">
+          Need bulk custom sizing or full-bale quotes?
+        </h2>
+        <p class="mt-1.5 max-w-xl text-sm text-white/80">
+          Message your required SKUs, size ratios, and delivery city on WhatsApp for direct wholesale dispatch quotes.
+        </p>
+      </div>
+      {whatsappUrl && (
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-12 shrink-0 items-center gap-2 rounded-xl bg-whatsapp px-6 text-sm font-bold text-white transition-colors hover:bg-whatsapp-hover"
+        >
+          Message on WhatsApp
+        </a>
+      )}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,126 @@
+---
+import { formatInr, formatMoq, getProductDetailHref, hasValidMoq, hasValidPrice, isSafeImageSrc } from '@/lib/filter';
+import { buildProductWhatsappUrl } from '@/lib/whatsapp';
+import { GarmentSilhouette, resolveCategoryIcon } from '@/components/GarmentSilhouette';
+import type { Category, Product, SiteConfig } from '@/lib/types';
+
+interface Props {
+  product: Product;
+  category?: Category;
+  site: SiteConfig;
+}
+
+const { product, category, site } = Astro.props;
+const detailHref = getProductDetailHref(product);
+const whatsappUrl = buildProductWhatsappUrl(product, site);
+const hasPhoto = isSafeImageSrc(product.image);
+const hasPrice = hasValidPrice(product.priceInr);
+const hasMoq = hasValidMoq(product.moq);
+const icon = category?.icon ?? resolveCategoryIcon(product.category);
+---
+
+<article class="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[0_10px_28px_-14px_rgba(20,24,31,0.18)]">
+  <a href={detailHref} class="relative block aspect-[4/5] w-full overflow-hidden border-b border-line bg-surface-muted">
+    {hasPhoto ? (
+      <img
+        src={product.image}
+        alt={product.name}
+        width="640"
+        height="800"
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+      />
+    ) : (
+      <GarmentSilhouette icon={icon} label="Photo pending" />
+    )}
+
+    <span class="absolute top-3 left-3 rounded-md border border-line bg-surface/95 px-2 py-0.5 font-mono text-[11px] font-semibold tracking-tight text-ink shadow-xs">
+      {product.sku}
+    </span>
+  </a>
+
+  <div class="flex flex-1 flex-col p-4">
+    <div class="flex items-center justify-between gap-2 text-[11px] font-semibold tracking-wider text-ink-subtle uppercase">
+      <span class="truncate">{category?.name ?? product.category}</span>
+      {product.sizes && (
+        <span class="shrink-0 font-mono text-[10px] font-medium text-ink-muted normal-case">
+          {product.sizes}
+        </span>
+      )}
+    </div>
+
+    <h3 class="mt-1.5 font-display text-[15px] leading-snug font-bold text-ink group-hover:text-brand">
+      <a href={detailHref} class="line-clamp-2">
+        {product.name}
+      </a>
+    </h3>
+
+    {product.packDetails && (
+      <p class="mt-1 line-clamp-1 text-xs text-ink-muted">
+        {product.packDetails}
+      </p>
+    )}
+
+    <div class="mt-4 grid grid-cols-2 gap-2 rounded-lg border border-line bg-canvas p-2.5">
+      <div>
+        <span class="block text-[10px] font-semibold tracking-wider text-ink-subtle uppercase">
+          Rate (INR)
+        </span>
+        {hasPrice ? (
+          <span class="mt-0.5 block font-mono text-[15px] font-semibold text-ink tabular-nums">
+            {formatInr(product.priceInr)}
+            <span class="font-sans text-[11px] font-normal text-ink-muted">
+              /{product.priceUnit || 'pc'}
+            </span>
+          </span>
+        ) : (
+          <span class="mt-0.5 block text-xs font-semibold text-ink-muted">
+            On WhatsApp
+          </span>
+        )}
+      </div>
+
+      <div class="border-l border-line pl-2.5">
+        <span class="block text-[10px] font-semibold tracking-wider text-ink-subtle uppercase">
+          MOQ
+        </span>
+        {hasMoq ? (
+          <span class="mt-0.5 inline-flex items-center rounded bg-moq-bg px-1.5 py-0.5 font-mono text-xs font-semibold text-moq-ink tabular-nums border border-moq-border">
+            {formatMoq(product.moq, product.moqUnit)}
+          </span>
+        ) : (
+          <span class="mt-0.5 block text-xs font-semibold text-ink-muted">
+            On inquiry
+          </span>
+        )}
+      </div>
+    </div>
+
+    <div class="mt-3.5 flex items-center gap-2 pt-0.5">
+      {whatsappUrl ? (
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-whatsapp px-3 text-xs font-semibold text-white transition-colors hover:bg-whatsapp-hover"
+        >
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0 fill-current" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.21c-.24.68-1.41 1.3-1.94 1.38-.5.07-1.12.1-1.81-.11-.42-.13-.95-.31-1.64-.61-2.88-1.24-4.76-4.15-4.9-4.34-.14-.19-1.17-1.56-1.17-2.98 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36h.55c.17 0 .41-.07.64.49.24.57.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.67.79 1.96.93.29.14.48.22.55.34.07.12.07.7-.17 1.38Z" />
+          </svg>
+          WhatsApp
+        </a>
+      ) : (
+        <span class="inline-flex h-10 flex-1 items-center justify-center rounded-lg bg-surface-muted px-3 text-xs font-medium text-ink-subtle">
+          Set WhatsApp #
+        </span>
+      )}
+      <a
+        href={detailHref}
+        class="inline-flex h-10 items-center justify-center rounded-lg border border-line bg-surface px-3 text-xs font-semibold text-ink transition-colors hover:border-line-strong hover:bg-surface-muted"
+      >
+        Details
+      </a>
+    </div>
+  </div>
+</article>

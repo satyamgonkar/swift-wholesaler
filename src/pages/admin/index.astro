@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AdminPanel from '@/components/AdminPanel';
+import defaultSite from '@/data/site.json';
+import type { SiteConfig } from '@/lib/types';
+
+const site = defaultSite as SiteConfig;
+---
+
+<BaseLayout
+  title={`Admin Login | ${site.brandName}`}
+  description="Verified admin sign-in for managing wholesale products, photos, MOQ, and INR prices."
+  canonicalPath="/admin/"
+  noindex={true}
+>
+  <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+    <AdminPanel client:load />
+  </section>
+</BaseLayout>
