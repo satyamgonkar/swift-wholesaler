@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS categories (
   name TEXT NOT NULL,
   description TEXT NOT NULL DEFAULT '',
   icon TEXT NOT NULL DEFAULT 'garment',
+  parent TEXT,
   sort_order INTEGER NOT NULL DEFAULT 0
 );
 

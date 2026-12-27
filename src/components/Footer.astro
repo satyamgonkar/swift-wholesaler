@@ -1,5 +1,4 @@
 ---
-import { buildGeneralWhatsappUrl } from '@/lib/whatsapp';
 import type { Category, SiteConfig } from '@/lib/types';
 
 interface Props {
@@ -8,16 +7,21 @@ interface Props {
 }
 
 const { site, categories } = Astro.props;
-const whatsappUrl = buildGeneralWhatsappUrl(site);
-const year = new Date().getFullYear();
+const mainCategories = categories.filter((c) => !c.parent);
+const year = new Intl.DateTimeFormat('en-IN', { year: 'numeric' }).format(new Date());
 ---
 
-<footer class="mt-16 border-t border-line bg-surface">
-  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+<footer class="mt-20 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]">
+  <div class="twill-rule h-[3px] w-full opacity-25" aria-hidden="true"></div>
+
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
     <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
       <div class="lg:col-span-2">
-        <a href="/" class="inline-flex items-center gap-2.5">
-          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-canvas">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        >
+          <span class="flex h-8 w-8 items-center justify-center rounded-sm bg-brand text-canvas">
             <svg viewBox="0 0 36 36" fill="none" class="h-5 w-5" aria-hidden="true">
               <path
                 d="M8.5 12.5C8.5 9.73858 10.7386 7.5 13.5 7.5H27.5V12.5H14C13.7239 12.5 13.5 12.7239 13.5 13C13.5 13.2761 13.7239 13.5 14 13.5H22.5C25.2614 13.5 27.5 15.7386 27.5 18.5V23.5C27.5 26.2614 25.2614 28.5 22.5 28.5H8.5V23.5H22C22.2761 23.5 22.5 23.2761 22.5 23C22.5 22.7239 22.2761 22.5 22 22.5H13.5C10.7386 22.5 8.5 20.2614 8.5 17.5V12.5Z"
@@ -26,37 +30,25 @@ const year = new Date().getFullYear();
               <circle cx="25.5" cy="9.5" r="2.75" fill="#22C55E" />
             </svg>
           </span>
-          <span class="font-display text-base font-extrabold tracking-tight text-ink">
+          <span translate="no" class="font-display text-base font-bold tracking-tight text-ink">
             {site.brandName}
           </span>
         </a>
         <p class="mt-3 max-w-md text-sm leading-relaxed text-ink-muted">
           {site.tagline}
         </p>
-        <div class="mt-5 flex flex-wrap items-center gap-3">
-          {whatsappUrl && (
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex h-10 items-center gap-2 rounded-lg bg-whatsapp px-4 text-sm font-semibold text-white transition-colors hover:bg-whatsapp-hover"
-            >
-              Connect on WhatsApp
-            </a>
-          )}
-        </div>
       </div>
 
       <div>
-        <h3 class="font-display text-xs font-bold tracking-[0.12em] text-ink-subtle uppercase">
+        <h3 class="font-mono text-[11px] font-semibold tracking-[0.14em] text-ink-subtle uppercase">
           Categories
         </h3>
         <ul class="mt-3.5 space-y-2.5 text-sm">
-          {categories.map((cat) => (
+          {mainCategories.map((cat) => (
             <li>
               <a
                 href={`/?category=${encodeURIComponent(cat.slug)}#categories`}
-                class="text-ink-muted transition-colors hover:text-brand"
+                class="text-ink-muted transition-colors duration-150 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
                 {cat.name}
               </a>
@@ -66,13 +58,13 @@ const year = new Date().getFullYear();
       </div>
 
       <div>
-        <h3 class="font-display text-xs font-bold tracking-[0.12em] text-ink-subtle uppercase">
+        <h3 class="font-mono text-[11px] font-semibold tracking-[0.14em] text-ink-subtle uppercase">
           Wholesale Desk
         </h3>
         <dl class="mt-3.5 space-y-2.5 text-sm text-ink-muted">
           <div>
             <dt class="sr-only">Location</dt>
-            <dd>{site.address}</dd>
+            <dd class="break-words">{site.address}</dd>
           </div>
           <div>
             <dt class="sr-only">Hours</dt>
@@ -80,12 +72,16 @@ const year = new Date().getFullYear();
           </div>
           <div>
             <dt class="sr-only">Phone</dt>
-            <dd class="font-mono text-xs">{site.phoneDisplay}</dd>
+            <dd translate="no" class="font-mono text-xs tabular-nums">{site.phoneDisplay}</dd>
           </div>
           <div>
             <dt class="sr-only">Email</dt>
             <dd>
-              <a href={`mailto:${site.email}`} class="hover:text-brand">
+              <a
+                href={`mailto:${site.email}`}
+                translate="no"
+                class="break-all transition-colors duration-150 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              >
                 {site.email}
               </a>
             </dd>
@@ -95,11 +91,19 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="mt-10 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 text-xs text-ink-subtle sm:flex-row sm:items-center">
-      <p>© {year} {site.brandName}. Wholesale catalog only — no online checkout or buyer login.</p>
-      <div class="flex items-center gap-4">
-        <a href="/about/" class="hover:text-ink">About &amp; Trade Terms</a>
-        <a href="/sitemap.xml" class="hover:text-ink">Sitemap</a>
-        <a href="/admin/" class="text-ink-subtle/75 hover:text-ink">Admin Login</a>
+      <p>
+        ©&nbsp;{year}&nbsp;<span translate="no">{site.brandName}</span>. Wholesale catalog only — no online checkout or buyer login.
+      </p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="/about/" class="transition-colors duration-150 hover:text-ink">
+          About &amp; Trade Terms
+        </a>
+        <a href="/sitemap.xml" class="transition-colors duration-150 hover:text-ink">
+          Sitemap
+        </a>
+        <a href="/admin/" class="text-ink-subtle/80 transition-colors duration-150 hover:text-ink">
+          Admin Login
+        </a>
       </div>
     </div>
   </div>

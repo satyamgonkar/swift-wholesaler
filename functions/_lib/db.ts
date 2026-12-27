@@ -3,6 +3,7 @@ export interface DbCategoryRow {
   name: string;
   description: string;
   icon: string;
+  parent: string | null;
   sort_order: number;
 }
 
@@ -77,6 +78,7 @@ export function mapCategoryRow(row: DbCategoryRow) {
     name: row.name,
     description: row.description,
     icon: row.icon || 'garment',
+    parent: row.parent ?? null,
   };
 }
 
@@ -122,7 +124,7 @@ export function mapSiteRow(row: DbSiteRow) {
 
 export async function fetchPublicCatalog(db: D1Database) {
   const [catRes, prodRes, siteRow] = await Promise.all([
-    db.prepare('SELECT slug, name, description, icon, sort_order FROM categories ORDER BY sort_order ASC, name ASC').all<DbCategoryRow>(),
+    db.prepare('SELECT slug, name, description, icon, parent, sort_order FROM categories ORDER BY sort_order ASC, name ASC').all<DbCategoryRow>(),
     db.prepare(
       `SELECT sku, slug, name, category, moq, moq_unit, price_inr, price_unit,
               image_id, image_path, pack_details, fabric, sizes, colors_json,

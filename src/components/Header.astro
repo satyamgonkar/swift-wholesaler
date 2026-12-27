@@ -1,5 +1,4 @@
 ---
-import { buildGeneralWhatsappUrl } from '@/lib/whatsapp';
 import type { SiteConfig } from '@/lib/types';
 
 interface Props {
@@ -8,20 +7,22 @@ interface Props {
 
 const { site } = Astro.props;
 const pathname = Astro.url.pathname;
-const whatsappUrl = buildGeneralWhatsappUrl(site);
 
 const navItems = [
-  { href: '/', label: 'Catalog', match: (p: string) => p === '/' },
-  { href: '/#categories', label: 'Categories', match: () => false },
-  { href: '/about/', label: 'About', match: (p: string) => p.startsWith('/about') },
+  { id: 'home', href: '/', label: 'Home', match: (p: string) => p === '/' },
+  { id: 'categories', href: '/#categories', label: 'Categories', match: () => false },
+  { id: 'about', href: '/about/', label: 'About', match: (p: string) => p.startsWith('/about') },
 ];
 ---
 
-<header class="sticky top-0 z-40 border-b border-line bg-surface/92 backdrop-blur-md">
+<header class="sticky top-0 z-40 border-b border-line bg-surface/94 pt-[env(safe-area-inset-top)] backdrop-blur-md">
   <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-    <a href="/" class="flex shrink-0 items-center gap-2.5 group">
-      <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-canvas shadow-xs transition-transform group-hover:scale-[1.03]">
-        <svg viewBox="0 0 36 36" fill="none" class="h-6 w-6" aria-hidden="true">
+    <a
+      href="/"
+      class="group flex min-w-0 shrink-0 items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+    >
+      <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-brand text-canvas transition-transform duration-200 group-hover:scale-[1.04]">
+        <svg viewBox="0 0 36 36" fill="none" class="h-5 w-5" aria-hidden="true">
           <path
             d="M8.5 12.5C8.5 9.73858 10.7386 7.5 13.5 7.5H27.5V12.5H14C13.7239 12.5 13.5 12.7239 13.5 13C13.5 13.2761 13.7239 13.5 14 13.5H22.5C25.2614 13.5 27.5 15.7386 27.5 18.5V23.5C27.5 26.2614 25.2614 28.5 22.5 28.5H8.5V23.5H22C22.2761 23.5 22.5 23.2761 22.5 23C22.5 22.7239 22.2761 22.5 22 22.5H13.5C10.7386 22.5 8.5 20.2614 8.5 17.5V12.5Z"
             fill="currentColor"
@@ -29,28 +30,39 @@ const navItems = [
           <circle cx="25.5" cy="9.5" r="2.75" fill="#22C55E" />
         </svg>
       </span>
-      <div class="flex flex-col leading-none">
-        <span class="font-display text-[15px] font-extrabold tracking-tight text-ink sm:text-base">
+      <div class="flex min-w-0 flex-col leading-none">
+        <span translate="no" class="truncate font-display text-[15px] font-bold tracking-tight text-ink">
           {site.brandName}
         </span>
-        <span class="mt-0.5 text-[10px] font-semibold tracking-[0.14em] text-ink-subtle uppercase">
-          B2B Apparel
+        <span class="mt-0.5 font-mono text-[10px] font-medium tracking-[0.14em] text-ochre uppercase">
+          B2B Apparel Ledger
         </span>
       </div>
     </a>
 
-    <nav aria-label="Main navigation" class="hidden items-center gap-1 md:flex">
+    <nav
+      id="desktop-nav-track"
+      aria-label="Main navigation"
+      class="relative hidden items-center rounded-full border border-line bg-canvas p-1 md:flex"
+    >
+      <span
+        id="nav-glide-pill"
+        aria-hidden="true"
+        class="pointer-events-none absolute top-1 bottom-1 left-0 rounded-full bg-brand shadow-xs transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        style="width: 0px; transform: translateX(0px); opacity: 0;"
+      ></span>
+
       {navItems.map((item) => {
         const active = item.match(pathname);
         return (
           <a
             href={item.href}
+            data-nav-id={item.id}
+            data-nav-active={active ? 'true' : 'false'}
             aria-current={active ? 'page' : undefined}
             class:list={[
-              'rounded-lg px-3.5 py-2 text-sm font-medium transition-colors',
-              active
-                ? 'bg-brand-soft text-brand font-semibold'
-                : 'text-ink-muted hover:bg-surface-muted hover:text-ink',
+              'relative z-10 inline-flex h-8 items-center rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
+              active ? 'text-canvas' : 'text-ink-muted hover:text-ink',
             ]}
           >
             {item.label}
@@ -59,20 +71,45 @@ const navItems = [
       })}
     </nav>
 
-    <div class="flex items-center gap-2">
-      {whatsappUrl && (
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex h-9 items-center gap-2 rounded-lg bg-whatsapp px-3.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-whatsapp-hover"
+    <div class="flex shrink-0 items-center gap-2">
+      <!-- Dark Mode Circular Wipe Toggle -->
+      <button
+        id="theme-wipe-toggle"
+        type="button"
+        aria-label="Toggle dark mode"
+        aria-pressed="false"
+        class="group relative inline-flex h-9 items-center gap-2 overflow-hidden rounded-md border border-line bg-canvas px-3 text-xs font-semibold text-ink transition-[background-color,border-color,color] duration-150 hover:border-line-strong hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      >
+        <!-- Sun icon (visible in dark mode to switch to light) -->
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="hidden h-4 w-4 shrink-0 text-ochre dark:block"
+          aria-hidden="true"
         >
-          <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 fill-current" aria-hidden="true">
-            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.21c-.24.68-1.41 1.3-1.94 1.38-.5.07-1.12.1-1.81-.11-.42-.13-.95-.31-1.64-.61-2.88-1.24-4.76-4.15-4.9-4.34-.14-.19-1.17-1.56-1.17-2.98 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36h.55c.17 0 .41-.07.64.49.24.57.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.67.79 1.96.93.29.14.48.22.55.34.07.12.07.7-.17 1.38Z" />
-          </svg>
-          <span class="hidden sm:inline">WhatsApp</span>
-        </a>
-      )}
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <!-- Moon icon (visible in light mode to switch to dark) -->
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="block h-4 w-4 shrink-0 text-brand dark:hidden"
+          aria-hidden="true"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+        </svg>
+        <span class="hidden whitespace-nowrap sm:inline dark:hidden">Dark Mode</span>
+        <span class="hidden whitespace-nowrap dark:sm:inline">Light Mode</span>
+      </button>
 
       <button
         id="mobile-menu-toggle"
@@ -80,9 +117,9 @@ const navItems = [
         aria-expanded="false"
         aria-controls="mobile-menu"
         aria-label="Toggle navigation menu"
-        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-ink hover:bg-surface-muted md:hidden"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line bg-surface text-ink transition-colors duration-150 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:hidden"
       >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
         </svg>
       </button>
@@ -90,7 +127,7 @@ const navItems = [
   </div>
 
   <div id="mobile-menu" class="hidden border-t border-line bg-surface px-4 py-3 md:hidden">
-    <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+    <nav aria-label="Mobile navigation" class="flex flex-col divide-y divide-line/60">
       {navItems.map((item) => {
         const active = item.match(pathname);
         return (
@@ -98,10 +135,8 @@ const navItems = [
             href={item.href}
             aria-current={active ? 'page' : undefined}
             class:list={[
-              'rounded-lg px-3 py-2.5 text-sm font-medium',
-              active
-                ? 'bg-brand-soft text-brand font-semibold'
-                : 'text-ink-muted hover:bg-surface-muted hover:text-ink',
+              'px-2 py-3 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand',
+              active ? 'font-semibold text-brand' : 'text-ink-muted hover:text-ink',
             ]}
           >
             {item.label}
@@ -114,18 +149,333 @@ const navItems = [
 
 <script is:inline>
   (() => {
+    // Tap Pill Glide Navigation
+    const navTrack = document.getElementById('desktop-nav-track');
+    const glidePill = document.getElementById('nav-glide-pill');
+    if (navTrack && glidePill) {
+      const links = Array.from(navTrack.querySelectorAll('a[data-nav-id]'));
+
+      const resolveActiveLink = () => {
+        const hash = window.location.hash;
+        if (window.location.pathname === '/' && hash === '#categories') {
+          return links.find((l) => l.getAttribute('data-nav-id') === 'categories') || links[0];
+        }
+        return links.find((l) => l.getAttribute('data-nav-active') === 'true') || links[0];
+      };
+
+      let activeLink = resolveActiveLink();
+
+      const movePillTo = (target, instant = false) => {
+        if (!target) return;
+        const trackRect = navTrack.getBoundingClientRect();
+        const linkRect = target.getBoundingClientRect();
+        if (linkRect.width === 0) return;
+
+        if (instant) {
+          glidePill.style.transitionDuration = '0ms';
+        } else {
+          glidePill.style.transitionDuration = '';
+        }
+
+        const x = linkRect.left - trackRect.left;
+        glidePill.style.width = `${linkRect.width}px`;
+        glidePill.style.transform = `translateX(${x}px)`;
+        glidePill.style.opacity = '1';
+
+        links.forEach((l) => {
+          const isCurrent = l === target;
+          l.classList.toggle('text-canvas', isCurrent);
+          l.classList.toggle('text-ink-muted', !isCurrent);
+          l.classList.toggle('hover:text-ink', !isCurrent);
+        });
+
+        if (instant) {
+          // Force style commit before restoring transition
+          void glidePill.offsetWidth;
+          glidePill.style.transitionDuration = '';
+        }
+      };
+
+      const setActiveLink = (nextLink) => {
+        activeLink = nextLink;
+        links.forEach((l) => {
+          const isCurrent = l === nextLink;
+          l.setAttribute('data-nav-active', String(isCurrent));
+          if (isCurrent) l.setAttribute('aria-current', 'page');
+          else l.removeAttribute('aria-current');
+        });
+        movePillTo(nextLink, false);
+      };
+
+      // Initial placement (no jarring fly-in on page load)
+      movePillTo(activeLink, true);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => movePillTo(activeLink, true)).catch(() => {});
+      }
+
+      links.forEach((link) => {
+        link.addEventListener('pointerenter', () => movePillTo(link, false));
+        link.addEventListener('focus', () => movePillTo(link, false));
+        link.addEventListener('click', () => setActiveLink(link));
+      });
+
+      navTrack.addEventListener('pointerleave', () => movePillTo(activeLink, false));
+      navTrack.addEventListener('focusout', (e) => {
+        if (!navTrack.contains(e.relatedTarget)) {
+          movePillTo(activeLink, false);
+        }
+      });
+
+      window.addEventListener('hashchange', () => {
+        setActiveLink(resolveActiveLink());
+      });
+      window.addEventListener('resize', () => movePillTo(activeLink, true));
+    }
+
+    // Mobile menu
     const toggle = document.getElementById('mobile-menu-toggle');
     const menu = document.getElementById('mobile-menu');
-    if (!toggle || !menu) return;
-    toggle.addEventListener('click', () => {
-      const expanded = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!expanded));
-      menu.classList.toggle('hidden', expanded);
-    });
-    menu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        toggle.setAttribute('aria-expanded', 'false');
-        menu.classList.add('hidden');
+    if (toggle && menu) {
+      const setOpen = (open) => {
+        toggle.setAttribute('aria-expanded', String(open));
+        menu.classList.toggle('hidden', !open);
+      };
+      toggle.addEventListener('click', () => {
+        setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setOpen(false));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+    }
+
+    // Dark Mode Organic Ink-Spread Wipe Toggle
+    const themeBtn = document.getElementById('theme-wipe-toggle');
+    if (!themeBtn) return;
+
+    const buildInkBlotMaskUri = (seed) => {
+      // Build an organic multi-lobe ink-blot path with soft capillary bleed edge
+      const cx = 100;
+      const cy = 100;
+      const points = 72;
+      const buildRing = (baseR, amp1, amp2, amp3, ph) => {
+        const coords = [];
+        for (let i = 0; i < points; i++) {
+          const a = (i / points) * Math.PI * 2;
+          const wobble =
+            Math.sin(a * 5 + ph) * amp1 +
+            Math.cos(a * 9 - ph * 1.4) * amp2 +
+            Math.sin(a * 17 + ph * 0.7) * amp3;
+          const r = baseR + wobble;
+          coords.push([
+            (cx + Math.cos(a) * r).toFixed(2),
+            (cy + Math.sin(a) * r).toFixed(2),
+          ]);
+        }
+        // Smooth closed quadratic spline through midpoints
+        let d = '';
+        for (let i = 0; i < points; i++) {
+          const p0 = coords[i];
+          const p1 = coords[(i + 1) % points];
+          const mx = ((Number(p0[0]) + Number(p1[0])) / 2).toFixed(2);
+          const my = ((Number(p0[1]) + Number(p1[1])) / 2).toFixed(2);
+          if (i === 0) d += `M ${mx} ${my} `;
+          else d += `Q ${p0[0]} ${p0[1]} ${mx} ${my} `;
+        }
+        const pLast = coords[0];
+        const pNext = coords[1];
+        const m0x = ((Number(pLast[0]) + Number(pNext[0])) / 2).toFixed(2);
+        const m0y = ((Number(pLast[1]) + Number(pNext[1])) / 2).toFixed(2);
+        return `${d}Q ${pLast[0]} ${pLast[1]} ${m0x} ${m0y} Z`;
+      };
+
+      const outerD = buildRing(74, 7.5, 4.8, 2.9, seed);
+      const midD = buildRing(68, 6.2, 4.2, 2.2, seed + 0.55);
+      const coreD = buildRing(62, 4.5, 3.0, 1.5, seed + 1.1);
+
+      // Satellite ink droplets just beyond the main blot edge
+      let drops = '';
+      for (let i = 0; i < 14; i++) {
+        const a = (i / 14) * Math.PI * 2 + Math.sin(i * 3.1 + seed) * 0.28;
+        const dist = 80 + ((i * 7 + Math.round(seed * 10)) % 13);
+        const rx = (cx + Math.cos(a) * dist).toFixed(1);
+        const ry = (cy + Math.sin(a) * dist).toFixed(1);
+        const dr = (1.6 + ((i * 3) % 4) * 0.75).toFixed(1);
+        drops += `<circle cx="${rx}" cy="${ry}" r="${dr}" fill="white" opacity="0.88"/>`;
+      }
+
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">` +
+        `<path d="${outerD}" fill="white" opacity="0.42"/>` +
+        `<path d="${midD}" fill="white" opacity="0.72"/>` +
+        `<path d="${coreD}" fill="white"/>` +
+        drops +
+        `</svg>`;
+      return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+    };
+
+    const applyTheme = (isDark) => {
+      document.documentElement.classList.toggle('dark', isDark);
+      themeBtn.setAttribute('aria-pressed', String(isDark));
+      themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', isDark ? '#0d131d' : '#f7f4ee');
+      try {
+        localStorage.setItem('sw-theme', isDark ? 'dark' : 'light');
+      } catch {}
+    };
+
+    // Sync initial ARIA state
+    const initialDark = document.documentElement.classList.contains('dark');
+    themeBtn.setAttribute('aria-pressed', String(initialDark));
+    themeBtn.setAttribute('aria-label', initialDark ? 'Switch to light mode' : 'Switch to dark mode');
+
+    let isAnimating = false;
+    let seedCounter = 0.7;
+
+    themeBtn.addEventListener('click', () => {
+      if (isAnimating) return;
+      const nextDark = !document.documentElement.classList.contains('dark');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduceMotion) {
+        applyTheme(nextDark);
+        return;
+      }
+
+      const rect = themeBtn.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y),
+      );
+
+      // Core radius of SVG blot is ~55/200 (0.275), multiply so ink fully covers farthest corner
+      const endSize = Math.ceil(endRadius / 0.275) + 180;
+      const endPosX = x - endSize / 2;
+      const endPosY = y - endSize / 2;
+
+      seedCounter += 1.37;
+      const maskUri = buildInkBlotMaskUri(seedCounter);
+      const duration = 1650;
+      const easing = 'cubic-bezier(0.22, 0.65, 0.25, 1)';
+
+      // Subtle liquid wet-edge ink wash rim
+      const rim = document.createElement('div');
+      rim.className = 'ink-spread-rim';
+      const rimSize = Math.ceil(endRadius * 2.35);
+      rim.style.left = `${x}px`;
+      rim.style.top = `${y}px`;
+      rim.style.width = `${rimSize}px`;
+      rim.style.height = `${rimSize}px`;
+      rim.style.background = nextDark
+        ? 'radial-gradient(circle, transparent 58%, rgba(20, 33, 56, 0.42) 72%, rgba(140, 107, 63, 0.14) 84%, transparent 100%)'
+        : 'radial-gradient(circle, transparent 58%, rgba(247, 244, 238, 0.55) 72%, rgba(209, 170, 112, 0.18) 84%, transparent 100%)';
+
+      // Fallback path if View Transitions API is unavailable
+      if (typeof document.startViewTransition !== 'function') {
+        isAnimating = true;
+        document.body.appendChild(rim);
+        const blot = document.createElement('div');
+        blot.className = 'ink-spread-fallback';
+        blot.style.left = `${x}px`;
+        blot.style.top = `${y}px`;
+        blot.style.width = `${endSize}px`;
+        blot.style.height = `${endSize}px`;
+        blot.style.backgroundColor = nextDark ? '#0d131d' : '#f7f4ee';
+        blot.style.maskImage = maskUri;
+        blot.style.maskSize = 'contain';
+        blot.style.maskRepeat = 'no-repeat';
+        document.body.appendChild(blot);
+
+        const anim = blot.animate(
+          [
+            { transform: 'translate(-50%, -50%) scale(0.01)', opacity: 1 },
+            { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+          ],
+          { duration: 1400, easing, fill: 'forwards' },
+        );
+        anim.finished
+          .then(() => {
+            applyTheme(nextDark);
+            return blot.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180 }).finished;
+          })
+          .finally(() => {
+            blot.remove();
+            rim.remove();
+            isAnimating = false;
+          });
+        return;
+      }
+
+      isAnimating = true;
+      const midSize = Math.round(endSize * 0.42);
+      const midPosX = Math.round(x - midSize / 2);
+      const midPosY = Math.round(y - midSize / 2);
+      const maskStyle = document.createElement('style');
+      maskStyle.textContent = `
+        @keyframes sw-ink-spread {
+          0% {
+            -webkit-mask-size: 0px 0px;
+            mask-size: 0px 0px;
+            -webkit-mask-position: ${x}px ${y}px;
+            mask-position: ${x}px ${y}px;
+          }
+          45% {
+            -webkit-mask-size: ${midSize}px ${midSize}px;
+            mask-size: ${midSize}px ${midSize}px;
+            -webkit-mask-position: ${midPosX}px ${midPosY}px;
+            mask-position: ${midPosX}px ${midPosY}px;
+          }
+          100% {
+            -webkit-mask-size: ${endSize}px ${endSize}px;
+            mask-size: ${endSize}px ${endSize}px;
+            -webkit-mask-position: ${endPosX}px ${endPosY}px;
+            mask-position: ${endPosX}px ${endPosY}px;
+          }
+        }
+        ::view-transition-new(root) {
+          -webkit-mask-image: ${maskUri};
+          mask-image: ${maskUri};
+          -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+          animation: sw-ink-spread ${duration}ms ${easing} forwards !important;
+        }
+      `;
+      document.head.appendChild(maskStyle);
+      document.body.appendChild(rim);
+
+      const transition = document.startViewTransition(() => {
+        applyTheme(nextDark);
+      });
+
+      transition.ready
+        .then(() => {
+          rim.animate(
+            [
+              { transform: 'translate(-50%, -50%) scale(0.02)', opacity: 0.9 },
+              { transform: 'translate(-50%, -50%) scale(0.55)', opacity: 0.65, offset: 0.48 },
+              { transform: 'translate(-50%, -50%) scale(1.1)', opacity: 0 },
+            ],
+            {
+              duration: duration + 80,
+              easing,
+              fill: 'forwards',
+            },
+          );
+        })
+        .catch(() => {});
+
+      transition.finished.finally(() => {
+        maskStyle.remove();
+        rim.remove();
+        isAnimating = false;
       });
     });
   })();

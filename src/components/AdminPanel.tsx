@@ -142,6 +142,8 @@ const DEFAULT_SITE: SiteConfig = {
   currency: 'INR',
 };
 
+const countFmt = new Intl.NumberFormat('en-IN');
+
 export default function AdminPanel() {
   const [auth, setAuth] = useState<AuthState>({
     checking: true,
@@ -171,7 +173,7 @@ export default function AdminPanel() {
   const [statusFilter, setStatusFilter] = useState<'all' | 'ready' | 'missing'>('all');
 
   const [editorOpen, setEditorOpen] = useState(false);
-  const [form, setForm] = useState<EditorFormState>(() => createEmptyForm('t-shirts'));
+  const [form, setForm] = useState<EditorFormState>(() => createEmptyForm('women-jacket'));
   const [formError, setFormError] = useState('');
   const [savingProduct, setSavingProduct] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
@@ -291,6 +293,23 @@ export default function AdminPanel() {
     void checkSession();
   }, [checkSession]);
 
+  // Escape key closes editor modal & warn before leaving with open edits
+  useEffect(() => {
+    if (!editorOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setEditorOpen(false);
+    };
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('beforeunload', onBeforeUnload);
+    };
+  }, [editorOpen]);
+
   const handleLoginSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     setAuthError('');
@@ -387,7 +406,8 @@ export default function AdminPanel() {
   const previewCategory = categoryMap.get(previewProduct.category);
 
   const openAddEditor = () => {
-    setForm(createEmptyForm(categories[0]?.slug ?? 't-shirts'));
+    const firstLeaf = categories.find((c) => Boolean(c.parent)) ?? categories[0];
+    setForm(createEmptyForm(firstLeaf?.slug ?? 'women-jacket'));
     setFormError('');
     setAddingCategory(false);
     setEditorOpen(true);
@@ -608,7 +628,7 @@ export default function AdminPanel() {
             </svg>
           </div>
 
-          <h1 className="mt-4 font-display text-2xl font-extrabold tracking-tight text-ink">
+          <h1 className="mt-4 font-serif text-3xl leading-tight font-normal text-ink">
             {mode === 'setup' ? 'Create First Admin Account' : 'Admin Sign In'}
           </h1>
           <p className="mt-1.5 text-sm text-ink-muted">
@@ -646,12 +666,14 @@ export default function AdminPanel() {
                 <span className="font-semibold text-ink">Admin Setup Key</span>
                 <input
                   type="password"
+                  name="setupKey"
                   required
                   value={setupKey}
                   onChange={(e) => setSetupKey(e.target.value)}
-                  placeholder="Enter ADMIN_SETUP_KEY secret"
+                  placeholder="Enter ADMIN_SETUP_KEY secret…"
                   autoComplete="off"
-                  className="h-11 w-full rounded-xl border border-line bg-canvas px-3.5 text-sm focus:border-brand focus:bg-surface focus:outline-none"
+                  spellCheck={false}
+                  className="h-11 w-full rounded-md border border-line bg-canvas px-3.5 text-sm focus:border-brand focus:bg-surface focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
                 />
               </label>
             )}
@@ -660,12 +682,14 @@ export default function AdminPanel() {
               <span className="font-semibold text-ink">Admin Email</span>
               <input
                 type="email"
+                name="email"
                 required
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
-                placeholder="admin@yourdomain.com"
+                placeholder="admin@yourdomain.com…"
                 autoComplete="email"
-                className="h-11 w-full rounded-xl border border-line bg-canvas px-3.5 text-sm focus:border-brand focus:bg-surface focus:outline-none"
+                spellCheck={false}
+                className="h-11 w-full rounded-md border border-line bg-canvas px-3.5 text-sm focus:border-brand focus:bg-surface focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
               />
             </label>
 
@@ -673,13 +697,14 @@ export default function AdminPanel() {
               <span className="font-semibold text-ink">Password</span>
               <input
                 type="password"
+                name="password"
                 required
                 minLength={mode === 'setup' ? 10 : 1}
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
-                placeholder={mode === 'setup' ? 'Min 10 characters' : 'Enter password'}
+                placeholder={mode === 'setup' ? 'Minimum 10 characters…' : 'Enter password…'}
                 autoComplete={mode === 'setup' ? 'new-password' : 'current-password'}
-                className="h-11 w-full rounded-xl border border-line bg-canvas px-3.5 text-sm focus:border-brand focus:bg-surface focus:outline-none"
+                className="h-11 w-full rounded-md border border-line bg-canvas px-3.5 text-sm focus:border-brand focus:bg-surface focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
               />
             </label>
 
@@ -734,7 +759,7 @@ export default function AdminPanel() {
             </span>
             <span className="font-mono text-xs text-ink-muted">{auth.email}</span>
           </div>
-          <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h1 className="mt-3 font-serif text-4xl font-normal text-ink sm:text-5xl">
             Product &amp; Rate Manager
           </h1>
           <p className="mt-1.5 max-w-2xl text-sm text-ink-muted">
@@ -768,29 +793,29 @@ export default function AdminPanel() {
 
       {/* KPI Strip */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="rounded-xl border border-line bg-surface p-4">
-          <span className="text-[11px] font-bold tracking-wider text-ink-subtle uppercase">Total Items</span>
-          <p className="mt-1 font-mono text-2xl font-bold text-ink tabular-nums">{stats.total}</p>
+        <div className="rounded-lg border border-line bg-surface p-4">
+          <span className="font-mono text-[10px] font-semibold tracking-[0.12em] text-ink-subtle uppercase">Total Items</span>
+          <p className="mt-1 font-serif text-4xl leading-none text-ink tabular-nums">{countFmt.format(stats.total)}</p>
         </div>
-        <div className="rounded-xl border border-line bg-surface p-4">
-          <span className="text-[11px] font-bold tracking-wider text-ink-subtle uppercase">With Photo</span>
-          <p className="mt-1 font-mono text-2xl font-bold text-ink tabular-nums">
-            {stats.withPhoto}
-            <span className="ml-1 font-sans text-xs font-normal text-ink-subtle">/ {stats.total}</span>
+        <div className="rounded-lg border border-line bg-surface p-4">
+          <span className="font-mono text-[10px] font-semibold tracking-[0.12em] text-ink-subtle uppercase">With Photo</span>
+          <p className="mt-1 font-serif text-4xl leading-none text-ink tabular-nums">
+            {countFmt.format(stats.withPhoto)}
+            <span className="ml-1 font-mono text-xs font-normal text-ink-subtle">/ {countFmt.format(stats.total)}</span>
           </p>
         </div>
-        <div className="rounded-xl border border-line bg-surface p-4">
-          <span className="text-[11px] font-bold tracking-wider text-ink-subtle uppercase">MOQ &amp; Price Set</span>
-          <p className="mt-1 font-mono text-2xl font-bold text-ink tabular-nums">
-            {stats.withRateAndMoq}
-            <span className="ml-1 font-sans text-xs font-normal text-ink-subtle">/ {stats.total}</span>
+        <div className="rounded-lg border border-line bg-surface p-4">
+          <span className="font-mono text-[10px] font-semibold tracking-[0.12em] text-ink-subtle uppercase">MOQ &amp; Price Set</span>
+          <p className="mt-1 font-serif text-4xl leading-none text-ink tabular-nums">
+            {countFmt.format(stats.withRateAndMoq)}
+            <span className="ml-1 font-mono text-xs font-normal text-ink-subtle">/ {countFmt.format(stats.total)}</span>
           </p>
         </div>
-        <div className="rounded-xl border border-line bg-surface p-4">
-          <span className="text-[11px] font-bold tracking-wider text-ink-subtle uppercase">Complete &amp; Live</span>
-          <p className="mt-1 font-mono text-2xl font-bold text-whatsapp tabular-nums">
-            {stats.ready}
-            <span className="ml-1 font-sans text-xs font-normal text-ink-subtle">/ {stats.total}</span>
+        <div className="rounded-lg border border-line bg-surface p-4">
+          <span className="font-mono text-[10px] font-semibold tracking-[0.12em] text-ink-subtle uppercase">Complete &amp; Live</span>
+          <p className="mt-1 font-serif text-4xl leading-none text-whatsapp tabular-nums">
+            {countFmt.format(stats.ready)}
+            <span className="ml-1 font-mono text-xs font-normal text-ink-subtle">/ {countFmt.format(stats.total)}</span>
           </p>
         </div>
       </div>
@@ -837,17 +862,21 @@ export default function AdminPanel() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <input
               type="search"
+              name="admin-search"
+              autoComplete="off"
+              spellCheck={false}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search products or SKUs..."
+              placeholder="Search products or SKUs…"
               aria-label="Search admin products"
-              className="h-10 w-full rounded-xl border border-line bg-surface px-3.5 text-sm focus:border-brand focus:outline-none sm:w-72"
+              className="h-10 w-full rounded-md border border-line bg-surface px-3.5 text-sm focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand sm:w-72"
             />
             <select
+              name="statusFilter"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as 'all' | 'ready' | 'missing')}
               aria-label="Filter by completion status"
-              className="h-10 rounded-xl border border-line bg-surface px-3 text-sm font-medium focus:border-brand focus:outline-none"
+              className="h-10 rounded-md border border-line bg-surface px-3 text-sm font-medium text-ink focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
             >
               <option value="all">All statuses</option>
               <option value="ready">Complete (Photo + MOQ + Price)</option>
@@ -1013,7 +1042,7 @@ export default function AdminPanel() {
               type="text"
               value={siteForm.brandName}
               onChange={(e) => setSiteForm({ ...siteForm, brandName: e.target.value })}
-              className="h-10 w-full rounded-xl border border-line bg-canvas px-3 focus:border-brand focus:bg-surface focus:outline-none"
+              className="h-10 w-full rounded-xl border border-line bg-canvas px-3 focus:border-brand focus:bg-surface focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
             />
           </label>
 
@@ -1025,7 +1054,7 @@ export default function AdminPanel() {
               value={siteForm.whatsappNumber}
               onChange={(e) => setSiteForm({ ...siteForm, whatsappNumber: e.target.value })}
               placeholder="919876543210"
-              className="h-10 w-full rounded-xl border border-line bg-canvas px-3 font-mono text-sm focus:border-brand focus:bg-surface focus:outline-none"
+              className="h-10 w-full rounded-xl border border-line bg-canvas px-3 font-mono text-sm focus:border-brand focus:bg-surface focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
             />
             <span className="block text-[11px] text-ink-subtle">
               {sanitizedPreviewNum ? `https://wa.me/${sanitizedPreviewNum}` : '8–15 digits including country code.'}
@@ -1038,7 +1067,7 @@ export default function AdminPanel() {
               type="text"
               value={siteForm.phoneDisplay}
               onChange={(e) => setSiteForm({ ...siteForm, phoneDisplay: e.target.value })}
-              className="h-10 w-full rounded-xl border border-line bg-canvas px-3 focus:border-brand focus:bg-surface focus:outline-none"
+              className="h-10 w-full rounded-xl border border-line bg-canvas px-3 focus:border-brand focus:bg-surface focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
             />
           </label>
 
@@ -1048,7 +1077,7 @@ export default function AdminPanel() {
               type="email"
               value={siteForm.email}
               onChange={(e) => setSiteForm({ ...siteForm, email: e.target.value })}
-              className="h-10 w-full rounded-xl border border-line bg-canvas px-3 focus:border-brand focus:bg-surface focus:outline-none"
+              className="h-10 w-full rounded-xl border border-line bg-canvas px-3 focus:border-brand focus:bg-surface focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
             />
           </label>
 
@@ -1058,7 +1087,7 @@ export default function AdminPanel() {
               type="text"
               value={siteForm.address}
               onChange={(e) => setSiteForm({ ...siteForm, address: e.target.value })}
-              className="h-10 w-full rounded-xl border border-line bg-canvas px-3 focus:border-brand focus:bg-surface focus:outline-none"
+              className="h-10 w-full rounded-xl border border-line bg-canvas px-3 focus:border-brand focus:bg-surface focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
             />
           </label>
 
@@ -1068,7 +1097,7 @@ export default function AdminPanel() {
               type="text"
               value={siteForm.businessHours}
               onChange={(e) => setSiteForm({ ...siteForm, businessHours: e.target.value })}
-              className="h-10 w-full rounded-xl border border-line bg-canvas px-3 focus:border-brand focus:bg-surface focus:outline-none"
+              className="h-10 w-full rounded-xl border border-line bg-canvas px-3 focus:border-brand focus:bg-surface focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
             />
           </label>
 
@@ -1078,7 +1107,7 @@ export default function AdminPanel() {
               type="text"
               value={siteForm.gstin}
               onChange={(e) => setSiteForm({ ...siteForm, gstin: e.target.value })}
-              className="h-10 w-full rounded-xl border border-line bg-canvas px-3 font-mono text-sm focus:border-brand focus:bg-surface focus:outline-none"
+              className="h-10 w-full rounded-xl border border-line bg-canvas px-3 font-mono text-sm focus:border-brand focus:bg-surface focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
             />
           </label>
 
@@ -1097,7 +1126,7 @@ export default function AdminPanel() {
       {/* Product Editor Modal */}
       {editorOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink/55 p-4 backdrop-blur-xs sm:p-6"
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto overscroll-contain bg-ink/55 p-4 backdrop-blur-xs sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="editor-title"
@@ -1125,7 +1154,7 @@ export default function AdminPanel() {
             <form onSubmit={handleSaveProduct} className="grid gap-6 p-5 sm:p-6 lg:grid-cols-12">
               <div className="space-y-4 lg:col-span-7">
                 {formError && (
-                  <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-medium text-red-700">
+                  <div role="alert" aria-live="polite" className="rounded-md border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-medium text-red-700">
                     {formError}
                   </div>
                 )}
@@ -1165,7 +1194,7 @@ export default function AdminPanel() {
                             : 'Drag & drop garment photo here'}
                       </p>
                       <p className="mt-0.5 text-xs text-ink-muted">
-                        {form.imageMeta || 'JPG, PNG, or WebP • max 10 MB source • magic-byte verified'}
+                        {form.imageMeta || 'JPG, PNG, or WebP · max 10\u00a0MB source · magic-byte verified'}
                       </p>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
@@ -1200,7 +1229,7 @@ export default function AdminPanel() {
                       required
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="h-10 w-full rounded-xl border border-line bg-canvas px-3 focus:border-brand focus:bg-surface focus:outline-none"
+                      className="h-10 w-full rounded-xl border border-line bg-canvas px-3 focus:border-brand focus:bg-surface focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
                     />
                   </label>
 
@@ -1211,7 +1240,7 @@ export default function AdminPanel() {
                       required
                       value={form.sku}
                       onChange={(e) => setForm({ ...form, sku: e.target.value.toUpperCase() })}
-                      className="h-10 w-full rounded-xl border border-line bg-canvas px-3 font-mono text-sm focus:border-brand focus:bg-surface focus:outline-none"
+                      className="h-10 w-full rounded-xl border border-line bg-canvas px-3 font-mono text-sm focus:border-brand focus:bg-surface focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
                     />
                   </label>
 
@@ -1233,7 +1262,7 @@ export default function AdminPanel() {
                           value={newCategoryName}
                           onChange={(e) => setNewCategoryName(e.target.value)}
                           placeholder="Category name"
-                          className="h-10 flex-1 rounded-xl border border-line bg-canvas px-3 text-sm focus:border-brand focus:outline-none"
+                          className="h-10 flex-1 rounded-xl border border-line bg-canvas px-3 text-sm focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
                         />
                         <button
                           type="button"
@@ -1248,13 +1277,29 @@ export default function AdminPanel() {
                         id="editor-category"
                         value={form.category}
                         onChange={(e) => setForm({ ...form, category: e.target.value })}
-                        className="h-10 w-full rounded-xl border border-line bg-canvas px-3 text-sm focus:border-brand focus:outline-none"
+                        className="h-10 w-full rounded-xl border border-line bg-canvas px-3 text-sm focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
                       >
-                        {categories.map((cat) => (
-                          <option key={cat.slug} value={cat.slug}>
-                            {cat.name}
-                          </option>
-                        ))}
+                        {categories
+                          .filter((c) => !c.parent)
+                          .map((parent) => {
+                            const children = categories.filter((c) => c.parent === parent.slug);
+                            if (children.length === 0) {
+                              return (
+                                <option key={parent.slug} value={parent.slug}>
+                                  {parent.name}
+                                </option>
+                              );
+                            }
+                            return (
+                              <optgroup key={parent.slug} label={parent.name}>
+                                {children.map((child) => (
+                                  <option key={child.slug} value={child.slug}>
+                                    {child.name}
+                                  </option>
+                                ))}
+                              </optgroup>
+                            );
+                          })}
                       </select>
                     )}
                   </div>
@@ -1273,7 +1318,7 @@ export default function AdminPanel() {
                         step="0.01"
                         value={form.priceInr}
                         onChange={(e) => setForm({ ...form, priceInr: e.target.value })}
-                        className="h-10 flex-1 rounded-xl border border-line bg-surface px-3 font-mono text-sm focus:border-brand focus:outline-none"
+                        className="h-10 flex-1 rounded-xl border border-line bg-surface px-3 font-mono text-sm focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
                       />
                       <select
                         aria-label="Price unit"
@@ -1301,7 +1346,7 @@ export default function AdminPanel() {
                         step="1"
                         value={form.moq}
                         onChange={(e) => setForm({ ...form, moq: e.target.value })}
-                        className="h-10 flex-1 rounded-xl border border-line bg-surface px-3 font-mono text-sm focus:border-brand focus:outline-none"
+                        className="h-10 flex-1 rounded-xl border border-line bg-surface px-3 font-mono text-sm focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
                       />
                       <select
                         aria-label="MOQ unit"
@@ -1334,7 +1379,7 @@ export default function AdminPanel() {
                       type="text"
                       value={form.packDetails}
                       onChange={(e) => setForm({ ...form, packDetails: e.target.value })}
-                      className="h-10 w-full rounded-xl border border-line bg-canvas px-3 text-sm focus:border-brand focus:outline-none"
+                      className="h-10 w-full rounded-xl border border-line bg-canvas px-3 text-sm focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
                     />
                   </label>
                   <label className="block space-y-1 text-sm">
@@ -1343,7 +1388,7 @@ export default function AdminPanel() {
                       type="text"
                       value={form.fabric}
                       onChange={(e) => setForm({ ...form, fabric: e.target.value })}
-                      className="h-10 w-full rounded-xl border border-line bg-canvas px-3 text-sm focus:border-brand focus:outline-none"
+                      className="h-10 w-full rounded-xl border border-line bg-canvas px-3 text-sm focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
                     />
                   </label>
                   <label className="block space-y-1 text-sm">
@@ -1352,7 +1397,7 @@ export default function AdminPanel() {
                       type="text"
                       value={form.sizes}
                       onChange={(e) => setForm({ ...form, sizes: e.target.value })}
-                      className="h-10 w-full rounded-xl border border-line bg-canvas px-3 text-sm focus:border-brand focus:outline-none"
+                      className="h-10 w-full rounded-xl border border-line bg-canvas px-3 text-sm focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
                     />
                   </label>
                   <label className="block space-y-1 text-sm">
@@ -1361,7 +1406,7 @@ export default function AdminPanel() {
                       type="text"
                       value={form.dispatch}
                       onChange={(e) => setForm({ ...form, dispatch: e.target.value })}
-                      className="h-10 w-full rounded-xl border border-line bg-canvas px-3 text-sm focus:border-brand focus:outline-none"
+                      className="h-10 w-full rounded-xl border border-line bg-canvas px-3 text-sm focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
                     />
                   </label>
                   <label className="block space-y-1 text-sm sm:col-span-2">
@@ -1370,7 +1415,7 @@ export default function AdminPanel() {
                       type="text"
                       value={form.colorsText}
                       onChange={(e) => setForm({ ...form, colorsText: e.target.value })}
-                      className="h-10 w-full rounded-xl border border-line bg-canvas px-3 text-sm focus:border-brand focus:outline-none"
+                      className="h-10 w-full rounded-xl border border-line bg-canvas px-3 text-sm focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
                     />
                   </label>
                   <label className="block space-y-1 text-sm sm:col-span-2">
@@ -1379,7 +1424,7 @@ export default function AdminPanel() {
                       rows={3}
                       value={form.description}
                       onChange={(e) => setForm({ ...form, description: e.target.value })}
-                      className="w-full rounded-xl border border-line bg-canvas p-3 text-sm focus:border-brand focus:outline-none"
+                      className="w-full rounded-xl border border-line bg-canvas p-3 text-sm focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
                     />
                   </label>
                 </div>

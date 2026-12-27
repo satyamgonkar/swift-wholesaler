@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   formatInr,
   formatMoq,
@@ -43,6 +43,7 @@ export default function ProductDetailLive({
   const [copied, setCopied] = useState(false);
   const [liveLoaded, setLiveLoaded] = useState(false);
   const [fetchDone, setFetchDone] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
 
   const staticSkus = useMemo(
     () => new Set(initialProducts.map((p) => slugifySku(p.sku))),
@@ -70,6 +71,7 @@ export default function ProductDetailLive({
 
     return () => {
       cancelled = true;
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
     };
   }, [initialProduct]);
 
@@ -102,7 +104,8 @@ export default function ProductDetailLive({
     try {
       await navigator.clipboard.writeText(product.sku);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 1800);
     } catch {
       // Clipboard blocked silently.
     }
@@ -111,17 +114,17 @@ export default function ProductDetailLive({
   if (!product) {
     if (!fetchDone && !initialProduct) {
       return (
-        <div className="mx-auto max-w-4xl px-4 py-16 text-center text-sm text-ink-muted">
-          Loading product details...
+        <div className="mx-auto max-w-4xl px-4 py-16 text-center text-sm text-ink-muted" aria-live="polite">
+          Loading product details…
         </div>
       );
     }
     return (
       <div className="mx-auto max-w-2xl px-4 py-20 text-center">
-        <span className="font-mono text-xs font-semibold tracking-widest text-ink-subtle uppercase">
+        <span className="font-mono text-xs font-semibold tracking-[0.14em] text-ochre uppercase">
           Not Found
         </span>
-        <h1 className="mt-2 font-display text-2xl font-extrabold text-ink">
+        <h1 className="mt-2 font-serif text-4xl font-normal text-ink">
           Product not available in catalog
         </h1>
         <p className="mt-2 text-sm text-ink-muted">
@@ -130,7 +133,7 @@ export default function ProductDetailLive({
         <div className="mt-6 flex justify-center gap-3">
           <a
             href="/"
-            className="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-hover"
+            className="inline-flex h-10 items-center rounded-md bg-brand px-4 text-sm font-semibold text-canvas transition-colors duration-150 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             Back to Catalog
           </a>
@@ -147,108 +150,121 @@ export default function ProductDetailLive({
   const icon = category?.icon ?? resolveCategoryIcon(product.category);
 
   const specs = [
-    { label: 'SKU Code', value: product.sku, mono: true },
+    { label: 'SKU Code', value: product.sku, mono: true, noTranslate: true },
     { label: 'Category', value: category?.name ?? product.category },
     { label: 'Pack Details', value: product.packDetails || 'Confirm on WhatsApp' },
     { label: 'Fabric / Material', value: product.fabric || 'Confirm on WhatsApp' },
-    { label: 'Size Range', value: product.sizes || 'Confirm on WhatsApp' },
+    { label: 'Size Range', value: product.sizes || 'Confirm on WhatsApp', noTranslate: Boolean(product.sizes) },
     { label: 'Dispatch Window', value: product.dispatch || 'Confirm on WhatsApp' },
   ];
 
   return (
-    <div className="pb-20 md:pb-0">
+    <div className="pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-        <a href="/" className="hover:text-brand">Home</a>
+      <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-ink-muted">
+        <a href="/" className="transition-colors duration-150 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+          Home
+        </a>
         <span aria-hidden="true">/</span>
-        <a href={`/?category=${encodeURIComponent(product.category)}#categories`} className="hover:text-brand">
+        <a
+          href={`/?category=${encodeURIComponent(product.category)}#categories`}
+          className="transition-colors duration-150 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        >
           {category?.name ?? product.category}
         </a>
         <span aria-hidden="true">/</span>
-        <span className="font-medium text-ink">{product.name}</span>
+        <span className="min-w-0 truncate font-medium text-ink">{product.name}</span>
       </nav>
 
       {/* Main Split */}
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
         {/* Media Column */}
         <div className="lg:col-span-6">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-line bg-surface-muted">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg border border-line bg-surface-muted">
             {hasPhoto ? (
               <img
                 src={product.image}
                 alt={product.name}
                 width="800"
                 height="1000"
+                fetchPriority="high"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
             ) : (
               <GarmentSilhouette icon={icon} label="No photo uploaded yet" />
             )}
-            <span className="absolute top-4 left-4 rounded-lg border border-line bg-surface/95 px-3 py-1 font-mono text-xs font-semibold text-ink shadow-xs">
+            <span
+              translate="no"
+              className="absolute top-4 left-4 rounded-sm border border-line bg-surface/96 px-3 py-1 font-mono text-xs font-semibold text-ink"
+            >
               {product.sku}
             </span>
           </div>
         </div>
 
         {/* Info Column */}
-        <div className="flex flex-col lg:col-span-6">
+        <div className="flex min-w-0 flex-col lg:col-span-6">
           <div className="flex flex-wrap items-center gap-2">
             <a
               href={`/?category=${encodeURIComponent(product.category)}#categories`}
-              className="rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold text-brand hover:border-line-strong"
+              className="rounded-sm border border-line bg-surface px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.12em] text-ochre uppercase transition-colors duration-150 hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               {category?.name ?? product.category}
             </a>
             <button
               type="button"
               onClick={handleCopySku}
-              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas px-3 py-1 font-mono text-xs font-semibold text-ink-muted transition-colors hover:border-line-strong hover:text-ink"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-line bg-canvas px-2.5 py-1 font-mono text-[11px] font-semibold text-ink-muted transition-colors duration-150 hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
-              {copied ? 'SKU Copied!' : `Copy SKU: ${product.sku}`}
+              <span translate="no">{copied ? 'SKU Copied' : `Copy SKU: ${product.sku}`}</span>
             </button>
+            <span className="sr-only" aria-live="polite">
+              {copied ? `Copied ${product.sku} to clipboard` : ''}
+            </span>
           </div>
 
-          <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h1 className="mt-4 font-serif text-4xl leading-[1.06] font-normal text-ink sm:text-5xl">
             {product.name}
           </h1>
 
           {product.description && (
-            <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">
+            <p className="mt-3.5 text-[15px] leading-relaxed text-ink-muted">
               {product.description}
             </p>
           )}
 
-          {/* Primary B2B Rate & MOQ Trade Block */}
-          <div className="mt-6 rounded-2xl border border-line bg-surface p-5 shadow-xs">
+          {/* Primary B2B Rate & MOQ Ledger Block */}
+          <div className="mt-6 rounded-lg border border-line bg-surface p-5">
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <div>
-                <span className="text-[11px] font-bold tracking-[0.12em] text-ink-subtle uppercase">
+              <div className="min-w-0">
+                <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-ink-subtle uppercase">
                   Wholesale Rate (INR)
                 </span>
                 {hasPrice ? (
-                  <p className="mt-1 font-mono text-3xl font-bold text-ink tabular-nums">
+                  <p className="mt-1.5 font-mono text-3xl font-semibold text-ink tabular-nums">
                     {formatInr(product.priceInr)}
                     <span className="ml-1 font-sans text-sm font-normal text-ink-muted">
-                      / {product.priceUnit || 'pc'}
+                      /{product.priceUnit || 'pc'}
                     </span>
                   </p>
                 ) : (
-                  <p className="mt-1.5 font-display text-xl font-bold text-ink-muted">
+                  <p className="mt-1.5 font-serif text-2xl font-normal text-ink-muted">
                     Rate on WhatsApp
                   </p>
                 )}
               </div>
 
-              <div className="sm:border-l sm:border-line sm:pl-5">
-                <span className="text-[11px] font-bold tracking-[0.12em] text-ink-subtle uppercase">
+              <div className="min-w-0 sm:border-l sm:border-line sm:pl-5">
+                <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-ink-subtle uppercase">
                   Minimum Order Qty (MOQ)
                 </span>
                 {hasMoq ? (
-                  <p className="mt-1.5 inline-flex items-center rounded-lg border border-moq-border bg-moq-bg px-3 py-1.5 font-mono text-lg font-bold text-moq-ink tabular-nums">
+                  <p className="mt-1.5 inline-flex items-center rounded-sm border border-moq-border bg-moq-bg px-3 py-1.5 font-mono text-lg font-semibold text-moq-ink tabular-nums">
                     {formatMoq(product.moq, product.moqUnit)}
                   </p>
                 ) : (
-                  <p className="mt-1.5 font-display text-xl font-bold text-ink-muted">
+                  <p className="mt-1.5 font-serif text-2xl font-normal text-ink-muted">
                     On inquiry
                   </p>
                 )}
@@ -256,9 +272,9 @@ export default function ProductDetailLive({
             </div>
 
             {lotValue !== null && (
-              <div className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-line bg-canvas px-4 py-2.5 text-sm">
-                <span className="text-ink-muted">Estimated MOQ lot value</span>
-                <span className="font-mono font-bold text-ink tabular-nums">
+              <div className="mt-4 flex items-center justify-between gap-2 rounded-md border border-line bg-canvas px-4 py-2.5 text-sm">
+                <span className="text-ink-muted">Estimated MOQ Lot Value</span>
+                <span className="font-mono font-semibold text-ink tabular-nums">
                   {formatInr(lotValue)}
                 </span>
               </div>
@@ -275,20 +291,20 @@ export default function ProductDetailLive({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-whatsapp px-6 text-sm font-bold text-white shadow-xs transition-colors hover:bg-whatsapp-hover"
+                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-md bg-whatsapp px-6 text-sm font-semibold text-white transition-colors duration-150 hover:bg-whatsapp-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   <WhatsAppIcon />
-                  Order / Enquire on WhatsApp
+                  Order or Enquire on WhatsApp
                 </a>
               ) : (
-                <span className="inline-flex h-12 flex-1 items-center justify-center rounded-xl bg-surface-muted px-6 text-sm font-semibold text-ink-subtle">
-                  WhatsApp contact unavailable
+                <span className="inline-flex h-12 flex-1 items-center justify-center rounded-md bg-surface-muted px-6 text-sm font-semibold text-ink-subtle">
+                  WhatsApp Unavailable
                 </span>
               )}
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex h-12 items-center justify-center rounded-xl border border-line bg-surface px-4 text-sm font-semibold text-ink transition-colors hover:bg-surface-muted print:hidden"
+                className="inline-flex h-12 items-center justify-center rounded-md border border-line bg-surface px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:border-line-strong hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand print:hidden"
               >
                 Print Spec
               </button>
@@ -298,14 +314,14 @@ export default function ProductDetailLive({
           {/* Color Tags */}
           {product.colors && product.colors.length > 0 && (
             <div className="mt-6">
-              <h2 className="text-xs font-bold tracking-[0.12em] text-ink-subtle uppercase">
+              <h2 className="font-mono text-[10px] font-semibold tracking-[0.14em] text-ink-subtle uppercase">
                 Available Colors
               </h2>
               <div className="mt-2.5 flex flex-wrap gap-2">
                 {product.colors.map((color) => (
                   <span
                     key={color}
-                    className="rounded-lg border border-line bg-surface px-3 py-1 text-xs font-medium text-ink"
+                    className="rounded-sm border border-line bg-surface px-3 py-1 text-xs font-medium text-ink"
                   >
                     {color}
                   </span>
@@ -315,15 +331,18 @@ export default function ProductDetailLive({
           )}
 
           {/* Specification Table */}
-          <div className="mt-7 overflow-hidden rounded-2xl border border-line bg-surface">
-            <h2 className="border-b border-line bg-canvas px-4 py-3 text-xs font-bold tracking-[0.12em] text-ink-subtle uppercase">
+          <div className="mt-7 overflow-hidden rounded-lg border border-line bg-surface">
+            <h2 className="border-b border-line bg-canvas px-4 py-3 font-mono text-[10px] font-semibold tracking-[0.14em] text-ink-subtle uppercase">
               Product Specifications
             </h2>
             <dl className="divide-y divide-line text-sm">
               {specs.map((row) => (
                 <div key={row.label} className="grid grid-cols-3 gap-3 px-4 py-3">
                   <dt className="font-medium text-ink-muted">{row.label}</dt>
-                  <dd className={`col-span-2 text-ink ${row.mono ? 'font-mono text-xs font-semibold' : 'font-medium'}`}>
+                  <dd
+                    translate={row.noTranslate ? 'no' : undefined}
+                    className={`col-span-2 break-words text-ink ${row.mono ? 'font-mono text-xs font-semibold' : 'font-medium'}`}
+                  >
                     {row.value}
                   </dd>
                 </div>
@@ -336,15 +355,15 @@ export default function ProductDetailLive({
       {/* Related Products */}
       {related.length > 0 && (
         <section className="mt-16 border-t border-line pt-10">
-          <div className="mb-5 flex items-center justify-between">
-            <h2 className="font-display text-2xl font-extrabold tracking-tight text-ink">
+          <div className="mb-5 flex items-end justify-between gap-4">
+            <h2 className="font-serif text-3xl font-normal text-ink">
               More in {category?.name ?? 'this category'}
             </h2>
             <a
               href={`/?category=${encodeURIComponent(product.category)}#categories`}
-              className="text-sm font-semibold text-brand hover:underline"
+              className="shrink-0 text-sm font-semibold text-brand underline underline-offset-4 transition-opacity duration-150 hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
-              View all →
+              View All
             </a>
           </div>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -356,21 +375,31 @@ export default function ProductDetailLive({
                 <a
                   key={item.sku}
                   href={relHref}
-                  className="group flex items-center gap-4 rounded-xl border border-line bg-surface p-3 transition-all hover:border-line-strong hover:shadow-xs"
+                  className="group flex min-w-0 items-center gap-4 rounded-lg border border-line bg-surface p-3 transition-[border-color,box-shadow] duration-150 hover:border-line-strong hover:shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
-                  <div className="h-20 w-16 shrink-0 overflow-hidden rounded-lg border border-line bg-surface-muted">
+                  <div className="h-20 w-16 shrink-0 overflow-hidden rounded-sm border border-line bg-surface-muted">
                     {relPhoto ? (
-                      <img src={item.image} alt={item.name} className="h-full w-full object-cover" loading="lazy" />
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        width="64"
+                        height="80"
+                        className="h-full w-full object-cover"
+                        loading="lazy"
+                        decoding="async"
+                      />
                     ) : (
                       <GarmentSilhouette icon={relIcon} compact />
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="font-mono text-[10px] font-semibold text-ink-subtle">{item.sku}</span>
-                    <h3 className="truncate font-display text-sm font-bold text-ink group-hover:text-brand">
+                    <span translate="no" className="font-mono text-[10px] font-semibold text-ink-subtle">
+                      {item.sku}
+                    </span>
+                    <h3 className="truncate font-display text-sm font-semibold text-ink transition-colors duration-150 group-hover:text-brand">
                       {item.name}
                     </h3>
-                    <p className="mt-1 font-mono text-xs text-ink-muted tabular-nums">
+                    <p className="mt-1 truncate font-mono text-xs text-ink-muted tabular-nums">
                       {hasValidPrice(item.priceInr) ? `${formatInr(item.priceInr)}/${item.priceUnit || 'pc'}` : 'Rate on WhatsApp'}
                       {' · '}
                       {hasValidMoq(item.moq) ? `MOQ ${formatMoq(item.moq, item.moqUnit)}` : 'MOQ inquiry'}
@@ -383,12 +412,12 @@ export default function ProductDetailLive({
         </section>
       )}
 
-      {/* Sticky Mobile WhatsApp CTA */}
+      {/* Sticky Mobile WhatsApp CTA with Safe-Area Inset */}
       {whatsappUrl && (
-        <div className="fixed right-0 bottom-0 left-0 z-30 border-t border-line bg-surface/96 px-4 py-3 backdrop-blur-md md:hidden print:hidden">
+        <div className="fixed right-0 bottom-0 left-0 z-30 border-t border-line bg-surface/96 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md md:hidden print:hidden">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <div className="truncate font-mono text-sm font-bold text-ink tabular-nums">
+              <div className="truncate font-mono text-sm font-semibold text-ink tabular-nums">
                 {hasPrice ? `${formatInr(product.priceInr)}/${product.priceUnit || 'pc'}` : 'Rate on WhatsApp'}
               </div>
               <div className="truncate text-[11px] font-medium text-ink-muted">
@@ -399,7 +428,7 @@ export default function ProductDetailLive({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-whatsapp px-5 text-sm font-bold text-white"
+              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-md bg-whatsapp px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-whatsapp-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               <WhatsAppIcon />
               WhatsApp

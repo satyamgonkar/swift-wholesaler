@@ -5,6 +5,7 @@ export interface Category {
   name: string;
   description: string;
   icon?: CategoryIcon;
+  parent?: string | null;
 }
 
 export interface Product {

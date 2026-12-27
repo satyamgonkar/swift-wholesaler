@@ -1,32 +1,145 @@
 [
   {
-    "slug": "t-shirts",
-    "name": "T-Shirts & Polos",
-    "description": "Crew necks, oversized cotton tees, and piqué knit polos packed for retail counters.",
-    "icon": "tshirt"
+    "slug": "women",
+    "name": "Women",
+    "description": "Women jackets, tops, dresses, corduroy palazzo, and baggy jeans in wholesale lots.",
+    "icon": "garment",
+    "parent": null
   },
   {
-    "slug": "shirts",
-    "name": "Shirts",
-    "description": "Everyday casual, linen-blend, and formal woven shirts supplied in assorted size sets.",
-    "icon": "shirt"
+    "slug": "men",
+    "name": "Men",
+    "description": "Men jackets, lowers, sweaters, jeans, shirts, t-shirts, and cargo pants in bulk sets.",
+    "icon": "shirt",
+    "parent": null
   },
   {
-    "slug": "denim-trousers",
-    "name": "Denim & Trousers",
-    "description": "Stretch denim, twill chinos, and cargo joggers bundled in waist-ratio lots.",
-    "icon": "trouser"
+    "slug": "kids",
+    "name": "Kids",
+    "description": "Kids jackets, sweaters, lowers, jeans, and t-shirts packed in assorted size ratios.",
+    "icon": "tshirt",
+    "parent": null
+  },
+
+  {
+    "slug": "women-jacket",
+    "name": "Women Jacket",
+    "description": "Wholesale women jackets.",
+    "icon": "hoodie",
+    "parent": "women"
   },
   {
-    "slug": "hoodies-fleece",
-    "name": "Hoodies & Fleece",
-    "description": "Pullover hoodies, crewneck sweatshirts, and seasonal fleece outerwear.",
-    "icon": "hoodie"
+    "slug": "women-top",
+    "name": "Women Top",
+    "description": "Wholesale women tops.",
+    "icon": "tshirt",
+    "parent": "women"
   },
   {
-    "slug": "ethnic-kurtas",
-    "name": "Kurtas & Ethnic",
-    "description": "Cotton and festive-blend kurtas prepared in color-wise wholesale bundles.",
-    "icon": "kurta"
+    "slug": "women-dress",
+    "name": "Women Dress",
+    "description": "Wholesale women dresses.",
+    "icon": "kurta",
+    "parent": "women"
+  },
+  {
+    "slug": "women-corduroy-palazzo",
+    "name": "Women Corduroy Palazzo",
+    "description": "Wholesale women corduroy palazzo sets.",
+    "icon": "trouser",
+    "parent": "women"
+  },
+  {
+    "slug": "women-baggy-jeans",
+    "name": "Women Baggy Jeans",
+    "description": "Wholesale women baggy jeans.",
+    "icon": "trouser",
+    "parent": "women"
+  },
+
+  {
+    "slug": "men-jacket",
+    "name": "Jacket",
+    "description": "Wholesale men jackets.",
+    "icon": "hoodie",
+    "parent": "men"
+  },
+  {
+    "slug": "men-lower",
+    "name": "Lower",
+    "description": "Wholesale men lowers & trackpants.",
+    "icon": "trouser",
+    "parent": "men"
+  },
+  {
+    "slug": "men-sweater",
+    "name": "Sweater",
+    "description": "Wholesale men sweaters.",
+    "icon": "hoodie",
+    "parent": "men"
+  },
+  {
+    "slug": "men-jeans",
+    "name": "Jeans",
+    "description": "Wholesale men denim jeans.",
+    "icon": "trouser",
+    "parent": "men"
+  },
+  {
+    "slug": "men-shirt",
+    "name": "Shirt",
+    "description": "Wholesale men shirts.",
+    "icon": "shirt",
+    "parent": "men"
+  },
+  {
+    "slug": "men-tshirt",
+    "name": "T-Shirt",
+    "description": "Wholesale men t-shirts.",
+    "icon": "tshirt",
+    "parent": "men"
+  },
+  {
+    "slug": "men-cargo-pant",
+    "name": "Cargo Pant",
+    "description": "Wholesale men cargo pants.",
+    "icon": "trouser",
+    "parent": "men"
+  },
+
+  {
+    "slug": "kids-jacket",
+    "name": "Kids Jacket",
+    "description": "Wholesale kids jackets.",
+    "icon": "hoodie",
+    "parent": "kids"
+  },
+  {
+    "slug": "kids-sweater",
+    "name": "Sweater",
+    "description": "Wholesale kids sweaters.",
+    "icon": "hoodie",
+    "parent": "kids"
+  },
+  {
+    "slug": "kids-lower",
+    "name": "Lower",
+    "description": "Wholesale kids lowers.",
+    "icon": "trouser",
+    "parent": "kids"
+  },
+  {
+    "slug": "kids-jeans",
+    "name": "Jeans",
+    "description": "Wholesale kids jeans.",
+    "icon": "trouser",
+    "parent": "kids"
+  },
+  {
+    "slug": "kids-tshirt",
+    "name": "T-Shirt",
+    "description": "Wholesale kids t-shirts.",
+    "icon": "tshirt",
+    "parent": "kids"
   }
 ]

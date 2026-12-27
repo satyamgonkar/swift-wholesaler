@@ -1,16 +1,16 @@
 {
   "brandName": "Swift Wholesaler",
-  "legalName": "Swift Wholesaler (Replace with registered business name)",
+  "legalName": "Swift Wholesaler",
   "tagline": "Direct B2B wholesale apparel catalog with transparent MOQ, ₹/INR rates, and one-tap WhatsApp ordering.",
-  "description": "Browse multi-category wholesale garments, check minimum order quantities (MOQ) and bulk INR rates, and connect directly with Swift Wholesaler on WhatsApp. No account or checkout required.",
+  "description": "Browse multi-category wholesale garments from Panipat, Haryana, check minimum order quantities (MOQ) and bulk INR rates, and connect directly with Swift Wholesaler on WhatsApp. No account or checkout required.",
   "siteUrl": "https://swiftwholesaler.example",
-  "whatsappNumber": "910000000000",
-  "phoneDisplay": "+91 00000 00000 (Placeholder)",
-  "email": "sales@swiftwholesaler.example",
-  "city": "City, State (Update in src/data/site.json)",
-  "address": "Warehouse / Market Address — update in src/data/site.json",
+  "whatsappNumber": "919215160786",
+  "phoneDisplay": "+91 92151 60786",
+  "email": "Alijulfikar40@gmail.com",
+  "city": "Panipat, Haryana",
+  "address": "Near Salini Gas Godown, Barsat Road, Panipat, Haryana - 132103",
   "businessHours": "Mon–Sat, 10:00 AM – 7:00 PM IST",
-  "gstin": "GSTIN Pending — update in src/data/site.json",
+  "gstin": "GSTIN Pending — update in Admin Settings",
   "currency": "INR",
-  "isPlaceholderConfig": true
+  "isPlaceholderConfig": false
 }

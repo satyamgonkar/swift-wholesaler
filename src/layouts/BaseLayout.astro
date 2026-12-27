@@ -2,6 +2,7 @@
 import '@/styles/global.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
+import AgentationOverlay from '@/components/AgentationOverlay';
 import defaultSite from '@/data/site.json';
 import defaultCategories from '@/data/categories.json';
 import { buildCanonicalUrl, safeJsonLd } from '@/lib/seo';
@@ -34,7 +35,7 @@ const fullTitle = title.includes(site.brandName) ? title : `${title} | ${site.br
 <html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta
@@ -43,7 +44,21 @@ const fullTitle = title.includes(site.brandName) ? title : `${title} | ${site.br
     />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#16233b" />
+    <meta id="meta-theme-color" name="theme-color" content="#f7f4ee" />
+
+    <!-- Prevent theme flash on load -->
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('sw-theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const dark = saved === 'dark' || (saved !== 'light' && prefersDark);
+          document.documentElement.classList.toggle('dark', dark);
+          const meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', dark ? '#0d131d' : '#f7f4ee');
+        } catch {}
+      })();
+    </script>
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -58,11 +73,11 @@ const fullTitle = title.includes(site.brandName) ? title : `${title} | ${site.br
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
 
-    <!-- Fonts -->
+    <!-- Woven Measure Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
 
@@ -70,12 +85,12 @@ const fullTitle = title.includes(site.brandName) ? title : `${title} | ${site.br
       <script is:inline type="application/ld+json" set:html={safeJsonLd(entry)} />
     ))}
   </head>
-  <body class="flex min-h-screen flex-col bg-canvas text-ink">
+  <body class="flex min-h-screen flex-col overflow-x-clip bg-canvas text-ink">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      class="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-3 focus-visible:left-3 focus-visible:z-50 focus-visible:rounded-md focus-visible:bg-brand focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:font-semibold focus-visible:text-canvas focus-visible:shadow-lg"
     >
-      Skip to content
+      Skip to Content
     </a>
 
     <Header site={site} />
@@ -85,5 +100,6 @@ const fullTitle = title.includes(site.brandName) ? title : `${title} | ${site.br
     </main>
 
     <Footer site={site} categories={categories} />
+    <AgentationOverlay client:only="react" />
   </body>
 </html>

@@ -167,4 +167,31 @@ describe('formatters and helpers', () => {
     );
     expect(grouped.map((g) => g.category.slug)).toEqual(['t-shirts', 'shirts', 'denim-trousers', 'other']);
   });
+
+  it('supports 3-tier main category rollup (Women / Men / Kids) and subcategory filtering', () => {
+    const hierarchy: Category[] = [
+      { slug: 'women', name: 'Women', description: '', parent: null },
+      { slug: 'men', name: 'Men', description: '', parent: null },
+      { slug: 'women-jacket', name: 'Women Jacket', description: '', parent: 'women' },
+      { slug: 'women-corduroy-palazzo', name: 'Women Corduroy Palazzo', description: '', parent: 'women' },
+      { slug: 'men-cargo-pant', name: 'Cargo Pant', description: '', parent: 'men' },
+    ];
+    const items: Product[] = [
+      { sku: 'W1', name: 'Women Jacket', category: 'women-jacket', moq: null, moqUnit: 'pcs', priceInr: null, priceUnit: 'pc', image: '' },
+      { sku: 'W2', name: 'Women Corduroy Palazzo', category: 'women-corduroy-palazzo', moq: null, moqUnit: 'pcs', priceInr: null, priceUnit: 'pc', image: '' },
+      { sku: 'M1', name: 'Men Cargo Pant', category: 'men-cargo-pant', moq: null, moqUnit: 'pcs', priceInr: null, priceUnit: 'pc', image: '' },
+    ];
+
+    expect(filterProducts(items, { category: 'women' }, hierarchy).map((p) => p.sku)).toEqual(['W1', 'W2']);
+    expect(filterProducts(items, { category: 'women-corduroy-palazzo' }, hierarchy).map((p) => p.sku)).toEqual(['W2']);
+    expect(countByCategory(items, hierarchy)).toMatchObject({
+      all: 3,
+      women: 2,
+      men: 1,
+      'women-jacket': 1,
+      'women-corduroy-palazzo': 1,
+      'men-cargo-pant': 1,
+    });
+    expect(groupProductsByCategory(items, hierarchy).map((g) => g.category.slug)).toEqual(['women', 'men']);
+  });
 });

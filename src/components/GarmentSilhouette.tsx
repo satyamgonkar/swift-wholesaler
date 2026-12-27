@@ -8,18 +8,27 @@ interface Props {
 
 export function resolveCategoryIcon(categorySlug: string): CategoryIcon {
   const s = categorySlug.toLowerCase();
-  if (s.includes('tee') || s.includes('t-shirt') || s.includes('tshirt') || s.includes('polo')) return 'tshirt';
+  if (s.includes('tee') || s.includes('t-shirt') || s.includes('tshirt') || s.includes('polo') || s.includes('top')) return 'tshirt';
   if (s.includes('shirt')) return 'shirt';
-  if (s.includes('denim') || s.includes('jean') || s.includes('trouser') || s.includes('pant') || s.includes('cargo')) return 'trouser';
-  if (s.includes('hoodie') || s.includes('fleece') || s.includes('winter') || s.includes('sweat')) return 'hoodie';
-  if (s.includes('kurta') || s.includes('ethnic')) return 'kurta';
+  if (
+    s.includes('denim') ||
+    s.includes('jean') ||
+    s.includes('trouser') ||
+    s.includes('pant') ||
+    s.includes('cargo') ||
+    s.includes('lower') ||
+    s.includes('palazzo') ||
+    s.includes('baggy')
+  ) return 'trouser';
+  if (s.includes('hoodie') || s.includes('fleece') || s.includes('winter') || s.includes('sweat') || s.includes('jacket')) return 'hoodie';
+  if (s.includes('kurta') || s.includes('ethnic') || s.includes('dress')) return 'kurta';
   return 'garment';
 }
 
 export function GarmentSilhouette({ icon = 'garment', label = 'Photo pending', compact = false }: Props) {
   return (
     <div className="media-placeholder-grid relative flex h-full w-full flex-col items-center justify-center p-5 text-center select-none">
-      <div className="pointer-events-none absolute inset-3 rounded-lg border border-dashed border-line-strong/75" />
+      <div className="pointer-events-none absolute inset-3 rounded-sm border border-dashed border-line-strong/80" />
       <svg
         viewBox="0 0 80 80"
         fill="none"
@@ -65,9 +74,9 @@ export function GarmentSilhouette({ icon = 'garment', label = 'Photo pending', c
         )}
       </svg>
       {!compact && (
-        <span className="mt-3 rounded-full border border-line bg-surface/90 px-2.5 py-1 text-[11px] font-medium tracking-wide text-ink-muted">
-          {label}
-        </span>
+      <span className="mt-3 rounded-sm border border-line bg-surface/94 px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.08em] text-ink-muted uppercase">
+        {label}
+      </span>
       )}
     </div>
   );

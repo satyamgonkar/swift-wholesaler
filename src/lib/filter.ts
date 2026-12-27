@@ -103,24 +103,43 @@ export function filterProducts(
   const activeCategory = normalizeText(criteria.category);
   const sort: SortOption = criteria.sort ?? 'default';
 
-  const categoryNameMap = new Map<string, string>();
+  const categoryMap = new Map<string, Category>();
+  const childSlugsByParent = new Map<string, Set<string>>();
   for (const cat of categories) {
-    categoryNameMap.set(normalizeText(cat.slug), normalizeText(cat.name));
+    const slug = normalizeText(cat.slug);
+    categoryMap.set(slug, cat);
+    if (cat.parent) {
+      const parentSlug = normalizeText(cat.parent);
+      if (!childSlugsByParent.has(parentSlug)) {
+        childSlugsByParent.set(parentSlug, new Set());
+      }
+      childSlugsByParent.get(parentSlug)!.add(slug);
+    }
   }
+
+  const allowedCategorySlugs =
+    activeCategory && activeCategory !== 'all'
+      ? new Set([activeCategory, ...(childSlugsByParent.get(activeCategory) ?? [])])
+      : null;
 
   const filtered = products.filter((product) => {
     const productCat = normalizeText(product.category);
-    if (activeCategory && activeCategory !== 'all' && productCat !== activeCategory) {
+    if (allowedCategorySlugs && !allowedCategorySlugs.has(productCat)) {
       return false;
     }
 
     if (tokens.length === 0) return true;
 
+    const catObj = categoryMap.get(productCat);
+    const parentObj = catObj?.parent ? categoryMap.get(normalizeText(catObj.parent)) : undefined;
+
     const haystack = [
       product.sku,
       product.name,
       productCat,
-      categoryNameMap.get(productCat) ?? '',
+      catObj?.name ?? '',
+      parentObj?.name ?? '',
+      parentObj?.slug ?? '',
       product.fabric ?? '',
       product.packDetails ?? '',
       product.sizes ?? '',
@@ -163,11 +182,21 @@ export function filterProducts(
   });
 }
 
-export function countByCategory(products: Product[]): Record<string, number> {
+export function countByCategory(products: Product[], categories: Category[] = []): Record<string, number> {
   const counts: Record<string, number> = { all: products.length };
+  const parentBySlug = new Map<string, string>();
+  for (const cat of categories) {
+    if (cat.parent) {
+      parentBySlug.set(normalizeText(cat.slug), normalizeText(cat.parent));
+    }
+  }
   for (const product of products) {
     const key = normalizeText(product.category);
     counts[key] = (counts[key] ?? 0) + 1;
+    const parent = parentBySlug.get(key);
+    if (parent) {
+      counts[parent] = (counts[parent] ?? 0) + 1;
+    }
   }
   return counts;
 }
@@ -176,6 +205,46 @@ export function groupProductsByCategory(
   products: Product[],
   categories: Category[],
 ): Array<{ category: Category; products: Product[] }> {
+  const topLevel = categories.filter((c) => !c.parent);
+  const hasHierarchy = categories.some((c) => Boolean(c.parent));
+
+  if (hasHierarchy && topLevel.length > 0) {
+    const parentBySlug = new Map<string, string>();
+    for (const cat of categories) {
+      const slug = normalizeText(cat.slug);
+      parentBySlug.set(slug, cat.parent ? normalizeText(cat.parent) : slug);
+    }
+
+    const topSlugs = new Set(topLevel.map((c) => normalizeText(c.slug)));
+    const grouped = topLevel
+      .map((category) => {
+        const target = normalizeText(category.slug);
+        return {
+          category,
+          products: products.filter((p) => parentBySlug.get(normalizeText(p.category)) === target),
+        };
+      })
+      .filter((entry) => entry.products.length > 0);
+
+    const uncategorized = products.filter((p) => {
+      const resolved = parentBySlug.get(normalizeText(p.category));
+      return !resolved || !topSlugs.has(resolved);
+    });
+    if (uncategorized.length > 0) {
+      grouped.push({
+        category: {
+          slug: 'other',
+          name: 'Other Wholesale Lots',
+          description: 'Additional garments added directly from the catalog manager.',
+          icon: 'garment',
+          parent: null,
+        },
+        products: uncategorized,
+      });
+    }
+    return grouped;
+  }
+
   const knownSlugs = new Set(categories.map((c) => normalizeText(c.slug)));
   const grouped = categories
     .map((category) => ({

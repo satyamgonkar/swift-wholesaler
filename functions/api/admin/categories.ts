@@ -3,7 +3,7 @@ import { slugifyCategory } from '../../_lib/db';
 import { jsonResponse } from '../../_lib/security';
 
 export const onRequestPost: PagesFunction<Env, string, FunctionData> = async ({ request, env }) => {
-  let body: { name?: unknown; description?: unknown; icon?: unknown };
+  let body: { name?: unknown; description?: unknown; icon?: unknown; parent?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -16,6 +16,8 @@ export const onRequestPost: PagesFunction<Env, string, FunctionData> = async ({ 
   const allowedIcons = new Set(['tshirt', 'shirt', 'trouser', 'hoodie', 'kurta', 'garment']);
   const icon =
     typeof body.icon === 'string' && allowedIcons.has(body.icon) ? body.icon : 'garment';
+  const parent =
+    typeof body.parent === 'string' && body.parent.trim() ? body.parent.trim().toLowerCase().slice(0, 64) : null;
 
   const slug = slugifyCategory(name);
   if (!name || !slug) {
@@ -23,9 +25,9 @@ export const onRequestPost: PagesFunction<Env, string, FunctionData> = async ({ 
   }
 
   const existing = await env.DB
-    .prepare('SELECT slug, name, description, icon FROM categories WHERE slug = ?')
+    .prepare('SELECT slug, name, description, icon, parent FROM categories WHERE slug = ?')
     .bind(slug)
-    .first<{ slug: string; name: string; description: string; icon: string }>();
+    .first<{ slug: string; name: string; description: string; icon: string; parent: string | null }>();
 
   if (existing) {
     return jsonResponse({ category: existing }, 200);
@@ -37,13 +39,13 @@ export const onRequestPost: PagesFunction<Env, string, FunctionData> = async ({ 
 
   await env.DB
     .prepare(
-      'INSERT INTO categories (slug, name, description, icon, sort_order) VALUES (?, ?, ?, ?, ?)',
+      'INSERT INTO categories (slug, name, description, icon, parent, sort_order) VALUES (?, ?, ?, ?, ?, ?)',
     )
-    .bind(slug, name, description, icon, (maxOrder?.m ?? 0) + 1)
+    .bind(slug, name, description, icon, parent, (maxOrder?.m ?? 0) + 1)
     .run();
 
   return jsonResponse(
-    { category: { slug, name, description, icon } },
+    { category: { slug, name, description, icon, parent } },
     201,
   );
 };
