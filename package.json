@@ -13,6 +13,9 @@
     "preview": "astro preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:integration": "node tests/integration/verify-app.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
+    "verify": "npm test && npm run check:functions && npm run build && npm run check:seo",
     "db:init:local": "npx wrangler d1 execute swift-wholesaler-db --local --file=db/schema.sql && npx wrangler d1 execute swift-wholesaler-db --local --file=db/seed.sql",
     "db:init:remote": "npx wrangler d1 execute swift-wholesaler-db --remote --file=db/schema.sql && npx wrangler d1 execute swift-wholesaler-db --remote --file=db/seed.sql",
     "hash:admin": "node scripts/hash-password.mjs"

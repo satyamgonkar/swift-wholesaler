@@ -200,6 +200,171 @@ html.dark {
   will-change: transform, opacity;
 }
 
+/* ── Venom Buttons (Living Liquid-Ink Symbiote Hover System) ─────────────── */
+@layer components {
+.venom-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    color 240ms ease;
+  will-change: transform;
+}
+
+.venom-btn::before {
+  content: "";
+  position: absolute;
+  top: 108%;
+  left: 50%;
+  z-index: -1;
+  width: 175%;
+  height: 290%;
+  border-radius: 42% 58% 48% 52% / 56% 42% 58% 44%;
+  transform: translate(-50%, 0%) scale(0.86) rotate(0deg);
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 520ms ease;
+  pointer-events: none;
+}
+
+.venom-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.24) 48%,
+    rgba(255, 255, 255, 0.06) 58%,
+    transparent 74%
+  );
+  transform: translateX(-125%);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.venom-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.venom-btn:hover:not(:disabled)::before {
+  border-radius: 48% 52% 42% 58% / 44% 56% 42% 58%;
+  transform: translate(-50%, -62%) scale(1.06) rotate(14deg);
+}
+
+.venom-btn:hover:not(:disabled)::after {
+  transform: translateX(125%);
+}
+
+.venom-btn:active:not(:disabled) {
+  transform: translateY(0.5px) scale(0.975);
+}
+
+/* Primary Vat-Indigo / Obsidian Symbiote */
+.venom-btn-primary {
+  background-color: var(--sw-brand);
+  color: var(--sw-canvas);
+  border: 1px solid var(--sw-brand);
+  box-shadow: 0 4px 14px -6px rgba(13, 19, 29, 0.48);
+}
+
+.venom-btn-primary::before {
+  background: radial-gradient(circle at 38% 32%, #243658 0%, #090e17 68%, #04060a 100%);
+}
+
+html.dark .venom-btn-primary::before {
+  background: radial-gradient(circle at 38% 32%, #ffffff 0%, #e7dfd0 65%, #cfb992 100%);
+}
+
+.venom-btn-primary:hover:not(:disabled) {
+  box-shadow: 0 12px 24px -10px rgba(13, 19, 29, 0.65);
+}
+
+html.dark .venom-btn-primary:hover:not(:disabled) {
+  color: #0d131d;
+  box-shadow: 0 12px 24px -10px rgba(231, 223, 208, 0.32);
+}
+
+/* WhatsApp Selvedge-Emerald Symbiote */
+.venom-btn-whatsapp {
+  background-color: var(--sw-whatsapp);
+  color: #ffffff;
+  border: 1px solid transparent;
+  box-shadow: 0 4px 14px -6px rgba(19, 122, 68, 0.55);
+}
+
+.venom-btn-whatsapp::before {
+  background: radial-gradient(circle at 38% 30%, #19a059 0%, #094022 65%, #061d12 100%);
+}
+
+.venom-btn-whatsapp:hover:not(:disabled) {
+  box-shadow: 0 12px 26px -10px rgba(19, 122, 68, 0.72);
+}
+
+/* Ghost / Outlined Liquid Ink Fill */
+.venom-btn-ghost {
+  background-color: var(--sw-surface);
+  color: var(--sw-ink);
+  border: 1px solid var(--sw-line-strong);
+  box-shadow: 0 2px 8px -6px rgba(20, 33, 56, 0.25);
+}
+
+.venom-btn-ghost::before {
+  background: radial-gradient(circle at 40% 35%, #233350 0%, #0e1624 72%, #070b12 100%);
+}
+
+html.dark .venom-btn-ghost::before {
+  background: radial-gradient(circle at 40% 35%, #f3efe6 0%, #d8ccb7 72%, #baa581 100%);
+}
+
+.venom-btn-ghost:hover:not(:disabled) {
+  color: var(--sw-canvas);
+  border-color: var(--sw-brand);
+  box-shadow: 0 10px 22px -10px rgba(20, 33, 56, 0.45);
+}
+
+/* Subtle Toggle Surface Sheen */
+.venom-btn-toggle {
+  background-color: var(--sw-canvas);
+  color: var(--sw-ink);
+  border: 1px solid var(--sw-line);
+}
+
+.venom-btn-toggle::before {
+  background: radial-gradient(circle at 40% 35%, rgba(20, 33, 56, 0.14) 0%, rgba(20, 33, 56, 0.08) 70%, transparent 100%);
+}
+
+html.dark .venom-btn-toggle::before {
+  background: radial-gradient(circle at 40% 35%, rgba(231, 223, 208, 0.18) 0%, rgba(209, 170, 112, 0.12) 70%, transparent 100%);
+}
+
+.venom-btn-toggle:hover:not(:disabled) {
+  border-color: var(--sw-line-strong);
+  box-shadow: 0 8px 18px -10px rgba(20, 33, 56, 0.35);
+}
+
+/* Subtle Ochre Highlight Variant for Banner CTA on Dark Brand Strip */
+.venom-btn-inverse {
+  background-color: var(--sw-whatsapp);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.45);
+}
+
+.venom-btn-inverse::before {
+  background: radial-gradient(circle at 38% 30%, #24b367 0%, #0d5e33 65%, #072917 100%);
+}
+
+.venom-btn-inverse:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.38);
+  box-shadow: 0 14px 28px -10px rgba(19, 122, 68, 0.8);
+}
+}
+
 /* Performance hint for large catalog grids */
 .catalog-card-cv {
   content-visibility: auto;
@@ -230,8 +395,14 @@ html.dark {
   html {
     scroll-behavior: auto;
   }
-  .depth-card-slot {
+  .depth-card-slot,
+  .venom-btn,
+  .venom-btn::before,
+  .venom-btn::after {
     transition-duration: 0.01ms !important;
+  }
+  .venom-btn:hover:not(:disabled) {
+    transform: none;
   }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;

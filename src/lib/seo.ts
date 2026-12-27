@@ -13,22 +13,30 @@ export function safeJsonLd(data: unknown): string {
 
 export function buildOrganizationJsonLd(site: SiteConfig) {
   const url = buildCanonicalUrl(site.siteUrl, '/');
+  const cityParts = site.city.split(',').map((s) => s.trim());
+  const postalMatch = site.address.match(/\b(\d{6})\b/);
   return {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
+    '@type': ['Organization', 'WholesaleStore'],
     name: site.brandName,
     legalName: site.legalName,
     url,
     description: site.description,
     email: site.email,
+    telephone: site.phoneDisplay,
     address: {
       '@type': 'PostalAddress',
       streetAddress: site.address,
+      addressLocality: cityParts[0] || undefined,
+      addressRegion: cityParts[1] || undefined,
+      postalCode: postalMatch?.[1] || undefined,
       addressCountry: 'IN',
     },
+    areaServed: 'IN',
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'wholesale sales',
+      telephone: site.phoneDisplay,
       areaServed: 'IN',
       availableLanguage: ['English', 'Hindi'],
     },

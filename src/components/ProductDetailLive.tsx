@@ -133,7 +133,7 @@ export default function ProductDetailLive({
         <div className="mt-6 flex justify-center gap-3">
           <a
             href="/"
-            className="inline-flex h-10 items-center rounded-md bg-brand px-4 text-sm font-semibold text-canvas transition-colors duration-150 hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="venom-btn venom-btn-primary inline-flex h-10 items-center rounded-md px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             Back to Catalog
           </a>
@@ -215,7 +215,7 @@ export default function ProductDetailLive({
             <button
               type="button"
               onClick={handleCopySku}
-              className="inline-flex items-center gap-1.5 rounded-sm border border-line bg-canvas px-2.5 py-1 font-mono text-[11px] font-semibold text-ink-muted transition-colors duration-150 hover:border-line-strong hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="venom-btn venom-btn-toggle inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1 font-mono text-[11px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               <span translate="no">{copied ? 'SKU Copied' : `Copy SKU: ${product.sku}`}</span>
             </button>
@@ -291,7 +291,7 @@ export default function ProductDetailLive({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-md bg-whatsapp px-6 text-sm font-semibold text-white transition-colors duration-150 hover:bg-whatsapp-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  className="venom-btn venom-btn-whatsapp inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-md px-6 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   <WhatsAppIcon />
                   Order or Enquire on WhatsApp
@@ -304,7 +304,7 @@ export default function ProductDetailLive({
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex h-12 items-center justify-center rounded-md border border-line bg-surface px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:border-line-strong hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand print:hidden"
+                className="venom-btn venom-btn-ghost inline-flex h-12 items-center justify-center rounded-md px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand print:hidden"
               >
                 Print Spec
               </button>
@@ -428,7 +428,7 @@ export default function ProductDetailLive({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-md bg-whatsapp px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-whatsapp-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="venom-btn venom-btn-whatsapp inline-flex h-11 shrink-0 items-center gap-2 rounded-md px-5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               <WhatsAppIcon />
               WhatsApp
