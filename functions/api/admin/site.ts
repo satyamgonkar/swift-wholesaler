@@ -26,7 +26,7 @@ export const onRequestPut: PagesFunction<Env, string, FunctionData> = async ({ r
     .first<DbSiteRow>();
 
   const next = {
-    brandName: str('brandName', 80, existing?.brand_name ?? 'Swift Wholesaler'),
+    brandName: str('brandName', 80, existing?.brand_name ?? 'JK ENTERPRISES'),
     legalName: str('legalName', 140, existing?.legal_name ?? ''),
     tagline: str('tagline', 220, existing?.tagline ?? ''),
     description: str('description', 320, existing?.description ?? ''),

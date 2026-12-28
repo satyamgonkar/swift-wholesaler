@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Automated static SEO verification script for Swift Wholesaler.
+ * Automated static SEO verification script for JK ENTERPRISES.
  * Inspects dist/ HTML pages, sitemap.xml, robots.txt, JSON-LD, meta tags,
  * canonical URLs, OpenGraph, heading hierarchy, image alt/dimensions, and security hygiene.
  */

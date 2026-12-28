@@ -31,8 +31,8 @@ INSERT OR IGNORE INTO site_settings (
   whatsapp_number, phone_display, email, city, address, business_hours, gstin, currency
 ) VALUES (
   1,
-  'Swift Wholesaler',
-  'Swift Wholesaler',
+  'JK ENTERPRISES',
+  'JK ENTERPRISES',
   'Wholesale thrift store supplying surplus clothes with transparent MOQ, ₹/INR rates, and one-tap WhatsApp ordering.',
   'Wholesale thrift store in Panipat, Haryana with all surplus clothes. Browse Women, Men & Kids lots, check MOQ & ₹/INR rates, and order on WhatsApp.',
   'https://swiftwholesaler.example',

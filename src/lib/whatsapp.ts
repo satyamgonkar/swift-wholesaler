@@ -12,7 +12,7 @@ export function buildWhatsappMessage(
   brandName: string,
 ): string {
   const lines = [
-    `Hello ${brandName.trim() || 'Swift Wholesaler'},`,
+    `Hello ${brandName.trim() || 'JK ENTERPRISES'},`,
     `I would like to enquire about this wholesale item:`,
     `• Product: ${product.name.trim()}`,
     `• SKU: ${product.sku.trim()}`,
@@ -56,7 +56,7 @@ export function buildGeneralWhatsappUrl(
   if (!number) return '';
   const note = customNote?.trim();
   const message = note
-    ? `Hello ${config.brandName.trim() || 'Swift Wholesaler'},\n${note}`
-    : `Hello ${config.brandName.trim() || 'Swift Wholesaler'},\nI am interested in wholesale apparel rates, MOQ details, and current stock availability.`;
+    ? `Hello ${config.brandName.trim() || 'JK ENTERPRISES'},\n${note}`
+    : `Hello ${config.brandName.trim() || 'JK ENTERPRISES'},\nI am interested in wholesale apparel rates, MOQ details, and current stock availability.`;
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }

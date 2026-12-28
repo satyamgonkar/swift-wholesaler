@@ -127,7 +127,7 @@ function formToPreviewProduct(form: EditorFormState): Product {
 }
 
 const DEFAULT_SITE: SiteConfig = {
-  brandName: 'Swift Wholesaler',
+  brandName: 'JK ENTERPRISES',
   legalName: '',
   tagline: '',
   description: '',

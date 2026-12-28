@@ -1,8 +1,8 @@
 import type { Category, Product, SiteConfig } from '@/lib/types';
 
 export const testSite: SiteConfig = {
-  brandName: 'Swift Wholesaler',
-  legalName: 'Swift Wholesaler',
+  brandName: 'JK ENTERPRISES',
+  legalName: 'JK ENTERPRISES',
   tagline: 'Panipat Surplus & Thrift Wholesale',
   description: 'Direct B2B thrift and surplus apparel catalog.',
   siteUrl: 'https://swiftwholesaler.example',
