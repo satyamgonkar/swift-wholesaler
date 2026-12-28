@@ -1,293 +1,1686 @@
 [
   {
     "sku": "SW-WM-101",
-    "name": "Women Jacket",
+    "name": "Women Olive Puffer Jacket",
+    "category": "women-jacket",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "/images/sw-wm-101.webp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Matte Shell / Quilted",
+    "sizes": "S – XL",
+    "colors": [
+      "Olive"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Matte nylon shell puffer winter jacket in olive green. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "women",
+      "jacket",
+      "puffer",
+      "winter",
+      "outerwear"
+    ]
+  },
+  {
+    "sku": "SW-WM-101-2",
+    "name": "Women Denim Trucker Jacket",
     "category": "women-jacket",
     "moq": null,
     "moqUnit": "pcs",
     "priceInr": null,
     "priceUnit": "pc",
     "image": "",
-    "packDetails": "Assorted lot — update in Admin",
-    "fabric": "Confirm on WhatsApp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Denim",
     "sizes": "S – XL",
-    "colors": [],
+    "colors": [
+      "Medium Blue"
+    ],
     "dispatch": "Confirm on WhatsApp",
-    "description": "Wholesale women jacket slot. Sign in as Admin to upload your real photo, MOQ, and ₹/INR rate.",
-    "tags": ["women", "jacket", "outerwear", "winter"]
+    "description": "Vintage medium-wash blue cropped denim button-front jacket. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "women",
+      "jacket",
+      "denim",
+      "trucker"
+    ]
+  },
+  {
+    "sku": "SW-WM-101-3",
+    "name": "Women Camel Corduroy Jacket",
+    "category": "women-jacket",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "/images/sw-wm-101-3.webp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Corduroy",
+    "sizes": "S – XL",
+    "colors": [
+      "Camel"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Warm camel brown corduroy collared jacket with chest pockets. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "women",
+      "jacket",
+      "corduroy",
+      "cotrise",
+      "winter"
+    ]
+  },
+  {
+    "sku": "SW-WM-101-4",
+    "name": "Women Charcoal Bomber Jacket",
+    "category": "women-jacket",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "/images/sw-wm-101-4.webp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Twill",
+    "sizes": "S – XL",
+    "colors": [
+      "Charcoal Black"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Cropped charcoal black utility bomber jacket with ribbed cuffs. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "women",
+      "jacket",
+      "bomber",
+      "utility"
+    ]
   },
   {
     "sku": "SW-WM-102",
-    "name": "Women Top",
+    "name": "Women Ivory Ribbed Knit Top",
+    "category": "women-top",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "/images/sw-wm-102.webp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Ribbed Knit",
+    "sizes": "S – XL",
+    "colors": [
+      "Ivory Cream"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Soft ivory cream ribbed knit long-sleeve fitted top. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "women",
+      "top",
+      "knit",
+      "ribbed"
+    ]
+  },
+  {
+    "sku": "SW-WM-102-2",
+    "name": "Women Dusty Rose Peplum Blouse",
+    "category": "women-top",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "/images/sw-wm-102-2.webp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton",
+    "sizes": "S – XL",
+    "colors": [
+      "Dusty Rose"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Soft cotton peplum blouse with puff sleeves in dusty rose. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "women",
+      "top",
+      "blouse",
+      "peplum"
+    ]
+  },
+  {
+    "sku": "SW-WM-102-3",
+    "name": "Women Sage Linen Button Top",
     "category": "women-top",
     "moq": null,
     "moqUnit": "pcs",
     "priceInr": null,
     "priceUnit": "pc",
     "image": "",
-    "packDetails": "Assorted lot — update in Admin",
-    "fabric": "Confirm on WhatsApp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Linen Blend",
     "sizes": "S – XL",
-    "colors": [],
+    "colors": [
+      "Sage Green"
+    ],
     "dispatch": "Confirm on WhatsApp",
-    "description": "Wholesale women top slot. Sign in as Admin to upload your real photo, MOQ, and ₹/INR rate.",
-    "tags": ["women", "top", "tops"]
+    "description": "Cropped casual sage green linen button-down top. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "women",
+      "top",
+      "linen",
+      "casual"
+    ]
+  },
+  {
+    "sku": "SW-WM-102-4",
+    "name": "Women Navy Striped Tunic",
+    "category": "women-top",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton",
+    "sizes": "S – XL",
+    "colors": [
+      "Navy Stripe"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Relaxed fine-stripe cotton tunic top in classic navy. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "women",
+      "top",
+      "tunic",
+      "striped"
+    ]
   },
   {
     "sku": "SW-WM-103",
-    "name": "Women Dress",
+    "name": "Women Terracotta Midi Dress",
+    "category": "women-dress",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "/images/sw-wm-103.webp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton",
+    "sizes": "S – XL",
+    "colors": [
+      "Terracotta"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Breathable terracotta rust tiered cotton midi sundress. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "women",
+      "dress",
+      "midi",
+      "tiered"
+    ]
+  },
+  {
+    "sku": "SW-WM-103-2",
+    "name": "Women Navy Floral Wrap Dress",
+    "category": "women-dress",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "/images/sw-wm-103-2.webp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Rayon / Viscose",
+    "sizes": "S – XL",
+    "colors": [
+      "Navy Floral"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Small-floral printed wrap midi dress in deep navy blue. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "women",
+      "dress",
+      "wrap",
+      "floral"
+    ]
+  },
+  {
+    "sku": "SW-WM-103-3",
+    "name": "Women Oatmeal Shirt Dress",
+    "category": "women-dress",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "/images/sw-wm-103-3.webp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Linen Blend",
+    "sizes": "S – XL",
+    "colors": [
+      "Oatmeal Beige"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "A-line belted linen shirt dress in warm oatmeal beige. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "women",
+      "dress",
+      "linen",
+      "shirt dress"
+    ]
+  },
+  {
+    "sku": "SW-WM-103-4",
+    "name": "Women Forest Knit Skater Dress",
     "category": "women-dress",
     "moq": null,
     "moqUnit": "pcs",
     "priceInr": null,
     "priceUnit": "pc",
     "image": "",
-    "packDetails": "Assorted lot — update in Admin",
-    "fabric": "Confirm on WhatsApp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Knit Fabric",
     "sizes": "S – XL",
-    "colors": [],
+    "colors": [
+      "Forest Green"
+    ],
     "dispatch": "Confirm on WhatsApp",
-    "description": "Wholesale women dress slot. Sign in as Admin to upload your real photo, MOQ, and ₹/INR rate.",
-    "tags": ["women", "dress", "western"]
+    "description": "Long-sleeve pleated knit skater dress in forest green. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "women",
+      "dress",
+      "knit",
+      "skater"
+    ]
   },
   {
     "sku": "SW-WM-104",
-    "name": "Women Corduroy Palazzo",
+    "name": "Women Rust Corduroy Palazzo",
+    "category": "women-corduroy-palazzo",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "/images/sw-wm-104.webp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Corduroy",
+    "sizes": "Free / M – XL",
+    "colors": [
+      "Rust Brown"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "High-waist wide-leg ribbed corduroy (cotrise) palazzo in rust brown. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "women",
+      "corduroy",
+      "cotrise",
+      "palazzo",
+      "plazzo",
+      "bottoms"
+    ]
+  },
+  {
+    "sku": "SW-WM-104-2",
+    "name": "Women Olive Corduroy Palazzo",
+    "category": "women-corduroy-palazzo",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "/images/sw-wm-104-2.webp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Corduroy",
+    "sizes": "Free / M – XL",
+    "colors": [
+      "Dark Olive"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Elastic-waist wide-leg corduroy (cotrise) palazzo in dark olive. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "women",
+      "corduroy",
+      "cotrise",
+      "palazzo",
+      "plazzo",
+      "bottoms"
+    ]
+  },
+  {
+    "sku": "SW-WM-104-3",
+    "name": "Women Sand Corduroy Palazzo",
     "category": "women-corduroy-palazzo",
     "moq": null,
     "moqUnit": "pcs",
     "priceInr": null,
     "priceUnit": "pc",
     "image": "",
-    "packDetails": "Assorted lot — update in Admin",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
     "fabric": "Corduroy",
     "sizes": "Free / M – XL",
-    "colors": [],
+    "colors": [
+      "Sand Beige"
+    ],
     "dispatch": "Confirm on WhatsApp",
-    "description": "Wholesale women corduroy (cotrise) palazzo slot. Sign in as Admin to upload your real photo, MOQ, and ₹/INR rate.",
-    "tags": ["women", "corduroy", "cotrise", "palazzo", "plazzo", "bottoms"]
+    "description": "Flared fine-wale corduroy (cotrise) palazzo trousers in sand beige. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "women",
+      "corduroy",
+      "cotrise",
+      "palazzo",
+      "plazzo",
+      "bottoms"
+    ]
+  },
+  {
+    "sku": "SW-WM-104-4",
+    "name": "Women Cocoa Corduroy Palazzo",
+    "category": "women-corduroy-palazzo",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "/images/sw-wm-104-4.webp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Corduroy",
+    "sizes": "Free / M – XL",
+    "colors": [
+      "Chocolate Brown"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Pleated wide-leg corduroy (cotrise) palazzo in deep chocolate. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "women",
+      "corduroy",
+      "cotrise",
+      "palazzo",
+      "plazzo",
+      "bottoms"
+    ]
   },
   {
     "sku": "SW-WM-105",
-    "name": "Women Baggy Jeans",
+    "name": "Women Ice-Blue Baggy Jeans",
+    "category": "women-baggy-jeans",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "/images/sw-wm-105.webp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Denim",
+    "sizes": "26 – 34",
+    "colors": [
+      "Ice Blue"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Light vintage ice-blue high-waist wide-leg baggy jeans. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "women",
+      "baggy",
+      "jeans",
+      "denim"
+    ]
+  },
+  {
+    "sku": "SW-WM-105-2",
+    "name": "Women Indigo Baggy Jeans",
+    "category": "women-baggy-jeans",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "/images/sw-wm-105-2.webp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Denim",
+    "sizes": "26 – 34",
+    "colors": [
+      "Medium Indigo"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Classic medium indigo stonewashed relaxed baggy denim jeans. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "women",
+      "baggy",
+      "jeans",
+      "denim"
+    ]
+  },
+  {
+    "sku": "SW-WM-105-3",
+    "name": "Women Charcoal Baggy Jeans",
     "category": "women-baggy-jeans",
     "moq": null,
     "moqUnit": "pcs",
     "priceInr": null,
     "priceUnit": "pc",
     "image": "",
-    "packDetails": "Assorted waist set — update in Admin",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
     "fabric": "Denim",
     "sizes": "26 – 34",
-    "colors": [],
+    "colors": [
+      "Washed Charcoal"
+    ],
     "dispatch": "Confirm on WhatsApp",
-    "description": "Wholesale women baggy jeans slot. Sign in as Admin to upload your real photo, MOQ, and ₹/INR rate.",
-    "tags": ["women", "baggy", "jeans", "denim"]
+    "description": "Washed charcoal grey straight-wide oversized baggy jeans. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "women",
+      "baggy",
+      "jeans",
+      "denim"
+    ]
   },
-
+  {
+    "sku": "SW-WM-105-4",
+    "name": "Women Ecru Baggy Jeans",
+    "category": "women-baggy-jeans",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Denim",
+    "sizes": "26 – 34",
+    "colors": [
+      "Ecru"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Off-white ecru raw cotton baggy carpenter denim jeans. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "women",
+      "baggy",
+      "jeans",
+      "carpenter",
+      "denim"
+    ]
+  },
   {
     "sku": "SW-MN-201",
-    "name": "Men Jacket",
+    "name": "Men Navy Quilted Puffer Jacket",
     "category": "men-jacket",
     "moq": null,
     "moqUnit": "pcs",
     "priceInr": null,
     "priceUnit": "pc",
     "image": "",
-    "packDetails": "Assorted lot — update in Admin",
-    "fabric": "Confirm on WhatsApp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Matte Shell / Quilted",
     "sizes": "M – XXL",
-    "colors": [],
+    "colors": [
+      "Navy"
+    ],
     "dispatch": "Confirm on WhatsApp",
-    "description": "Wholesale men jacket slot. Sign in as Admin to upload your real photo, MOQ, and ₹/INR rate.",
-    "tags": ["men", "mens", "jacket", "winter"]
+    "description": "Stand-collar matte quilted puffer jacket in deep navy blue. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "jacket",
+      "puffer",
+      "winter"
+    ]
+  },
+  {
+    "sku": "SW-MN-201-2",
+    "name": "Men Black Heavy Denim Jacket",
+    "category": "men-jacket",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Denim",
+    "sizes": "M – XXL",
+    "colors": [
+      "Washed Black"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Vintage washed black heavyweight button denim trucker jacket. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "jacket",
+      "denim",
+      "trucker"
+    ]
+  },
+  {
+    "sku": "SW-MN-201-3",
+    "name": "Men Olive Field Utility Jacket",
+    "category": "men-jacket",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Canvas",
+    "sizes": "M – XXL",
+    "colors": [
+      "Olive"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Cotton canvas field utility jacket with flap pockets in olive. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "jacket",
+      "utility",
+      "field"
+    ]
+  },
+  {
+    "sku": "SW-MN-201-4",
+    "name": "Men Tan Fleece-Collar Bomber",
+    "category": "men-jacket",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Twill / Fleece",
+    "sizes": "M – XXL",
+    "colors": [
+      "Tan"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Classic tan bomber jacket with sherpa fleece collar. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "jacket",
+      "bomber",
+      "winter"
+    ]
   },
   {
     "sku": "SW-MN-202",
-    "name": "Men Lower",
+    "name": "Men Heather Grey Fleece Lower",
     "category": "men-lower",
     "moq": null,
     "moqUnit": "pcs",
     "priceInr": null,
     "priceUnit": "pc",
     "image": "",
-    "packDetails": "Assorted lot — update in Admin",
-    "fabric": "Confirm on WhatsApp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Fleece",
     "sizes": "M – XXL",
-    "colors": [],
+    "colors": [
+      "Heather Grey"
+    ],
     "dispatch": "Confirm on WhatsApp",
-    "description": "Wholesale men lower / trackpant slot. Sign in as Admin to upload your real photo, MOQ, and ₹/INR rate.",
-    "tags": ["men", "mens", "lower", "lover", "trackpant", "jogger"]
+    "description": "Heavyweight cotton-fleece drawstring trackpant lower in heather grey. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "lower",
+      "lover",
+      "trackpant",
+      "jogger"
+    ]
+  },
+  {
+    "sku": "SW-MN-202-2",
+    "name": "Men Black Tapered Tech Lower",
+    "category": "men-lower",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Poly Cotton",
+    "sizes": "M – XXL",
+    "colors": [
+      "Black"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Zip-pocket tapered athleisure lower trackpant in jet black. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "lower",
+      "lover",
+      "trackpant",
+      "jogger"
+    ]
+  },
+  {
+    "sku": "SW-MN-202-3",
+    "name": "Men Olive Cuffed Jogger Lower",
+    "category": "men-lower",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton French Terry",
+    "sizes": "M – XXL",
+    "colors": [
+      "Olive"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Relaxed cuffed cotton jogger lower in muted olive green. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "lower",
+      "lover",
+      "jogger"
+    ]
+  },
+  {
+    "sku": "SW-MN-202-4",
+    "name": "Men Navy Piped Track Lower",
+    "category": "men-lower",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Blend",
+    "sizes": "M – XXL",
+    "colors": [
+      "Navy"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Straight-fit navy track lower with minimal side piping. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "lower",
+      "lover",
+      "trackpant"
+    ]
   },
   {
     "sku": "SW-MN-203",
-    "name": "Men Sweater",
+    "name": "Men Oatmeal Cable-Knit Sweater",
     "category": "men-sweater",
     "moq": null,
     "moqUnit": "pcs",
     "priceInr": null,
     "priceUnit": "pc",
     "image": "",
-    "packDetails": "Assorted lot — update in Admin",
-    "fabric": "Confirm on WhatsApp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Wool Blend Knit",
     "sizes": "M – XXL",
-    "colors": [],
+    "colors": [
+      "Oatmeal"
+    ],
     "dispatch": "Confirm on WhatsApp",
-    "description": "Wholesale men sweater slot. Sign in as Admin to upload your real photo, MOQ, and ₹/INR rate.",
-    "tags": ["men", "mens", "sweater", "winter", "knit"]
+    "description": "Classic crewneck cable-knit wool-blend sweater in oatmeal cream. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "sweater",
+      "cable knit",
+      "winter"
+    ]
+  },
+  {
+    "sku": "SW-MN-203-2",
+    "name": "Men Forest Ribbed Sweater",
+    "category": "men-sweater",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Knit",
+    "sizes": "M – XXL",
+    "colors": [
+      "Forest Green"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Heavyweight ribbed crewneck pullover sweater in forest green. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "sweater",
+      "pullover",
+      "winter"
+    ]
+  },
+  {
+    "sku": "SW-MN-203-3",
+    "name": "Men Charcoal Half-Zip Sweater",
+    "category": "men-sweater",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Knit Blend",
+    "sizes": "M – XXL",
+    "colors": [
+      "Charcoal"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Structured knit half-zip sweater in dark charcoal grey. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "sweater",
+      "half-zip",
+      "winter"
+    ]
+  },
+  {
+    "sku": "SW-MN-203-4",
+    "name": "Men Burgundy V-Neck Sweater",
+    "category": "men-sweater",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Knit",
+    "sizes": "M – XXL",
+    "colors": [
+      "Burgundy"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Fine-gauge cotton V-neck knit sweater in deep burgundy. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "sweater",
+      "v-neck",
+      "winter"
+    ]
   },
   {
     "sku": "SW-MN-204",
-    "name": "Men Jeans",
+    "name": "Men Indigo Straight Jeans",
     "category": "men-jeans",
     "moq": null,
     "moqUnit": "pcs",
     "priceInr": null,
     "priceUnit": "pc",
     "image": "",
-    "packDetails": "Waist-size ratio set — update in Admin",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
     "fabric": "Denim",
     "sizes": "28 – 36",
-    "colors": [],
+    "colors": [
+      "Dark Indigo"
+    ],
     "dispatch": "Confirm on WhatsApp",
-    "description": "Wholesale men jeans slot. Sign in as Admin to upload your real photo, MOQ, and ₹/INR rate.",
-    "tags": ["men", "mens", "jeans", "denim"]
+    "description": "Dark raw-rinse classic indigo straight-fit denim jeans. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "jeans",
+      "denim",
+      "straight"
+    ]
+  },
+  {
+    "sku": "SW-MN-204-2",
+    "name": "Men Light-Wash Relaxed Jeans",
+    "category": "men-jeans",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Denim",
+    "sizes": "28 – 36",
+    "colors": [
+      "Light Blue"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Vintage light-wash relaxed-fit everyday denim jeans. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "jeans",
+      "denim",
+      "relaxed"
+    ]
+  },
+  {
+    "sku": "SW-MN-204-3",
+    "name": "Men Washed Black Slim Jeans",
+    "category": "men-jeans",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Stretch Denim",
+    "sizes": "28 – 36",
+    "colors": [
+      "Washed Black"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Faded charcoal-black slim-tapered stretch denim jeans. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "jeans",
+      "denim",
+      "slim"
+    ]
+  },
+  {
+    "sku": "SW-MN-204-4",
+    "name": "Men Mid-Blue Tapered Jeans",
+    "category": "men-jeans",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Denim",
+    "sizes": "28 – 36",
+    "colors": [
+      "Mid Blue"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Mid-blue stonewashed heavyweight tapered denim jeans. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "jeans",
+      "denim",
+      "tapered"
+    ]
   },
   {
     "sku": "SW-MN-205",
-    "name": "Men Shirt",
+    "name": "Men White Oxford Button Shirt",
     "category": "men-shirt",
     "moq": null,
     "moqUnit": "pcs",
     "priceInr": null,
     "priceUnit": "pc",
     "image": "",
-    "packDetails": "Size set pack — update in Admin",
-    "fabric": "Confirm on WhatsApp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Oxford Cotton",
     "sizes": "M – XXL",
-    "colors": [],
+    "colors": [
+      "White"
+    ],
     "dispatch": "Confirm on WhatsApp",
-    "description": "Wholesale men shirt slot. Sign in as Admin to upload your real photo, MOQ, and ₹/INR rate.",
-    "tags": ["men", "mens", "shirt", "casual", "formal"]
+    "description": "Crisp combed cotton Oxford button-down casual shirt in white. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "shirt",
+      "oxford",
+      "formal",
+      "casual"
+    ]
+  },
+  {
+    "sku": "SW-MN-205-2",
+    "name": "Men Sky Blue Linen Shirt",
+    "category": "men-shirt",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Linen Blend",
+    "sizes": "M – XXL",
+    "colors": [
+      "Sky Blue"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Breathable washed linen casual full-sleeve shirt in sky blue. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "shirt",
+      "linen",
+      "casual"
+    ]
+  },
+  {
+    "sku": "SW-MN-205-3",
+    "name": "Men Rust Plaid Flannel Shirt",
+    "category": "men-shirt",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Flannel",
+    "sizes": "M – XXL",
+    "colors": [
+      "Rust Check"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Brushed cotton flannel check overshirt in rust and navy. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "shirt",
+      "flannel",
+      "check"
+    ]
+  },
+  {
+    "sku": "SW-MN-205-4",
+    "name": "Men Olive Utility Twill Shirt",
+    "category": "men-shirt",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Twill",
+    "sizes": "M – XXL",
+    "colors": [
+      "Olive"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Double-pocket cotton twill casual overshirt in olive green. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "shirt",
+      "twill",
+      "overshirt"
+    ]
   },
   {
     "sku": "SW-MN-206",
-    "name": "Men T-Shirt",
+    "name": "Men Black Heavyweight Crew Tee",
     "category": "men-tshirt",
     "moq": null,
     "moqUnit": "pcs",
     "priceInr": null,
     "priceUnit": "pc",
     "image": "",
-    "packDetails": "Assorted color pack — update in Admin",
-    "fabric": "Confirm on WhatsApp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Combed Cotton",
     "sizes": "M – XXL",
-    "colors": [],
+    "colors": [
+      "Black"
+    ],
     "dispatch": "Confirm on WhatsApp",
-    "description": "Wholesale men t-shirt slot. Sign in as Admin to upload your real photo, MOQ, and ₹/INR rate.",
-    "tags": ["men", "mens", "tshirt", "t-shirt", "tesert", "tee"]
+    "description": "Boxy heavyweight combed cotton crewneck t-shirt in black. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "tshirt",
+      "t-shirt",
+      "tesert",
+      "tee"
+    ]
+  },
+  {
+    "sku": "SW-MN-206-2",
+    "name": "Men Sand Oversized Drop Tee",
+    "category": "men-tshirt",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Jersey",
+    "sizes": "M – XXL",
+    "colors": [
+      "Sand"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Relaxed drop-shoulder oversized cotton t-shirt in warm sand. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "tshirt",
+      "t-shirt",
+      "tesert",
+      "oversized"
+    ]
+  },
+  {
+    "sku": "SW-MN-206-3",
+    "name": "Men Forest Pique Polo T-Shirt",
+    "category": "men-tshirt",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Pique",
+    "sizes": "M – XXL",
+    "colors": [
+      "Forest Green"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Structured cotton pique polo t-shirt in forest green. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "tshirt",
+      "t-shirt",
+      "tesert",
+      "polo"
+    ]
+  },
+  {
+    "sku": "SW-MN-206-4",
+    "name": "Men Slate Henley Cotton Tee",
+    "category": "men-tshirt",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton",
+    "sizes": "M – XXL",
+    "colors": [
+      "Slate Blue"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Long-wearing button-placket cotton Henley t-shirt in slate blue. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "tshirt",
+      "t-shirt",
+      "tesert",
+      "henley"
+    ]
   },
   {
     "sku": "SW-MN-207",
-    "name": "Men Cargo Pant",
+    "name": "Men Olive Ripstop Cargo Pant",
     "category": "men-cargo-pant",
     "moq": null,
     "moqUnit": "pcs",
     "priceInr": null,
     "priceUnit": "pc",
     "image": "",
-    "packDetails": "Waist-size ratio set — update in Admin",
-    "fabric": "Confirm on WhatsApp",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Ripstop",
     "sizes": "28 – 36",
-    "colors": [],
+    "colors": [
+      "Olive"
+    ],
     "dispatch": "Confirm on WhatsApp",
-    "description": "Wholesale men cargo pant slot. Sign in as Admin to upload your real photo, MOQ, and ₹/INR rate.",
-    "tags": ["men", "mens", "cargo", "cargo pant", "pant", "trouser"]
+    "description": "Multi-pocket straight cotton ripstop cargo trousers in olive. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "cargo",
+      "cargo pant",
+      "pant",
+      "trouser"
+    ]
   },
-
+  {
+    "sku": "SW-MN-207-2",
+    "name": "Men Khaki Relaxed Cargo Pant",
+    "category": "men-cargo-pant",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Twill",
+    "sizes": "28 – 36",
+    "colors": [
+      "Khaki Tan"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Relaxed-fit utility twill cargo pants in classic khaki tan. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "cargo",
+      "cargo pant",
+      "pant",
+      "trouser"
+    ]
+  },
+  {
+    "sku": "SW-MN-207-3",
+    "name": "Men Charcoal Cargo Pant",
+    "category": "men-cargo-pant",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Twill",
+    "sizes": "28 – 36",
+    "colors": [
+      "Charcoal"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Elastic-cuff heavyweight cotton cargo trousers in charcoal. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "cargo",
+      "cargo pant",
+      "pant",
+      "trouser"
+    ]
+  },
+  {
+    "sku": "SW-MN-207-4",
+    "name": "Men Stone Beige Cargo Trouser",
+    "category": "men-cargo-pant",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Twill",
+    "sizes": "28 – 36",
+    "colors": [
+      "Stone Beige"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Tapered flap-pocket cotton twill cargo pant in stone beige. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "men",
+      "mens",
+      "cargo",
+      "cargo pant",
+      "pant",
+      "trouser"
+    ]
+  },
   {
     "sku": "SW-KD-301",
-    "name": "Kids Jacket",
+    "name": "Kids Mustard Puffer Jacket",
     "category": "kids-jacket",
     "moq": null,
     "moqUnit": "pcs",
     "priceInr": null,
     "priceUnit": "pc",
     "image": "",
-    "packDetails": "Assorted age-size set — update in Admin",
-    "fabric": "Confirm on WhatsApp",
-    "sizes": "Confirm on WhatsApp",
-    "colors": [],
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Matte Shell / Quilted",
+    "sizes": "Assorted Ages",
+    "colors": [
+      "Mustard"
+    ],
     "dispatch": "Confirm on WhatsApp",
-    "description": "Wholesale kids jacket slot. Sign in as Admin to upload your real photo, MOQ, and ₹/INR rate.",
-    "tags": ["kids", "jacket", "winter"]
+    "description": "Warm zip-up quilted winter puffer jacket in mustard yellow. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "kids",
+      "jacket",
+      "puffer",
+      "winter"
+    ]
+  },
+  {
+    "sku": "SW-KD-301-2",
+    "name": "Kids Blue Sherpa Denim Jacket",
+    "category": "kids-jacket",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Denim / Sherpa",
+    "sizes": "Assorted Ages",
+    "colors": [
+      "Blue"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Classic blue denim kids jacket lined with soft cream sherpa. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "kids",
+      "jacket",
+      "denim",
+      "winter"
+    ]
+  },
+  {
+    "sku": "SW-KD-301-3",
+    "name": "Kids Teal Hooded Windbreaker",
+    "category": "kids-jacket",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Nylon Shell",
+    "sizes": "Assorted Ages",
+    "colors": [
+      "Teal"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Lightweight zip hooded windbreaker jacket in teal green. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "kids",
+      "jacket",
+      "windbreaker"
+    ]
+  },
+  {
+    "sku": "SW-KD-301-4",
+    "name": "Kids Red Fleece Jacket",
+    "category": "kids-jacket",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Polar Fleece",
+    "sizes": "Assorted Ages",
+    "colors": [
+      "Red / Navy"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Cozy zip-front fleece jacket in warm red and navy blocks. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "kids",
+      "jacket",
+      "fleece",
+      "winter"
+    ]
   },
   {
     "sku": "SW-KD-302",
-    "name": "Kids Sweater",
+    "name": "Kids Cream Striped Knit Sweater",
     "category": "kids-sweater",
     "moq": null,
     "moqUnit": "pcs",
     "priceInr": null,
     "priceUnit": "pc",
     "image": "",
-    "packDetails": "Assorted age-size set — update in Admin",
-    "fabric": "Confirm on WhatsApp",
-    "sizes": "Confirm on WhatsApp",
-    "colors": [],
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Knit",
+    "sizes": "Assorted Ages",
+    "colors": [
+      "Cream / Sage"
+    ],
     "dispatch": "Confirm on WhatsApp",
-    "description": "Wholesale kids sweater slot. Sign in as Admin to upload your real photo, MOQ, and ₹/INR rate.",
-    "tags": ["kids", "sweater", "winter"]
+    "description": "Soft cream and sage horizontal-stripe knit crewneck sweater. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "kids",
+      "sweater",
+      "striped",
+      "winter"
+    ]
+  },
+  {
+    "sku": "SW-KD-302-2",
+    "name": "Kids Rust Cable-Knit Pullover",
+    "category": "kids-sweater",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Wool Blend Knit",
+    "sizes": "Assorted Ages",
+    "colors": [
+      "Rust"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Cozy warm rust-orange cable-knit winter sweater for kids. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "kids",
+      "sweater",
+      "cable knit",
+      "winter"
+    ]
+  },
+  {
+    "sku": "SW-KD-302-3",
+    "name": "Kids Navy Button Cardigan",
+    "category": "kids-sweater",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Knit",
+    "sizes": "Assorted Ages",
+    "colors": [
+      "Navy"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Everyday soft-knit navy blue button-front kids cardigan. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "kids",
+      "sweater",
+      "cardigan",
+      "winter"
+    ]
+  },
+  {
+    "sku": "SW-KD-302-4",
+    "name": "Kids Dusty Pink Waffle Sweater",
+    "category": "kids-sweater",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Knit",
+    "sizes": "Assorted Ages",
+    "colors": [
+      "Dusty Pink"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Textured waffle-knit crewneck sweater in dusty pink. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "kids",
+      "sweater",
+      "waffle",
+      "winter"
+    ]
   },
   {
     "sku": "SW-KD-303",
-    "name": "Kids Lower",
+    "name": "Kids Grey Cotton Jogger Lower",
     "category": "kids-lower",
     "moq": null,
     "moqUnit": "pcs",
     "priceInr": null,
     "priceUnit": "pc",
     "image": "",
-    "packDetails": "Assorted age-size set — update in Admin",
-    "fabric": "Confirm on WhatsApp",
-    "sizes": "Confirm on WhatsApp",
-    "colors": [],
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Fleece",
+    "sizes": "Assorted Ages",
+    "colors": [
+      "Heather Grey"
+    ],
     "dispatch": "Confirm on WhatsApp",
-    "description": "Wholesale kids lower slot. Sign in as Admin to upload your real photo, MOQ, and ₹/INR rate.",
-    "tags": ["kids", "lower", "trackpant"]
+    "description": "Soft brushed cotton elastic-waist jogger lower in heather grey. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "kids",
+      "lower",
+      "jogger",
+      "trackpant"
+    ]
+  },
+  {
+    "sku": "SW-KD-303-2",
+    "name": "Kids Navy Striped Track Lower",
+    "category": "kids-lower",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Blend",
+    "sizes": "Assorted Ages",
+    "colors": [
+      "Navy"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Play-ready navy cotton trackpant lower with side tape. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "kids",
+      "lower",
+      "trackpant"
+    ]
+  },
+  {
+    "sku": "SW-KD-303-3",
+    "name": "Kids Olive Cargo Jogger Lower",
+    "category": "kids-lower",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Twill",
+    "sizes": "Assorted Ages",
+    "colors": [
+      "Olive"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Cuffed cotton twill pocket jogger lower in olive green. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "kids",
+      "lower",
+      "jogger",
+      "cargo"
+    ]
+  },
+  {
+    "sku": "SW-KD-303-4",
+    "name": "Kids Charcoal Fleece Lower",
+    "category": "kids-lower",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Fleece",
+    "sizes": "Assorted Ages",
+    "colors": [
+      "Charcoal"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Warm winter cotton-fleece drawstring lower in dark charcoal. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "kids",
+      "lower",
+      "fleece",
+      "trackpant"
+    ]
   },
   {
     "sku": "SW-KD-304",
-    "name": "Kids Jeans",
+    "name": "Kids Mid-Blue Relaxed Jeans",
     "category": "kids-jeans",
     "moq": null,
     "moqUnit": "pcs",
     "priceInr": null,
     "priceUnit": "pc",
     "image": "",
-    "packDetails": "Assorted age-size set — update in Admin",
-    "fabric": "Denim",
-    "sizes": "Confirm on WhatsApp",
-    "colors": [],
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Soft Denim",
+    "sizes": "Assorted Ages",
+    "colors": [
+      "Mid Blue"
+    ],
     "dispatch": "Confirm on WhatsApp",
-    "description": "Wholesale kids jeans slot. Sign in as Admin to upload your real photo, MOQ, and ₹/INR rate.",
-    "tags": ["kids", "jeans", "jean", "denim"]
+    "description": "Softwashed mid-blue everyday relaxed denim jeans for kids. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "kids",
+      "jeans",
+      "jean",
+      "denim"
+    ]
+  },
+  {
+    "sku": "SW-KD-304-2",
+    "name": "Kids Light-Wash Elastic Jeans",
+    "category": "kids-jeans",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Soft Denim",
+    "sizes": "Assorted Ages",
+    "colors": [
+      "Light Blue"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Comfy elastic-waist pull-on light-wash denim jeans. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "kids",
+      "jeans",
+      "jean",
+      "denim"
+    ]
+  },
+  {
+    "sku": "SW-KD-304-3",
+    "name": "Kids Dark Indigo Jeans",
+    "category": "kids-jeans",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Denim",
+    "sizes": "Assorted Ages",
+    "colors": [
+      "Dark Indigo"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Durable dark indigo straight-fit kids denim trousers. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "kids",
+      "jeans",
+      "jean",
+      "denim"
+    ]
+  },
+  {
+    "sku": "SW-KD-304-4",
+    "name": "Kids Washed Grey Denim Jeans",
+    "category": "kids-jeans",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Stretch Denim",
+    "sizes": "Assorted Ages",
+    "colors": [
+      "Washed Grey"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Versatile washed grey relaxed straight kids denim jeans. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "kids",
+      "jeans",
+      "jean",
+      "denim"
+    ]
   },
   {
     "sku": "SW-KD-305",
-    "name": "Kids T-Shirt",
+    "name": "Kids Navy Striped Tee",
     "category": "kids-tshirt",
     "moq": null,
     "moqUnit": "pcs",
     "priceInr": null,
     "priceUnit": "pc",
     "image": "",
-    "packDetails": "Assorted age-size set — update in Admin",
-    "fabric": "Confirm on WhatsApp",
-    "sizes": "Confirm on WhatsApp",
-    "colors": [],
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Jersey",
+    "sizes": "Assorted Ages",
+    "colors": [
+      "White / Navy"
+    ],
     "dispatch": "Confirm on WhatsApp",
-    "description": "Wholesale kids t-shirt slot. Sign in as Admin to upload your real photo, MOQ, and ₹/INR rate.",
-    "tags": ["kids", "tshirt", "t-shirt", "teset", "tee"]
+    "description": "Breathable cotton jersey striped crewneck t-shirt for kids. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "kids",
+      "tshirt",
+      "t-shirt",
+      "teset",
+      "tee"
+    ]
+  },
+  {
+    "sku": "SW-KD-305-2",
+    "name": "Kids Sage Pocket Cotton Tee",
+    "category": "kids-tshirt",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Combed Cotton",
+    "sizes": "Assorted Ages",
+    "colors": [
+      "Sage"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Soft combed cotton pocket t-shirt in muted sage green. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "kids",
+      "tshirt",
+      "t-shirt",
+      "teset",
+      "tee"
+    ]
+  },
+  {
+    "sku": "SW-KD-305-3",
+    "name": "Kids Ochre Everyday Crew Tee",
+    "category": "kids-tshirt",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Cotton Jersey",
+    "sizes": "Assorted Ages",
+    "colors": [
+      "Ochre"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Bright warm ochre cotton everyday crewneck t-shirt. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "kids",
+      "tshirt",
+      "t-shirt",
+      "teset",
+      "tee"
+    ]
+  },
+  {
+    "sku": "SW-KD-305-4",
+    "name": "Kids Sky Blue Henley Tee",
+    "category": "kids-tshirt",
+    "moq": null,
+    "moqUnit": "pcs",
+    "priceInr": null,
+    "priceUnit": "pc",
+    "image": "",
+    "packDetails": "Assorted surplus lot — confirm on WhatsApp",
+    "fabric": "Combed Cotton",
+    "sizes": "Assorted Ages",
+    "colors": [
+      "Sky Blue"
+    ],
+    "dispatch": "Confirm on WhatsApp",
+    "description": "Soft sky blue cotton Henley-neck kids t-shirt. Surplus preview sample — confirm MOQ, ₹/INR rate, and current stock on WhatsApp.",
+    "tags": [
+      "kids",
+      "tshirt",
+      "t-shirt",
+      "teset",
+      "tee"
+    ]
   }
 ]

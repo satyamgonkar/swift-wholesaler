@@ -57,7 +57,15 @@ try {
   assert.deepEqual(mainSlugs, ['women', 'men', 'kids']);
   assert.ok(pubCat.categories.length >= 20, 'Expected 3 main + 17 subcategories');
   assert.equal(pubCat.site?.whatsappNumber, '919215160786');
-  assert.ok(pubCat.products.every((p) => p.image === '' || p.image.startsWith('/api/images/')));
+  assert.ok(
+    pubCat.products.every(
+      (p) =>
+        p.image === '' ||
+        p.image.startsWith('/api/images/') ||
+        /^\/images\/[a-zA-Z0-9._-]+$/.test(p.image),
+    ),
+    'All catalog image URLs must be empty, D1 /api/images/, or safe static /images/ files',
+  );
   console.log('✓ 3. GET /api/catalog returns Women/Men/Kids hierarchy & real contact info');
 
   // 4. Protected admin CRUD rejects unauthenticated callers
