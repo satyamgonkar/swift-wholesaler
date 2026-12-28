@@ -11,7 +11,7 @@ After completing **every** feature, UI/UX change, bug fix, data/schema update, o
    - Add or update unit tests whenever behavior or logic changes.
 
 2. **Component Tests (`npm run test:component`)**
-   - Render and test interactive React components in `jsdom` with Testing Library (`tests/component/*.test.tsx`): `GarmentSilhouette`, `DepthCarousel`, `SearchAndFilter`, `ProductDetailLive`, and `AdminPanel`.
+   - Render and test interactive React components in `jsdom` with Testing Library (`tests/component/*.test.tsx`): `GarmentSilhouette`, `HeroClothes3D`, `DepthCarousel`, `SearchAndFilter`, `ProductDetailLive`, and `AdminPanel`.
    - Verify rendering fallbacks (no fake photos/prices/MOQs), button accessibility & styling classes, search/category/view-mode interactions, clipboard/WhatsApp links, and admin login/CRUD modal gates.
    - Add or update component tests whenever UI component behavior, states, or controls change.
 

@@ -27,6 +27,14 @@ These folders match the exact 17 subcategory slugs in [categories.json](../src/d
 - `kids-jeans/` — Jeans (up to 4 photos)
 - `kids-tshirt/` — T-Shirt (up to 4 photos)
 
+## Current Preview Status (13 / 68 Populated)
+- **Women Jacket (3/4):** `sw-wm-101`, `sw-wm-101-3`, `sw-wm-101-4`
+- **Women Top (2/4):** `sw-wm-102`, `sw-wm-102-2`
+- **Women Dress (3/4):** `sw-wm-103`, `sw-wm-103-2`, `sw-wm-103-3`
+- **Women Corduroy Palazzo (3/4):** `sw-wm-104`, `sw-wm-104-2`, `sw-wm-104-4`
+- **Women Baggy Jeans (2/4):** `sw-wm-105`, `sw-wm-105-2`
+- **Men (0/28) & Kids (0/20):** awaiting real photos or additional sample generation.
+
 ## Suggested Naming
 Name up to 4 images per lot clearly (for example `1.webp`, `2.webp`, `3.webp`, `4.webp` or `<sku>-1.webp` through `<sku>-4.webp`).
 
