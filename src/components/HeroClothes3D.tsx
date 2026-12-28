@@ -54,6 +54,20 @@ export default function HeroClothes3D({ items, staticSkus }: Props) {
   const goPrev = () => setActiveIndex((prev) => (prev - 1 + count) % count);
   const goNext = () => setActiveIndex((prev) => (prev + 1) % count);
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (count <= 1) return;
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goPrev();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goNext();
+    } else if (e.key === ' ' && e.target === e.currentTarget) {
+      e.preventDefault();
+      setPaused((p) => !p);
+    }
+  };
+
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse') return;
     if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
@@ -82,12 +96,14 @@ export default function HeroClothes3D({ items, staticSkus }: Props) {
       role="region"
       aria-roledescription="carousel"
       aria-label="3D surplus garment preview"
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
       onPointerEnter={() => setHovered(true)}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       onFocus={() => setHovered(true)}
       onBlur={() => setHovered(false)}
-      className="relative overflow-hidden rounded-xl border border-ink/20 bg-canvas shadow-[0_24px_60px_-34px_rgba(20,33,56,0.45)]"
+      className="relative overflow-hidden rounded-xl border border-ink/20 bg-canvas shadow-[0_24px_60px_-34px_rgba(20,33,56,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
     >
       {/* Subtle architectural grid & circular boutique rack halo */}
       <div className="media-placeholder-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />

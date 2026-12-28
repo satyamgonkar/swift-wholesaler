@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import HeroClothes3D from '@/components/HeroClothes3D';
@@ -70,5 +70,28 @@ describe('HeroClothes3D', () => {
       'href',
       '/products/sw-wm-101/',
     );
+  });
+
+  it('supports ArrowLeft, ArrowRight, Space pause, and side-card click focus', async () => {
+    const user = userEvent.setup();
+    render(<HeroClothes3D items={sampleItems} />);
+    const region = screen.getByRole('region', { name: '3D surplus garment preview' });
+
+    fireEvent.keyDown(region, { key: 'ArrowRight' });
+    expect(screen.getByText('02 / 03')).toBeInTheDocument();
+
+    fireEvent.keyDown(region, { key: 'ArrowLeft' });
+    expect(screen.getByText('01 / 03')).toBeInTheDocument();
+
+    fireEvent.keyDown(region, { key: ' ' });
+    expect(screen.getByRole('button', { name: 'Resume 3D rotation' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+
+    await user.click(
+      screen.getByRole('button', { name: 'Inspect Women Rust Corduroy Palazzo', hidden: true }),
+    );
+    expect(screen.getByText('03 / 03')).toBeInTheDocument();
   });
 });
