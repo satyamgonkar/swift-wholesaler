@@ -35,10 +35,38 @@ describe('SearchAndFilter', () => {
     expect(subGroup).toBeInTheDocument();
     expect(within(subGroup).getByRole('button', { name: 'All Women' })).toHaveAttribute('aria-pressed', 'true');
 
+    // Main category selection keeps every Women subcategory in its own separate carousel grid
+    expect(screen.getByRole('region', { name: 'Women Jacket carousel' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Women Corduroy Palazzo carousel' })).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Men Shirt carousel' })).not.toBeInTheDocument();
+
     await user.click(within(subGroup).getByRole('button', { name: /Women Corduroy Palazzo/i }));
     expect(screen.getByText(/in Women Corduroy Palazzo/i)).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Women Corduroy Palazzo carousel' })).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Women Jacket carousel' })).not.toBeInTheDocument();
     expect(screen.getByText('SW-WM-104')).toBeInTheDocument();
     expect(window.location.search).toContain('category=women-corduroy-palazzo');
+  });
+
+  it('renders all 3 main categories with a separate carousel grid for every subcategory by default', () => {
+    render(
+      <SearchAndFilter
+        initialProducts={testProducts}
+        initialCategories={testCategories}
+        initialSite={testSite}
+      />,
+    );
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Women' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Men' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Kids' })).toBeInTheDocument();
+
+    // Every subcategory sits inside its own carousel region with matching attributes
+    expect(screen.getByRole('region', { name: 'Women Jacket carousel' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Women Corduroy Palazzo carousel' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Men Shirt carousel' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Men Cargo Pant carousel' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Kids T-Shirt carousel' })).toBeInTheDocument();
   });
 
   it('expands search on button click or "/" shortcut, filters by alias tag, and clears/collapses on Escape', async () => {

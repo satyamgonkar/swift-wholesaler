@@ -268,3 +268,93 @@ export function groupProductsByCategory(
 
   return grouped;
 }
+
+export interface CategoryHierarchyGroup {
+  category: Category;
+  products: Product[];
+  subcategories: Array<{ category: Category; products: Product[] }>;
+}
+
+export function groupProductsByHierarchy(
+  products: Product[],
+  categories: Category[],
+): CategoryHierarchyGroup[] {
+  const topLevel = categories.filter((c) => !c.parent);
+  const hasHierarchy = categories.some((c) => Boolean(c.parent));
+
+  if (!hasHierarchy || topLevel.length === 0) {
+    return groupProductsByCategory(products, categories).map(({ category, products: items }) => ({
+      category,
+      products: items,
+      subcategories: [{ category, products: items }],
+    }));
+  }
+
+  const topSlugs = new Set(topLevel.map((c) => normalizeText(c.slug)));
+  const childByParent = new Map<string, Category[]>();
+  const knownSlugs = new Set<string>();
+
+  for (const cat of categories) {
+    const slug = normalizeText(cat.slug);
+    knownSlugs.add(slug);
+    if (cat.parent) {
+      const parentSlug = normalizeText(cat.parent);
+      if (!childByParent.has(parentSlug)) childByParent.set(parentSlug, []);
+      childByParent.get(parentSlug)!.push(cat);
+    }
+  }
+
+  const groups: CategoryHierarchyGroup[] = [];
+
+  for (const parent of topLevel) {
+    const parentSlug = normalizeText(parent.slug);
+    const children = childByParent.get(parentSlug) ?? [];
+    const subGroups: Array<{ category: Category; products: Product[] }> = [];
+
+    // Include products placed directly on the parent slug so nothing is dropped.
+    const directProducts = products.filter((p) => normalizeText(p.category) === parentSlug);
+    if (directProducts.length > 0) {
+      subGroups.push({ category: parent, products: directProducts });
+    }
+
+    for (const child of children) {
+      const childSlug = normalizeText(child.slug);
+      const childProducts = products.filter((p) => normalizeText(p.category) === childSlug);
+      if (childProducts.length > 0) {
+        subGroups.push({ category: child, products: childProducts });
+      }
+    }
+
+    const totalProducts = subGroups.flatMap((g) => g.products);
+    if (totalProducts.length > 0) {
+      groups.push({
+        category: parent,
+        products: totalProducts,
+        subcategories: subGroups,
+      });
+    }
+  }
+
+  const uncategorized = products.filter((p) => {
+    const key = normalizeText(p.category);
+    if (topSlugs.has(key)) return false;
+    return !knownSlugs.has(key);
+  });
+
+  if (uncategorized.length > 0) {
+    const otherCategory: Category = {
+      slug: 'other',
+      name: 'Other Wholesale Lots',
+      description: 'Additional garments added directly from the catalog manager.',
+      icon: 'garment',
+      parent: null,
+    };
+    groups.push({
+      category: otherCategory,
+      products: uncategorized,
+      subcategories: [{ category: otherCategory, products: uncategorized }],
+    });
+  }
+
+  return groups;
+}

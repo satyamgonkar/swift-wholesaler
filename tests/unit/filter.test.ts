@@ -8,6 +8,7 @@ import {
   getProductCompleteness,
   getProductDetailHref,
   groupProductsByCategory,
+  groupProductsByHierarchy,
   isSafeImageSrc,
   slugifyCategory,
   slugifySku,
@@ -193,5 +194,16 @@ describe('formatters and helpers', () => {
       'men-cargo-pant': 1,
     });
     expect(groupProductsByCategory(items, hierarchy).map((g) => g.category.slug)).toEqual(['women', 'men']);
+
+    const nested = groupProductsByHierarchy(
+      [...items, { sku: 'X1', name: 'Other Lot', category: 'misc', moq: null, moqUnit: 'pcs', priceInr: null, priceUnit: 'pc', image: '' }],
+      hierarchy,
+    );
+    expect(nested.map((g) => g.category.slug)).toEqual(['women', 'men', 'other']);
+    expect(nested[0].subcategories.map((s) => s.category.slug)).toEqual([
+      'women-jacket',
+      'women-corduroy-palazzo',
+    ]);
+    expect(nested[1].subcategories.map((s) => s.category.slug)).toEqual(['men-cargo-pant']);
   });
 });

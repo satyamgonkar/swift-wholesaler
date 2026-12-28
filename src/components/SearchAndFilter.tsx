@@ -5,7 +5,7 @@ import {
   formatInr,
   formatMoq,
   getProductDetailHref,
-  groupProductsByCategory,
+  groupProductsByHierarchy,
   hasValidMoq,
   hasValidPrice,
   isSafeImageSrc,
@@ -122,8 +122,8 @@ export default function SearchAndFilter({
     [products, query, activeCategory, sort, categories],
   );
 
-  const grouped = useMemo(
-    () => groupProductsByCategory(filteredProducts, categories),
+  const hierarchyGroups = useMemo(
+    () => groupProductsByHierarchy(filteredProducts, categories),
     [filteredProducts, categories],
   );
 
@@ -591,35 +591,70 @@ export default function SearchAndFilter({
             </table>
           </div>
         </div>
-      ) : sort === 'default' && activeCategory === 'all' && !query.trim() ? (
-        /* Multi-Category Grouped 3D Depth Carousels */
-        <div className="mt-12 space-y-16">
-          {grouped.map(({ category, products: items }, sectionIdx) => (
+      ) : sort === 'default' && !query.trim() ? (
+        /* 3 Main Categories → Separate Grid (DepthCarousel) for Every Subcategory */
+        <div className="mt-12 space-y-20">
+          {hierarchyGroups.map(({ category, products: mainItems, subcategories }, sectionIdx) => (
             <section key={category.slug} id={category.slug} className="scroll-mt-24">
-              <div className="mb-6 flex flex-col justify-between gap-2 border-b border-line pb-3.5 sm:flex-row sm:items-end">
+              <div className="mb-8 flex flex-col justify-between gap-2 border-b-2 border-line-strong pb-4 sm:flex-row sm:items-end">
                 <div className="min-w-0">
                   <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-ochre uppercase">
-                    Section {String(sectionIdx + 1).padStart(2, '0')}
+                    Category {String(sectionIdx + 1).padStart(2, '0')}
                   </span>
-                  <h2 className="mt-1 font-serif text-3xl leading-tight font-normal text-ink sm:text-4xl">
+                  <h2 className="mt-1 font-serif text-3xl leading-tight font-normal text-ink sm:text-5xl">
                     {category.name}
                   </h2>
                   {category.description && (
-                    <p className="mt-1 max-w-2xl text-sm text-ink-muted">{category.description}</p>
+                    <p className="mt-1.5 max-w-2xl text-sm text-ink-muted">{category.description}</p>
                   )}
                 </div>
-                <span className="inline-flex shrink-0 items-center self-start rounded-sm border border-line bg-surface px-2.5 py-1 font-mono text-[11px] font-semibold text-ink-muted tabular-nums sm:self-auto">
-                  {countFmt.format(items.length)} {items.length === 1 ? 'item' : 'items'}
+                <span className="inline-flex shrink-0 items-center self-start rounded-sm border border-line bg-surface px-3 py-1 font-mono text-[11px] font-semibold text-ink-muted tabular-nums sm:self-auto">
+                  {countFmt.format(subcategories.length)} {subcategories.length === 1 ? 'subcategory' : 'subcategories'}
+                  {' · '}
+                  {countFmt.format(mainItems.length)} {mainItems.length === 1 ? 'item' : 'items'}
                 </span>
               </div>
 
-              <DepthCarousel
-                products={items}
-                categoryMap={categoryMap}
-                site={site}
-                staticSkus={staticSkus}
-                label={`${category.name} carousel`}
-              />
+              <div
+                className={
+                  subcategories.length === 1
+                    ? 'grid grid-cols-1 gap-8'
+                    : 'grid grid-cols-1 items-start gap-8 xl:grid-cols-2'
+                }
+              >
+                {subcategories.map(({ category: subCat, products: items }, subIdx) => (
+                  <div
+                    key={subCat.slug}
+                    id={subCat.slug === category.slug ? undefined : subCat.slug}
+                    className="flex min-w-0 scroll-mt-24 flex-col"
+                  >
+                    <div className="mb-4 flex items-end justify-between gap-3 border-b border-line pb-2.5">
+                      <div className="min-w-0">
+                        <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-ochre uppercase">
+                          {String(sectionIdx + 1).padStart(2, '0')}.{String(subIdx + 1).padStart(2, '0')}
+                        </span>
+                        <h3 className="mt-0.5 font-serif text-2xl leading-tight font-normal text-ink sm:text-[26px]">
+                          {subCat.name}
+                        </h3>
+                        {subCat.description && (
+                          <p className="mt-0.5 line-clamp-1 text-xs text-ink-muted">{subCat.description}</p>
+                        )}
+                      </div>
+                      <span className="inline-flex shrink-0 items-center rounded-sm border border-line bg-surface px-2.5 py-1 font-mono text-[11px] font-semibold text-ink-muted tabular-nums">
+                        {countFmt.format(items.length)} {items.length === 1 ? 'item' : 'items'}
+                      </span>
+                    </div>
+
+                    <DepthCarousel
+                      products={items}
+                      categoryMap={categoryMap}
+                      site={site}
+                      staticSkus={staticSkus}
+                      label={`${subCat.name} carousel`}
+                    />
+                  </div>
+                ))}
+              </div>
             </section>
           ))}
         </div>
