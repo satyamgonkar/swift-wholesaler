@@ -8,8 +8,8 @@ import { validatePhotoFile } from '@/lib/store';
 import type { SiteConfig } from '@/lib/types';
 
 const site: SiteConfig = {
-  brandName: 'Swift Wholesaler',
-  legalName: 'Swift Wholesaler LLP',
+  brandName: 'JK ENTERPRISES',
+  legalName: 'JK ENTERPRISES',
   tagline: 'Direct wholesale',
   description: 'Bulk apparel catalog',
   siteUrl: 'https://swiftwholesaler.example/',

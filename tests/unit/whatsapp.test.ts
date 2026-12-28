@@ -20,7 +20,7 @@ describe('sanitizeWhatsappNumber', () => {
 });
 
 describe('buildProductWhatsappUrl', () => {
-  const site = { brandName: 'Swift Wholesaler', whatsappNumber: '+91 98765-43210' };
+  const site = { brandName: 'JK ENTERPRISES', whatsappNumber: '+91 98765-43210' };
 
   it('encodes product name, SKU, MOQ, INR price, and pack details safely', () => {
     const url = buildProductWhatsappUrl(
@@ -38,7 +38,7 @@ describe('buildProductWhatsappUrl', () => {
 
     expect(url.startsWith('https://wa.me/919876543210?text=')).toBe(true);
     const decoded = decodeURIComponent(url.split('?text=')[1]);
-    expect(decoded).toContain('Swift Wholesaler');
+    expect(decoded).toContain('JK ENTERPRISES');
     expect(decoded).toContain('Cotton & Linen Shirt');
     expect(decoded).toContain('SW-SH-201');
     expect(decoded).toContain('24 pcs');
@@ -58,9 +58,10 @@ describe('buildProductWhatsappUrl', () => {
         priceInr: null,
         priceUnit: 'pc',
       },
-      'Swift Wholesaler',
+      '',
     );
 
+    expect(msg).toContain('Hello JK ENTERPRISES,');
     expect(msg).toContain('Please confirm minimum order quantity');
     expect(msg).toContain('Please share your latest wholesale price');
     expect(msg).not.toContain('₹0');
@@ -70,7 +71,7 @@ describe('buildProductWhatsappUrl', () => {
     expect(
       buildProductWhatsappUrl(
         { name: 'Tee', sku: 'A-1', moq: 10, moqUnit: 'pcs', priceInr: 100, priceUnit: 'pc' },
-        { brandName: 'Swift Wholesaler', whatsappNumber: 'invalid' },
+        { brandName: 'JK ENTERPRISES', whatsappNumber: 'invalid' },
       ),
     ).toBe('');
   });
@@ -79,7 +80,7 @@ describe('buildProductWhatsappUrl', () => {
 describe('buildGeneralWhatsappUrl', () => {
   it('builds encoded general inquiry URL with optional custom note', () => {
     const url = buildGeneralWhatsappUrl(
-      { brandName: 'Swift Wholesaler', whatsappNumber: '919876543210' },
+      { brandName: 'JK ENTERPRISES', whatsappNumber: '919876543210' },
       'Need 200 pcs quote & catalog PDF.',
     );
     expect(url.startsWith('https://wa.me/919876543210?text=')).toBe(true);

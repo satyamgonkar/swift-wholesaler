@@ -1,4 +1,4 @@
--- Swift Wholesaler — Cloudflare D1 (SQLite) Schema
+-- JK ENTERPRISES — Cloudflare D1 (SQLite) Schema
 -- 100% Free Tier compatible (NO credit card required — stores compressed WebP photos in D1).
 
 PRAGMA foreign_keys = ON;
