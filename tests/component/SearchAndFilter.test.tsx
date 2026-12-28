@@ -57,9 +57,15 @@ describe('SearchAndFilter', () => {
       />,
     );
 
-    expect(screen.getByRole('heading', { level: 2, name: 'Women' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'Men' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'Kids' })).toBeInTheDocument();
+    const womenHeading = screen.getByRole('heading', { level: 2, name: 'Women' });
+    const menHeading = screen.getByRole('heading', { level: 2, name: 'Men' });
+    const kidsHeading = screen.getByRole('heading', { level: 2, name: 'Kids' });
+    expect(womenHeading).toBeInTheDocument();
+    expect(menHeading).toBeInTheDocument();
+    expect(kidsHeading).toBeInTheDocument();
+    expect(womenHeading.closest('.text-center')).toBeInTheDocument();
+    expect(menHeading.closest('.text-center')).toBeInTheDocument();
+    expect(kidsHeading.closest('.text-center')).toBeInTheDocument();
 
     // Every subcategory sits inside its own carousel region with matching attributes
     expect(screen.getByRole('region', { name: 'Women Jacket carousel' })).toBeInTheDocument();

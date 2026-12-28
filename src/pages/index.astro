@@ -1,19 +1,38 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SearchAndFilter from '@/components/SearchAndFilter';
+import HeroClothes3D from '@/components/HeroClothes3D';
 import defaultSite from '@/data/site.json';
 import defaultCategories from '@/data/categories.json';
 import defaultProducts from '@/data/products.json';
 import { buildCatalogItemListJsonLd, buildOrganizationJsonLd, buildWebSiteJsonLd } from '@/lib/seo';
 import { buildGeneralWhatsappUrl } from '@/lib/whatsapp';
+import { slugifySku } from '@/lib/filter';
 import type { Category, Product, SiteConfig } from '@/lib/types';
 
 const site = defaultSite as SiteConfig;
 const categories = defaultCategories as Category[];
-const mainCategoryCount = categories.filter((c) => !c.parent).length;
+const categoryNameMap = new Map(categories.map((c) => [c.slug, c.name]));
 const products = defaultProducts as Product[];
 const whatsappUrl = buildGeneralWhatsappUrl(site);
-const numFmt = new Intl.NumberFormat('en-IN');
+
+// Pick 1 flagship photo from each subcategory that has real preview imagery (up to 5 for the 3D rack)
+const seenHeroCats = new Set<string>();
+const heroGarments = products
+  .filter((p) => {
+    if (!p.image || seenHeroCats.has(p.category)) return false;
+    seenHeroCats.add(p.category);
+    return true;
+  })
+  .slice(0, 5)
+  .map((p) => ({
+    sku: p.sku,
+    name: p.name,
+    image: p.image,
+    categoryLabel: categoryNameMap.get(p.category) ?? p.category,
+    fabric: p.fabric,
+  }));
+const staticSkus = products.map((p) => slugifySku(p.sku));
 
 const jsonLd = [
   buildOrganizationJsonLd(site),
@@ -82,78 +101,7 @@ const jsonLd = [
         </div>
 
         <div class="lg:col-span-5">
-          <div class="overflow-hidden rounded-lg border border-ink/20 bg-canvas">
-            <!-- Decorative Woven Measure geometric plate (zero fake product photos) -->
-            <div class="relative border-b border-line bg-surface-muted px-5 py-4" aria-hidden="true">
-              <svg viewBox="0 0 380 96" class="h-24 w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <pattern id="wm-twill" width="16" height="16" patternUnits="userSpaceOnUse">
-                    <rect width="16" height="16" fill="#EFEAE0" />
-                    <rect x="0" y="0" width="7" height="7" fill="#142138" />
-                    <rect x="8" y="8" width="7" height="7" fill="#142138" />
-                    <rect x="4" y="4" width="7" height="7" fill="#142138" opacity="0.22" />
-                  </pattern>
-                </defs>
-                <rect x="0" y="4" width="232" height="88" fill="url(#wm-twill)" />
-                <rect x="168" y="4" width="6" height="88" fill="#8C6B3F" />
-                <rect x="178" y="4" width="3" height="88" fill="#137A44" />
-                <rect x="24" y="44" width="90" height="38" fill="#F7F4EE" stroke="#142138" stroke-width="1.2" />
-                <path d="M40 78 A29 29 0 0 1 98 78" stroke="#142138" stroke-width="1.2" />
-                <path d="M51 78 A18 18 0 0 1 87 78" stroke="#8C6B3F" stroke-width="1.2" />
-                <circle cx="69" cy="78" r="2.8" fill="#137A44" />
-
-                <rect x="246" y="4" width="134" height="14" fill="#142138" />
-                <rect x="246" y="22" width="134" height="14" fill="#8C6B3F" />
-                <rect x="246" y="40" width="134" height="14" fill="#24282E" />
-                <rect x="246" y="58" width="134" height="14" fill="#137A44" />
-                <rect x="246" y="76" width="134" height="16" fill="#F7F4EE" stroke="#C3BBA9" stroke-width="1" />
-                <line x1="246" y1="84" x2="380" y2="84" stroke="#DDD7CA" stroke-width="1" />
-              </svg>
-            </div>
-
-            <div class="grid grid-cols-2 divide-x divide-line border-b border-line bg-surface">
-              <div class="px-5 py-4">
-                <span class="block font-mono text-[10px] font-medium tracking-[0.14em] text-ink-subtle uppercase">
-                  Categories
-                </span>
-                <p class="mt-1 font-serif text-4xl leading-none text-ink tabular-nums">
-                  {numFmt.format(mainCategoryCount)}
-                </p>
-              </div>
-              <div class="px-5 py-4">
-                <span class="block font-mono text-[10px] font-medium tracking-[0.14em] text-ink-subtle uppercase">
-                  Catalog Slots
-                </span>
-                <p class="mt-1 font-serif text-4xl leading-none text-ink tabular-nums">
-                  {numFmt.format(products.length)}
-                </p>
-              </div>
-            </div>
-
-            <ol class="divide-y divide-line px-5 py-2">
-              <li class="flex items-start gap-3 py-3">
-                <span class="mt-0.5 font-mono text-[11px] font-semibold text-ochre tabular-nums">01</span>
-                <div class="min-w-0">
-                  <p class="text-sm font-semibold text-ink">Filter &amp; Check MOQ</p>
-                  <p class="text-xs text-ink-muted">Switch between Specimen Grid and B2B Rate List.</p>
-                </div>
-              </li>
-              <li class="flex items-start gap-3 py-3">
-                <span class="mt-0.5 font-mono text-[11px] font-semibold text-ochre tabular-nums">02</span>
-                <div class="min-w-0">
-                  <p class="text-sm font-semibold text-ink">Tap WhatsApp on Any Item</p>
-                  <p class="text-xs text-ink-muted">Pre-fills product name, SKU, MOQ &amp; ₹ rate.</p>
-                </div>
-              </li>
-              <li class="flex items-start gap-3 py-3">
-                <span class="mt-0.5 font-mono text-[11px] font-semibold text-whatsapp tabular-nums">03</span>
-                <div class="min-w-0">
-                  <p class="text-sm font-semibold text-ink">Confirm Lot &amp; Dispatch</p>
-                  <p class="text-xs text-ink-muted">Direct wholesale quote with zero payment gateway.</p>
-                </div>
-              </li>
-            </ol>
-          </div>
+          <HeroClothes3D client:load items={heroGarments} staticSkus={staticSkus} />
         </div>
       </div>
     </div>

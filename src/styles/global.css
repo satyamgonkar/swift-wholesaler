@@ -405,6 +405,70 @@ html.dark .venom-btn-toggle::before {
   scrollbar-width: none;
 }
 
+/* ── Hero 3D Floating Clothes Showcase ───────────────────────────────────── */
+@keyframes sw-garment-sway {
+  0%, 100% {
+    transform: translateY(0px) rotateZ(-1.35deg);
+  }
+  50% {
+    transform: translateY(-9px) rotateZ(1.35deg);
+  }
+}
+
+@keyframes sw-shadow-breathe {
+  0%, 100% {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translateX(-50%) scaleX(0.84);
+    opacity: 0.2;
+  }
+}
+
+.hero-clothes-stage {
+  perspective: 1150px;
+  perspective-origin: 50% 42%;
+}
+
+.hero-clothes-rig {
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-clothes-slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(148px, 42vw, 198px);
+  transform-style: preserve-3d;
+  transition:
+    transform 760ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 640ms ease;
+  will-change: transform, opacity;
+}
+
+.hero-garment-float {
+  animation: sw-garment-sway 4.8s ease-in-out infinite;
+  transform-origin: 50% -18px;
+}
+
+.hero-garment-shadow {
+  animation: sw-shadow-breathe 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-garment-float,
+  .hero-garment-shadow {
+    animation: none !important;
+  }
+  .hero-clothes-rig,
+  .hero-clothes-slot {
+    transition-duration: 0.01ms !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

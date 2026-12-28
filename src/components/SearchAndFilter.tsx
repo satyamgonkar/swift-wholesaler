@@ -596,8 +596,8 @@ export default function SearchAndFilter({
         <div className="mt-12 space-y-20">
           {hierarchyGroups.map(({ category, products: mainItems, subcategories }, sectionIdx) => (
             <section key={category.slug} id={category.slug} className="scroll-mt-24">
-              <div className="mb-8 flex flex-col justify-between gap-2 border-b-2 border-line-strong pb-4 sm:flex-row sm:items-end">
-                <div className="min-w-0">
+              <div className="mb-8 flex flex-col items-center gap-2 border-b-2 border-line-strong pb-5 text-center">
+                <div className="flex min-w-0 flex-col items-center">
                   <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-ochre uppercase">
                     Category {String(sectionIdx + 1).padStart(2, '0')}
                   </span>
@@ -608,7 +608,7 @@ export default function SearchAndFilter({
                     <p className="mt-1.5 max-w-2xl text-sm text-ink-muted">{category.description}</p>
                   )}
                 </div>
-                <span className="inline-flex shrink-0 items-center self-start rounded-sm border border-line bg-surface px-3 py-1 font-mono text-[11px] font-semibold text-ink-muted tabular-nums sm:self-auto">
+                <span className="mt-1 inline-flex shrink-0 items-center rounded-sm border border-line bg-surface px-3 py-1 font-mono text-[11px] font-semibold text-ink-muted tabular-nums">
                   {countFmt.format(subcategories.length)} {subcategories.length === 1 ? 'subcategory' : 'subcategories'}
                   {' · '}
                   {countFmt.format(mainItems.length)} {mainItems.length === 1 ? 'item' : 'items'}
