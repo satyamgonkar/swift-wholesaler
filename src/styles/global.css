@@ -200,18 +200,31 @@ html.dark {
   will-change: transform, opacity;
 }
 
-/* ── Venom Buttons (Living Liquid-Ink Symbiote Hover System) ─────────────── */
+/* ── Venom + Magnetic Buttons (Liquid-Ink Symbiote Hover + Cursor Pull) ──── */
 @layer components {
 .venom-btn {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  --mag-lift: 0px;
+  --mag-scale: 1;
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  transform: translate3d(var(--mag-x), calc(var(--mag-y) + var(--mag-lift)), 0) scale(var(--mag-scale));
   transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 220ms ease,
     color 240ms ease;
   will-change: transform;
+}
+
+.venom-btn[data-magnetic-active="true"] {
+  transition:
+    transform 110ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    color 240ms ease;
 }
 
 .venom-btn::before {
@@ -248,7 +261,7 @@ html.dark {
 }
 
 .venom-btn:hover:not(:disabled) {
-  transform: translateY(-2px);
+  --mag-lift: -2px;
 }
 
 .venom-btn:hover:not(:disabled)::before {
@@ -261,7 +274,8 @@ html.dark {
 }
 
 .venom-btn:active:not(:disabled) {
-  transform: translateY(0.5px) scale(0.975);
+  --mag-lift: 0.5px;
+  --mag-scale: 0.975;
 }
 
 /* Primary Vat-Indigo / Obsidian Symbiote */
@@ -402,6 +416,9 @@ html.dark .venom-btn-toggle::before {
     transition-duration: 0.01ms !important;
   }
   .venom-btn:hover:not(:disabled) {
+    --mag-x: 0px;
+    --mag-y: 0px;
+    --mag-lift: 0px;
     transform: none;
   }
   *, *::before, *::after {

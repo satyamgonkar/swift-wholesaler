@@ -480,7 +480,7 @@ export default function SearchAndFilter({
           <button
             type="button"
             onClick={clearFilters}
-            className="venom-btn venom-btn-ghost mt-5 inline-flex h-10 items-center rounded-md px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="venom-btn venom-btn-ghost mt-5 inline-flex h-10 items-center rounded-full px-5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             Clear Search &amp; Filters
           </button>
@@ -567,7 +567,7 @@ export default function SearchAndFilter({
                         <div className="inline-flex items-center gap-2">
                           <a
                             href={href}
-                            className="venom-btn venom-btn-ghost inline-flex h-8 items-center rounded-sm px-2.5 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+                            className="venom-btn venom-btn-ghost inline-flex h-8 items-center rounded-full px-3 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
                           >
                             View
                           </a>
@@ -576,7 +576,7 @@ export default function SearchAndFilter({
                               href={waUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="venom-btn venom-btn-whatsapp inline-flex h-8 items-center gap-1.5 rounded-sm px-3 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+                              className="venom-btn venom-btn-whatsapp inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
                             >
                               <WhatsAppIcon />
                               WhatsApp
@@ -743,7 +743,7 @@ export function CatalogGridCard({ product, category, site, staticSkus }: CardPro
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="venom-btn venom-btn-whatsapp inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-md px-3 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="venom-btn venom-btn-whatsapp inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full px-4 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               <WhatsAppIcon />
               WhatsApp
@@ -755,7 +755,7 @@ export function CatalogGridCard({ product, category, site, staticSkus }: CardPro
           )}
           <a
             href={detailHref}
-            className="venom-btn venom-btn-ghost inline-flex h-10 items-center justify-center rounded-md px-3 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="venom-btn venom-btn-ghost inline-flex h-10 items-center justify-center rounded-full px-4 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             Details
           </a>

@@ -103,7 +103,7 @@ export default function DepthCarousel({
           type="button"
           onClick={goPrev}
           aria-label="Previous item"
-          className="venom-btn venom-btn-ghost absolute top-1/2 left-2 z-40 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:left-4 sm:h-11 sm:w-11"
+          className="venom-btn venom-btn-ghost absolute top-1/2 left-2 z-40 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:left-4 sm:h-11 sm:w-11"
         >
           <svg viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5" aria-hidden="true">
             <path
@@ -121,7 +121,7 @@ export default function DepthCarousel({
           type="button"
           onClick={goNext}
           aria-label="Next item"
-          className="venom-btn venom-btn-ghost absolute top-1/2 right-2 z-40 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:right-4 sm:h-11 sm:w-11"
+          className="venom-btn venom-btn-ghost absolute top-1/2 right-2 z-40 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:right-4 sm:h-11 sm:w-11"
         >
           <svg viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5" aria-hidden="true">
             <path
@@ -300,7 +300,7 @@ export default function DepthCarousel({
                         tabIndex={isActive ? 0 : -1}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="venom-btn venom-btn-whatsapp inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-md px-3 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                        className="venom-btn venom-btn-whatsapp inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full px-4 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                       >
                         <WhatsAppIcon />
                         WhatsApp
@@ -313,7 +313,7 @@ export default function DepthCarousel({
                     <a
                       href={detailHref}
                       tabIndex={isActive ? 0 : -1}
-                      className="venom-btn venom-btn-ghost inline-flex h-10 items-center justify-center rounded-md px-3 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                      className="venom-btn venom-btn-ghost inline-flex h-10 items-center justify-center rounded-full px-4 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                     >
                       Details
                     </a>

@@ -711,7 +711,7 @@ export default function AdminPanel() {
             <button
               type="submit"
               disabled={authSubmitting || Boolean(auth.backendError)}
-              className="venom-btn venom-btn-primary inline-flex h-11 w-full items-center justify-center rounded-md px-5 text-sm font-bold disabled:opacity-60"
+              className="venom-btn venom-btn-primary inline-flex h-11 w-full items-center justify-center rounded-full px-6 text-sm font-bold disabled:opacity-60"
             >
               {authSubmitting
                 ? 'Verifying…'
@@ -770,21 +770,21 @@ export default function AdminPanel() {
         <div className="flex flex-wrap items-center gap-2.5">
           <a
             href="/"
-            className="venom-btn venom-btn-ghost inline-flex h-10 items-center rounded-md px-4 text-sm font-semibold"
+            className="venom-btn venom-btn-ghost inline-flex h-10 items-center rounded-full px-5 text-sm font-semibold"
           >
             View Storefront →
           </a>
           <button
             type="button"
             onClick={openAddEditor}
-            className="venom-btn venom-btn-primary inline-flex h-10 items-center gap-1.5 rounded-md px-4 text-sm font-semibold"
+            className="venom-btn venom-btn-primary inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-sm font-semibold"
           >
             + Add Product
           </button>
           <button
             type="button"
             onClick={() => void handleLogout()}
-            className="venom-btn venom-btn-ghost inline-flex h-10 items-center rounded-md px-4 text-sm font-semibold"
+            className="venom-btn venom-btn-ghost inline-flex h-10 items-center rounded-full px-5 text-sm font-semibold"
           >
             Sign Out
           </button>
@@ -977,13 +977,13 @@ export default function AdminPanel() {
                               <button
                                 type="button"
                                 onClick={() => openEditEditor(product)}
-                                className="venom-btn venom-btn-primary inline-flex h-8 items-center rounded-sm px-3 text-xs font-semibold"
+                                className="venom-btn venom-btn-primary inline-flex h-8 items-center rounded-full px-3.5 text-xs font-semibold"
                               >
                                 {comp.isReady ? 'Edit' : 'Upload / Edit'}
                               </button>
                               <a
                                 href={`/product/?sku=${encodeURIComponent(product.sku)}`}
-                                className="venom-btn venom-btn-ghost inline-flex h-8 items-center rounded-sm px-2.5 text-xs font-semibold"
+                                className="venom-btn venom-btn-ghost inline-flex h-8 items-center rounded-full px-3 text-xs font-semibold"
                               >
                                 View
                               </a>
@@ -1115,7 +1115,7 @@ export default function AdminPanel() {
             <button
               type="submit"
               disabled={savingSettings}
-              className="venom-btn venom-btn-primary inline-flex h-11 items-center rounded-md px-6 text-sm font-semibold disabled:opacity-60"
+              className="venom-btn venom-btn-primary inline-flex h-11 items-center rounded-full px-7 text-sm font-semibold disabled:opacity-60"
             >
               {savingSettings ? 'Saving…' : 'Save Settings'}
             </button>
@@ -1202,7 +1202,7 @@ export default function AdminPanel() {
                         type="button"
                         disabled={uploadingPhoto}
                         onClick={() => fileInputRef.current?.click()}
-                        className="venom-btn venom-btn-primary inline-flex h-9 items-center rounded-md px-3.5 text-xs font-semibold disabled:opacity-60"
+                        className="venom-btn venom-btn-primary inline-flex h-9 items-center rounded-full px-4 text-xs font-semibold disabled:opacity-60"
                       >
                         {form.image ? 'Replace Photo' : 'Choose Photo'}
                       </button>
@@ -1515,14 +1515,14 @@ export default function AdminPanel() {
                 <button
                   type="button"
                   onClick={() => setEditorOpen(false)}
-                  className="venom-btn venom-btn-ghost inline-flex h-11 items-center rounded-md px-5 text-sm font-semibold"
+                  className="venom-btn venom-btn-ghost inline-flex h-11 items-center rounded-full px-6 text-sm font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingProduct || uploadingPhoto}
-                  className="venom-btn venom-btn-primary inline-flex h-11 items-center rounded-md px-6 text-sm font-semibold disabled:opacity-60"
+                  className="venom-btn venom-btn-primary inline-flex h-11 items-center rounded-full px-7 text-sm font-semibold disabled:opacity-60"
                 >
                   {savingProduct ? 'Saving…' : form.originalSku ? 'Save Changes' : 'Publish Product'}
                 </button>

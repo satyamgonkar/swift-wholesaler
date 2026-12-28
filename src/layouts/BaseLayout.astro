@@ -107,5 +107,80 @@ const fullTitle = title.includes(site.brandName) ? title : `${title} | ${site.br
 
     <Footer site={site} categories={categories} />
     <AgentationOverlay client:only="react" />
+
+    <!-- Delegated Magnetic Button Physics (fine pointers only, respects reduced motion) -->
+    <script is:inline>
+      (() => {
+        if (!window.matchMedia('(pointer: fine)').matches) return;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const MAX_X = 7;
+        const MAX_Y = 5;
+        let activeBtn = null;
+        let rafId = 0;
+        let pendingX = 0;
+        let pendingY = 0;
+
+        const release = (el) => {
+          if (!el) return;
+          el.removeAttribute('data-magnetic-active');
+          el.style.setProperty('--mag-x', '0px');
+          el.style.setProperty('--mag-y', '0px');
+        };
+
+        const flush = () => {
+          rafId = 0;
+          if (!activeBtn) return;
+          const rect = activeBtn.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return;
+          const relX = (pendingX - (rect.left + rect.width / 2)) / (rect.width / 2);
+          const relY = (pendingY - (rect.top + rect.height / 2)) / (rect.height / 2);
+          const tx = Math.max(-MAX_X, Math.min(MAX_X, relX * MAX_X));
+          const ty = Math.max(-MAX_Y, Math.min(MAX_Y, relY * MAX_Y));
+          activeBtn.style.setProperty('--mag-x', `${tx.toFixed(2)}px`);
+          activeBtn.style.setProperty('--mag-y', `${ty.toFixed(2)}px`);
+        };
+
+        document.addEventListener(
+          'pointermove',
+          (e) => {
+            if (reduceMotion.matches || e.pointerType === 'touch') {
+              if (activeBtn) {
+                release(activeBtn);
+                activeBtn = null;
+              }
+              return;
+            }
+            const target = e.target instanceof Element ? e.target.closest('.venom-btn') : null;
+            if (!target || target.hasAttribute('disabled')) {
+              if (activeBtn) {
+                release(activeBtn);
+                activeBtn = null;
+              }
+              return;
+            }
+            if (activeBtn !== target) {
+              if (activeBtn) release(activeBtn);
+              activeBtn = target;
+              activeBtn.setAttribute('data-magnetic-active', 'true');
+            }
+            pendingX = e.clientX;
+            pendingY = e.clientY;
+            if (!rafId) rafId = window.requestAnimationFrame(flush);
+          },
+          { passive: true },
+        );
+
+        document.addEventListener(
+          'pointerleave',
+          () => {
+            if (activeBtn) {
+              release(activeBtn);
+              activeBtn = null;
+            }
+          },
+          { passive: true },
+        );
+      })();
+    </script>
   </body>
 </html>
