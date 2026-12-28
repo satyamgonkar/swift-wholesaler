@@ -58,15 +58,15 @@ for (const file of files) {
   if (isNoIndexPage && !hasNoIndex) errors.push(`${rel}: expected noindex directive`);
   if (!isNoIndexPage && hasNoIndex) errors.push(`${rel}: public page unexpectedly marked noindex`);
 
-  // OpenGraph checks on public pages
+  // OpenGraph & Twitter checks on public pages
   if (!isNoIndexPage) {
-    for (const tag of ['og:title', 'og:description', 'og:url', 'og:type', 'og:locale', 'og:image']) {
+    for (const tag of ['og:site_name', 'og:title', 'og:description', 'og:url', 'og:type', 'og:locale', 'og:image']) {
       if (!new RegExp(`property="${tag}"`, 'i').test(html)) {
-        if (tag === 'og:image') warnings.push(`${rel}: missing ${tag} (add social share card image)`);
-        else errors.push(`${rel}: missing ${tag}`);
+        errors.push(`${rel}: missing ${tag}`);
       }
     }
     if (!/name="twitter:card"/i.test(html)) errors.push(`${rel}: missing twitter:card`);
+    if (!/name="twitter:image"/i.test(html)) errors.push(`${rel}: missing twitter:image`);
   }
 
   // Heading check (at most 1 h1; public static pages should have 1 h1)
