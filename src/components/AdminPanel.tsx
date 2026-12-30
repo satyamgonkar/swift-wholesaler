@@ -293,9 +293,11 @@ export default function AdminPanel() {
     void checkSession();
   }, [checkSession]);
 
-  // Escape key closes editor modal & warn before leaving with open edits
+  // Escape key closes editor modal, lock background scroll, & warn before leaving with open edits
   useEffect(() => {
     if (!editorOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setEditorOpen(false);
     };
@@ -305,6 +307,7 @@ export default function AdminPanel() {
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('beforeunload', onBeforeUnload);
     return () => {
+      document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('beforeunload', onBeforeUnload);
     };
@@ -1126,7 +1129,7 @@ export default function AdminPanel() {
       {/* Product Editor Modal */}
       {editorOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto overscroll-contain bg-ink/55 p-4 backdrop-blur-xs sm:p-6"
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto overscroll-contain bg-[#0d131d]/70 p-4 backdrop-blur-sm sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="editor-title"
@@ -1152,7 +1155,7 @@ export default function AdminPanel() {
             </div>
 
             <form onSubmit={handleSaveProduct} className="grid gap-6 p-5 sm:p-6 lg:grid-cols-12">
-              <div className="space-y-4 lg:col-span-7">
+              <div className="min-w-0 space-y-4 lg:col-span-7">
                 {formError && (
                   <div role="alert" aria-live="polite" className="rounded-md border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-medium text-red-700">
                     {formError}
@@ -1185,7 +1188,7 @@ export default function AdminPanel() {
                       onChange={(e) => void handlePhotoFile(e.target.files?.[0])}
                       className="hidden"
                     />
-                    <div className="flex-1">
+                    <div className="min-w-0 flex-1">
                       <p className="text-sm font-semibold text-ink">
                         {uploadingPhoto
                           ? 'Compressing & uploading to D1…'
@@ -1262,12 +1265,12 @@ export default function AdminPanel() {
                           value={newCategoryName}
                           onChange={(e) => setNewCategoryName(e.target.value)}
                           placeholder="Category name"
-                          className="h-10 flex-1 rounded-xl border border-line bg-canvas px-3 text-sm focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
+                          className="h-10 min-w-0 flex-1 rounded-xl border border-line bg-canvas px-3 text-sm focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
                         />
                         <button
                           type="button"
                           onClick={() => void handleAddCategory()}
-                          className="inline-flex h-10 items-center rounded-xl bg-brand px-3 text-xs font-semibold text-white"
+                          className="inline-flex h-10 shrink-0 items-center rounded-xl bg-brand px-3 text-xs font-semibold text-white"
                         >
                           Add
                         </button>
@@ -1305,26 +1308,27 @@ export default function AdminPanel() {
                   </div>
                 </div>
 
-                <div className="grid gap-3 rounded-xl border border-line bg-canvas p-4 sm:grid-cols-2">
-                  <div className="space-y-1 text-sm">
-                    <label htmlFor="editor-price" className="font-semibold text-ink">
+                <div className="grid gap-4 rounded-xl border border-line bg-canvas p-4 sm:grid-cols-2">
+                  <div className="flex min-w-0 flex-col justify-between gap-1.5 text-sm">
+                    <label htmlFor="editor-price" className="block leading-snug font-semibold text-ink">
                       Wholesale Price (₹/INR)
                     </label>
-                    <div className="flex gap-1.5">
+                    <div className="flex min-w-0 items-center gap-1.5">
                       <input
                         id="editor-price"
                         type="number"
                         min="0"
                         step="0.01"
+                        placeholder="Rate in ₹"
                         value={form.priceInr}
                         onChange={(e) => setForm({ ...form, priceInr: e.target.value })}
-                        className="h-10 flex-1 rounded-xl border border-line bg-surface px-3 font-mono text-sm focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
+                        className="h-10 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 font-mono text-sm text-ink tabular-nums placeholder:text-ink-subtle focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
                       />
                       <select
                         aria-label="Price unit"
                         value={form.priceUnit}
                         onChange={(e) => setForm({ ...form, priceUnit: e.target.value })}
-                        className="h-10 rounded-xl border border-line bg-surface px-2.5 text-xs font-medium"
+                        className="h-10 w-[76px] shrink-0 rounded-xl border border-line bg-surface px-2 text-xs font-medium text-ink focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
                       >
                         <option value="pc">/ pc</option>
                         <option value="set">/ set</option>
@@ -1334,25 +1338,26 @@ export default function AdminPanel() {
                     </div>
                   </div>
 
-                  <div className="space-y-1 text-sm">
-                    <label htmlFor="editor-moq" className="font-semibold text-ink">
+                  <div className="flex min-w-0 flex-col justify-between gap-1.5 text-sm">
+                    <label htmlFor="editor-moq" className="block leading-snug font-semibold text-ink">
                       MOQ (Minimum Order Qty)
                     </label>
-                    <div className="flex gap-1.5">
+                    <div className="flex min-w-0 items-center gap-1.5">
                       <input
                         id="editor-moq"
                         type="number"
                         min="1"
                         step="1"
+                        placeholder="Min qty"
                         value={form.moq}
                         onChange={(e) => setForm({ ...form, moq: e.target.value })}
-                        className="h-10 flex-1 rounded-xl border border-line bg-surface px-3 font-mono text-sm focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
+                        className="h-10 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 font-mono text-sm text-ink tabular-nums placeholder:text-ink-subtle focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
                       />
                       <select
                         aria-label="MOQ unit"
                         value={form.moqUnit}
                         onChange={(e) => setForm({ ...form, moqUnit: e.target.value })}
-                        className="h-10 rounded-xl border border-line bg-surface px-2.5 text-xs font-medium"
+                        className="h-10 w-[76px] shrink-0 rounded-xl border border-line bg-surface px-2 text-xs font-medium text-ink focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
                       >
                         <option value="pcs">pcs</option>
                         <option value="sets">sets</option>
@@ -1430,7 +1435,7 @@ export default function AdminPanel() {
                 </div>
               </div>
 
-              <div className="flex flex-col lg:col-span-5">
+              <div className="flex min-w-0 flex-col lg:col-span-5">
                 <div className="sticky top-6 rounded-2xl border border-line bg-canvas p-4">
                   <span className="mb-3 block text-[11px] font-bold tracking-[0.12em] text-ink-subtle uppercase">
                     Live Buyer Card Preview

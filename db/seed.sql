@@ -35,7 +35,7 @@ INSERT OR IGNORE INTO site_settings (
   'JK ENTERPRISES',
   'Wholesale thrift store supplying surplus clothes with transparent MOQ, ₹/INR rates, and one-tap WhatsApp ordering.',
   'Wholesale thrift store in Panipat, Haryana with all surplus clothes. Browse Women, Men & Kids lots, check MOQ & ₹/INR rates, and order on WhatsApp.',
-  'https://swiftwholesaler.example',
+  'https://jk-enterprise.pages.dev',
   '919215160786',
   '+91 92151 60786',
   'Alijulfikar40@gmail.com',

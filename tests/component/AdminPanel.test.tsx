@@ -87,13 +87,19 @@ describe('AdminPanel', () => {
 
     const dialog = screen.getByRole('dialog');
     expect(dialog).toBeInTheDocument();
+    expect(document.body.style.overflow).toBe('hidden');
+    expect(screen.getByLabelText('Wholesale Price (₹/INR)')).toHaveClass('min-w-0', 'flex-1');
+    expect(screen.getByLabelText('Price unit')).toHaveClass('shrink-0');
+    expect(screen.getByLabelText('MOQ (Minimum Order Qty)')).toHaveClass('min-w-0', 'flex-1');
+    expect(screen.getByLabelText('MOQ unit')).toHaveClass('shrink-0');
     const categorySelect = screen.getByLabelText('Category *');
     const optgroupLabels = Array.from(categorySelect.querySelectorAll('optgroup')).map((g) => g.label);
     expect(optgroupLabels).toEqual(['Women', 'Men', 'Kids']);
 
-    // Escape closes editor modal
+    // Escape closes editor modal and restores background scroll
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(document.body.style.overflow).toBe('');
 
     // Sign Out revokes session via /api/auth/logout and returns to login screen
     await user.click(screen.getByRole('button', { name: 'Sign Out' }));
