@@ -8,7 +8,7 @@ interface Props {
 
 const { site, categories } = Astro.props;
 const mainCategories = categories.filter((c) => !c.parent);
-const year = new Intl.DateTimeFormat('en-IN', { year: 'numeric' }).format(new Date());
+const year = '2027';
 ---
 
 <footer class="mt-20 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]">
