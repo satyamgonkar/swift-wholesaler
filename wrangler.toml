@@ -5,5 +5,5 @@ compatibility_date = "2026-04-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "swift-wholesaler-db"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "2db040d9-28e5-44b7-9515-d3a81a0ee889"
 migrations_dir = "db"
