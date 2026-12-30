@@ -4,6 +4,7 @@ import {
   buildSessionCookie,
   detectImageMimeFromMagicBytes,
   hashPassword,
+  isAuthorizedAdminEmail,
   isSameOrigin,
   parseCookie,
   SESSION_COOKIE_NAME,
@@ -111,5 +112,15 @@ describe('server auth & crypto helpers', () => {
     });
     expect(badPath.ok).toBe(true);
     if (badPath.ok) expect(badPath.value.imagePath).toBe('');
+  });
+
+  it('strictly authorizes only the configured store admin Gmail', () => {
+    expect(isAuthorizedAdminEmail('Alijulfikar40@gmail.com')).toBe(true);
+    expect(isAuthorizedAdminEmail('  alijulfikar40@gmail.com  ')).toBe(true);
+    expect(isAuthorizedAdminEmail('other@gmail.com')).toBe(false);
+    expect(isAuthorizedAdminEmail('admin@example.com')).toBe(false);
+    expect(isAuthorizedAdminEmail('')).toBe(false);
+    expect(isAuthorizedAdminEmail('custom@example.com', 'Custom@Example.com')).toBe(true);
+    expect(isAuthorizedAdminEmail('Alijulfikar40@gmail.com', 'other@example.com')).toBe(false);
   });
 });

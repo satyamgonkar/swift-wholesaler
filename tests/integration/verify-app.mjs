@@ -3,8 +3,10 @@ import { randomBytes, randomUUID, webcrypto } from 'node:crypto';
 import assert from 'node:assert/strict';
 
 const BASE = process.env.TEST_BASE_URL || 'http://127.0.0.1:8788';
-const testEmail = 'integration-check@swiftwholesaler.local';
-const testPassword = randomBytes(16).toString('base64url') + '!A1';
+const intruderEmail = 'integration-check@swiftwholesaler.local';
+const intruderPassword = randomBytes(16).toString('base64url') + '!A1';
+const authorizedTestEmail = process.env.TEST_ADMIN_EMAIL || '';
+const authorizedTestPassword = process.env.TEST_ADMIN_PASSWORD || '';
 
 // Quick reachability check so test fails cleanly with instructions if server isn't started
 try {
@@ -18,7 +20,7 @@ try {
 
 // Create temporary admin row directly in local D1
 const salt = randomBytes(16);
-const key = await webcrypto.subtle.importKey('raw', new TextEncoder().encode(testPassword), 'PBKDF2', false, ['deriveBits']);
+const key = await webcrypto.subtle.importKey('raw', new TextEncoder().encode(intruderPassword), 'PBKDF2', false, ['deriveBits']);
 const derived = new Uint8Array(await webcrypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 100_000, hash: 'SHA-256' }, key, 256));
 const hex = (b) => Array.from(b).map((x) => x.toString(16).padStart(2, '0')).join('');
 const hash = `pbkdf2_sha256$100000$${hex(salt)}$${hex(derived)}`;
@@ -30,7 +32,7 @@ const runSql = (sql) =>
     encoding: 'utf8',
   });
 
-runSql(`INSERT INTO admins (id, email, password_hash, role) VALUES ('${adminId}', '${testEmail}', '${hash}', 'admin');`);
+runSql(`INSERT INTO admins (id, email, password_hash, role) VALUES ('${adminId}', '${intruderEmail}', '${hash}', 'admin');`);
 
 try {
   // 1. Public HTML hygiene & SEO markers
@@ -75,28 +77,39 @@ try {
   assert.equal((await fetch(`${BASE}/api/admin/site`, { method: 'PUT', body: '{}' })).status, 401);
   console.log('✓ 4. Unauthenticated /api/admin/* calls blocked with 401');
 
-  // 5. Wrong password & cross-origin CSRF rejected
+  // 5. Unauthorized Gmail (even with valid D1 hash), wrong password & cross-origin CSRF rejected
+  const blockedEmailLogin = await fetch(`${BASE}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Origin: BASE },
+    body: JSON.stringify({ email: intruderEmail, password: intruderPassword }),
+  });
+  assert.equal(blockedEmailLogin.status, 401, 'Non-authorized Gmail MUST be rejected even with matching hash');
+
   const badLogin = await fetch(`${BASE}/api/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Origin: BASE },
-    body: JSON.stringify({ email: testEmail, password: 'wrong-password-123' }),
+    body: JSON.stringify({ email: 'Alijulfikar40@gmail.com', password: 'wrong-password-123' }),
   });
   assert.equal(badLogin.status, 401);
 
   const csrfLogin = await fetch(`${BASE}/api/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Origin: 'https://evil.example' },
-    body: JSON.stringify({ email: testEmail, password: testPassword }),
+    body: JSON.stringify({ email: 'Alijulfikar40@gmail.com', password: 'wrong-password-123' }),
   });
   assert.equal(csrfLogin.status, 403);
-  console.log('✓ 5. Wrong password (401) & cross-origin CSRF (403) blocked');
+  console.log('✓ 5. Unauthorized email (401), wrong password (401) & cross-origin CSRF (403) blocked');
 
-  // 6. Valid login issues HttpOnly session cookie
-  const goodLogin = await fetch(`${BASE}/api/auth/login`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Origin: BASE },
-    body: JSON.stringify({ email: testEmail, password: testPassword }),
-  });
+  if (!authorizedTestEmail || !authorizedTestPassword) {
+    console.log('↷ 6–9. Set TEST_ADMIN_EMAIL & TEST_ADMIN_PASSWORD in env to run authenticated CRUD/upload checks against the authorized admin.');
+    console.log('\n✓ All 5 unauthenticated & allowlist security checks passed.');
+  } else {
+    // 6. Valid login issues HttpOnly session cookie
+    const goodLogin = await fetch(`${BASE}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: BASE },
+      body: JSON.stringify({ email: authorizedTestEmail, password: authorizedTestPassword }),
+    });
   assert.equal(goodLogin.status, 200);
   const setCookie = goodLogin.headers.get('Set-Cookie') ?? '';
   assert.ok(setCookie.includes('sw_admin_session=') && setCookie.includes('HttpOnly') && setCookie.includes('SameSite=Lax'));
@@ -104,7 +117,7 @@ try {
 
   const me = await (await fetch(`${BASE}/api/auth/me`, { headers: { Cookie: cookiePair } })).json();
   assert.equal(me.authenticated, true);
-  assert.equal(me.admin.email, testEmail);
+  assert.equal(me.admin.email, authorizedTestEmail.trim().toLowerCase());
   console.log('✓ 6. Admin login issued HttpOnly SameSite=Lax cookie & /api/auth/me verified');
 
   // 7. Disguised SVG rejected (415) & real WebP uploaded to D1 (201)
@@ -191,7 +204,8 @@ try {
   assert.equal((await fetch(`${BASE}/api/admin/products`, { headers: { Cookie: cookiePair } })).status, 401);
   console.log('✓ 9. Logout revoked session cookie (old cookie returns 401)');
 
-  console.log('\n✓ All 9 integration checks passed.');
+    console.log('\n✓ All 9 integration checks passed.');
+  }
 } finally {
   runSql(`DELETE FROM admins WHERE id = '${adminId}';`);
   runSql(`DELETE FROM login_attempts;`);
