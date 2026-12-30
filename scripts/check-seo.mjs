@@ -104,11 +104,10 @@ for (const file of files) {
     errors.push(`${rel}: canonical URL points to localhost (${canonical})`);
   }
 
-  // Check public pages never leak Admin links outside Footer
+  // Check public pages never expose Admin links anywhere
   if (!isNoIndexPage) {
-    const beforeFooter = html.split('<footer')[0] ?? html;
-    if (beforeFooter.includes('href="/admin/"')) {
-      errors.push(`${rel}: public header/main contains /admin/ link`);
+    if (html.includes('href="/admin/"')) {
+      errors.push(`${rel}: public page contains /admin/ link`);
     }
   }
 }
@@ -146,6 +145,9 @@ if (fs.existsSync(headersPath)) {
   const headers = fs.readFileSync(headersPath, 'utf8');
   if (/localhost:4747|127\.0\.0\.1:4747/.test(headers)) {
     warnings.push('_headers allows localhost:4747 in connect-src (remove before live production deploy)');
+  }
+  if (/X-Robots-Tag:\s*noindex/i.test(headers)) {
+    warnings.push('_headers sends X-Robots-Tag: noindex (preview staging mode — remove before main domain launch)');
   }
 }
 

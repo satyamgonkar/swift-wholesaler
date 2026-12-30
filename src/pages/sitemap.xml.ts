@@ -13,6 +13,8 @@ export const GET: APIRoute = () => {
   const entries = [
     { path: '/', priority: '1.0', changefreq: 'weekly' },
     { path: '/about/', priority: '0.7', changefreq: 'monthly' },
+    { path: '/contact/', priority: '0.7', changefreq: 'monthly' },
+    { path: '/terms/', priority: '0.5', changefreq: 'monthly' },
     ...products.map((product) => ({
       path: `/products/${slugifySku(product.sku)}/`,
       priority: '0.8',

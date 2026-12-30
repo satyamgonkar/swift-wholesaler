@@ -1,0 +1,152 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import defaultSite from '@/data/site.json';
+import { buildGeneralWhatsappUrl } from '@/lib/whatsapp';
+import { buildBreadcrumbJsonLd, buildOrganizationJsonLd } from '@/lib/seo';
+import type { SiteConfig } from '@/lib/types';
+
+const site = defaultSite as SiteConfig;
+const whatsappUrl = buildGeneralWhatsappUrl(site);
+const telHref = `tel:+${site.whatsappNumber.replace(/\D/g, '')}`;
+
+const jsonLd = [
+  buildOrganizationJsonLd(site),
+  buildBreadcrumbJsonLd(site, [
+    { name: 'Home', path: '/' },
+    { name: 'Contact', path: '/contact/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title={`Contact ${site.brandName} — Panipat Wholesale Desk`}
+  description={`Contact ${site.brandName} in Panipat, Haryana for surplus clothing lots, MOQ quotes, bulk ₹/INR rates, and direct WhatsApp orders.`}
+  canonicalPath="/contact/"
+  jsonLd={jsonLd}
+>
+  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <span class="inline-flex rounded-sm border border-line bg-surface px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] text-ochre uppercase">
+      Wholesale Desk · Panipat
+    </span>
+    <h1 class="mt-4 font-serif text-4xl leading-[1.06] font-normal text-ink sm:text-5xl">
+      Talk directly to our wholesale desk.
+    </h1>
+    <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-[17px]">
+      Reach <span translate="no">{site.brandName}</span> for live surplus garment lots across Women, Men &amp; Kids, current MOQ minimums, bulk ₹/INR rates, and dispatch timings.
+    </p>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <!-- Primary Direct Contact Card -->
+      <div class="flex flex-col justify-between gap-6 rounded-lg border border-line bg-surface p-6">
+        <div>
+          <h2 class="font-display text-lg font-semibold text-ink">Direct Inquiry Channels</h2>
+          <p class="mt-1 text-xs text-ink-subtle">
+            Fastest response is on WhatsApp during business hours.
+          </p>
+
+          <dl class="mt-5 divide-y divide-line text-sm">
+            <div class="py-3">
+              <dt class="font-mono text-[10px] font-semibold tracking-[0.12em] text-ink-subtle uppercase">
+                Phone / WhatsApp
+              </dt>
+              <dd class="mt-1">
+                <a
+                  href={telHref}
+                  translate="no"
+                  class="font-mono text-sm font-semibold text-ink tabular-nums transition-colors duration-150 hover:text-brand hover:underline"
+                >
+                  {site.phoneDisplay}
+                </a>
+              </dd>
+            </div>
+
+            <div class="py-3">
+              <dt class="font-mono text-[10px] font-semibold tracking-[0.12em] text-ink-subtle uppercase">
+                Email
+              </dt>
+              <dd class="mt-1">
+                <a
+                  href={`mailto:${site.email}`}
+                  translate="no"
+                  class="break-all font-medium text-ink transition-colors duration-150 hover:text-brand hover:underline"
+                >
+                  {site.email}
+                </a>
+              </dd>
+            </div>
+
+            <div class="py-3">
+              <dt class="font-mono text-[10px] font-semibold tracking-[0.12em] text-ink-subtle uppercase">
+                Business Hours
+              </dt>
+              <dd class="mt-1 text-ink">{site.businessHours}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5">
+          {whatsappUrl && (
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="venom-btn venom-btn-whatsapp inline-flex h-11 flex-1 items-center justify-center rounded-full px-6 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              Chat on WhatsApp
+            </a>
+          )}
+          <a
+            href={telHref}
+            class="venom-btn venom-btn-ghost inline-flex h-11 items-center justify-center rounded-full px-5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            Call Now
+          </a>
+        </div>
+      </div>
+
+      <!-- Warehouse / Address Card -->
+      <div class="flex flex-col justify-between gap-6 rounded-lg border border-line bg-surface p-6">
+        <div>
+          <h2 class="font-display text-lg font-semibold text-ink">Warehouse Address</h2>
+          <p class="mt-1 text-xs text-ink-subtle">
+            Wholesale visits and dispatch pickups from Panipat, Haryana.
+          </p>
+
+          <dl class="mt-5 divide-y divide-line text-sm">
+            <div class="py-3">
+              <dt class="font-mono text-[10px] font-semibold tracking-[0.12em] text-ink-subtle uppercase">
+                Business Name
+              </dt>
+              <dd translate="no" class="mt-1 font-medium text-ink">{site.legalName}</dd>
+            </div>
+            <div class="py-3">
+              <dt class="font-mono text-[10px] font-semibold tracking-[0.12em] text-ink-subtle uppercase">
+                Address
+              </dt>
+              <dd class="mt-1 break-words leading-relaxed text-ink">{site.address}</dd>
+            </div>
+            <div class="py-3">
+              <dt class="font-mono text-[10px] font-semibold tracking-[0.12em] text-ink-subtle uppercase">
+                City
+              </dt>
+              <dd class="mt-1 text-ink">{site.city}</dd>
+            </div>
+            <div class="py-3">
+              <dt class="font-mono text-[10px] font-semibold tracking-[0.12em] text-ink-subtle uppercase">
+                GSTIN
+              </dt>
+              <dd translate="no" class="mt-1 font-mono text-xs text-ink">{site.gstin}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <a
+          href="/#categories"
+          class="venom-btn venom-btn-primary inline-flex h-11 items-center justify-center rounded-full px-6 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        >
+          Browse Catalog
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,66 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import defaultSite from '@/data/site.json';
+import { buildBreadcrumbJsonLd, buildOrganizationJsonLd } from '@/lib/seo';
+import type { SiteConfig } from '@/lib/types';
+
+const site = defaultSite as SiteConfig;
+
+const jsonLd = [
+  buildOrganizationJsonLd(site),
+  buildBreadcrumbJsonLd(site, [
+    { name: 'Home', path: '/' },
+    { name: 'Terms & Conditions', path: '/terms/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Terms & Conditions — Wholesale Policy"
+  description="Read wholesale Terms & Conditions for JK Enterprises in Panipat, including surplus stock ratios, MOQ, ₹/INR pricing, GST, and WhatsApp order confirmation."
+  canonicalPath="/terms/"
+  jsonLd={jsonLd}
+>
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <span class="inline-flex rounded-sm border border-line bg-surface px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] text-ochre uppercase">
+      Wholesale Policy · Panipat
+    </span>
+    <h1 class="mt-4 font-serif text-4xl leading-[1.06] font-normal text-ink sm:text-5xl">
+      Terms &amp; Conditions
+    </h1>
+    <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-[17px]">
+      Direct B2B trade terms applicable to all wholesale thrift and surplus garment inquiries with <span translate="no">{site.brandName}</span>.
+    </p>
+
+    <div class="mt-8 rounded-lg border border-line bg-surface p-6 sm:p-8">
+      <ul class="space-y-4 text-sm leading-relaxed text-ink-muted sm:text-base">
+        <li class="flex gap-3">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ochre" aria-hidden="true"></span>
+          <span>Wholesale B2B catalog only — no shopping cart, checkout, or online payment collection on the website.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ochre" aria-hidden="true"></span>
+          <span>All garments are wholesale thrift and surplus stock sold in assorted size and color ratios unless specified otherwise.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ochre" aria-hidden="true"></span>
+          <span>Prices (₹/INR), MOQ, applicable GST, and transport charges are final only when confirmed on WhatsApp before dispatch.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-whatsapp" aria-hidden="true"></span>
+          <span>Product photos, MOQ, and rates are published exclusively by our verified wholesale desk and remain subject to live stock availability.</span>
+        </li>
+      </ul>
+
+      <div class="mt-8 border-t border-line pt-6 text-sm text-ink-subtle">
+        Have questions about bulk lots or dispatch?{' '}
+        <a
+          href="/contact/"
+          class="font-medium text-ink underline decoration-line underline-offset-4 transition-colors duration-150 hover:text-brand hover:decoration-brand"
+        >
+          Contact our wholesale desk
+        </a>.
+      </div>
+    </div>
+  </section>
+</BaseLayout>
