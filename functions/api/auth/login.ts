@@ -5,6 +5,7 @@ import {
   clearLoginAttempts,
   generateSessionToken,
   getClientIp,
+  isAuthorizedAdminEmail,
   isSameOrigin,
   jsonResponse,
   recordFailedLogin,
@@ -42,12 +43,20 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     );
   }
 
-  const admin = await env.DB
-    .prepare('SELECT id, email, password_hash, role FROM admins WHERE email = ?')
-    .bind(email)
-    .first<{ id: string; email: string; password_hash: string; role: string }>();
+  const isAllowedEmail = isAuthorizedAdminEmail(email, env.ADMIN_ALLOWED_EMAIL);
+  const admin = isAllowedEmail
+    ? await env.DB
+        .prepare('SELECT id, email, password_hash, role FROM admins WHERE email = ?')
+        .bind(email)
+        .first<{ id: string; email: string; password_hash: string; role: string }>()
+    : null;
 
-  const isValid = admin && admin.role === 'admin' && (await verifyPassword(password, admin.password_hash));
+  const isValid =
+    isAllowedEmail &&
+    admin &&
+    admin.role === 'admin' &&
+    isAuthorizedAdminEmail(admin.email, env.ADMIN_ALLOWED_EMAIL) &&
+    (await verifyPassword(password, admin.password_hash));
 
   if (!isValid || !admin) {
     await recordFailedLogin(env.DB, email, ip);

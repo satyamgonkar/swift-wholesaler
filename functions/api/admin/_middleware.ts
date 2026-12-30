@@ -1,5 +1,10 @@
 import type { Env, FunctionData } from '../../_lib/types';
-import { getAuthenticatedSession, isSameOrigin, jsonResponse } from '../../_lib/security';
+import {
+  getAuthenticatedSession,
+  isAuthorizedAdminEmail,
+  isSameOrigin,
+  jsonResponse,
+} from '../../_lib/security';
 
 const MUTATING_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 
@@ -28,7 +33,7 @@ export const onRequest: PagesFunction<Env, string, FunctionData> = async ({
     );
   }
 
-  if (!session) {
+  if (!session || !isAuthorizedAdminEmail(session.admin.email, env.ADMIN_ALLOWED_EMAIL)) {
     return jsonResponse(
       { error: 'Admin authentication required.' },
       401,

@@ -3,6 +3,7 @@ import {
   buildSessionCookie,
   generateSessionToken,
   hashPassword,
+  isAuthorizedAdminEmail,
   isSameOrigin,
   jsonResponse,
   SESSION_TTL_SECONDS,
@@ -53,6 +54,13 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   }
   if (!email.includes('@') || email.length > 160) {
     return jsonResponse({ error: 'Enter a valid admin email.' }, 400);
+  }
+  if (!isAuthorizedAdminEmail(email, env.ADMIN_ALLOWED_EMAIL)) {
+    return jsonResponse(
+      { error: 'This email is not authorized for admin access.' },
+      403,
+      { 'Cache-Control': 'no-store' },
+    );
   }
   if (password.length < 10) {
     return jsonResponse({ error: 'Admin password must be at least 10 characters.' }, 400);

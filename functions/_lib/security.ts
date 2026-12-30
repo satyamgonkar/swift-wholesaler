@@ -2,6 +2,7 @@ import type { AuthenticatedAdmin } from './types';
 
 export const SESSION_COOKIE_NAME = 'sw_admin_session';
 export const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
+export const DEFAULT_ALLOWED_ADMIN_EMAIL = 'alijulfikar40@gmail.com';
 const PBKDF2_ITERATIONS = 100_000;
 const RATE_LIMIT_MAX_FAILURES = 5;
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 min
@@ -39,6 +40,13 @@ export function timingSafeEqualBytes(a: Uint8Array, b: Uint8Array): boolean {
 export function timingSafeEqualString(a: string, b: string): boolean {
   const enc = new TextEncoder();
   return timingSafeEqualBytes(enc.encode(a), enc.encode(b));
+}
+
+export function isAuthorizedAdminEmail(email: string, configuredAllowed?: string): boolean {
+  const allowed = (configuredAllowed?.trim() || DEFAULT_ALLOWED_ADMIN_EMAIL).toLowerCase();
+  const normalized = email.trim().toLowerCase();
+  if (!normalized || !allowed) return false;
+  return timingSafeEqualString(normalized, allowed);
 }
 
 export async function sha256Hex(input: string | ArrayBuffer | Uint8Array): Promise<string> {
