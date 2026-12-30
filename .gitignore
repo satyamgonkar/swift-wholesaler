@@ -6,3 +6,11 @@ dist/
 .env
 .env.*
 *.log
+
+# Local-only docs, agent rules, and tests (kept on disk, excluded from GitHub)
+.agents/
+AGENTS.md
+PRD.md
+SRS.md
+STRUCTURE.md
+tests/
