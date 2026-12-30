@@ -634,7 +634,7 @@ export default function AdminPanel() {
           <p className="mt-1.5 text-sm text-ink-muted">
             {mode === 'setup'
               ? 'One-time verified setup using your Cloudflare ADMIN_SETUP_KEY secret.'
-              : 'Sign in with verified admin credentials to add, edit, or delete wholesale products.'}
+              : 'Restricted access — only the authorized store Gmail account can sign in to manage products.'}
           </p>
 
           {auth.backendError && (
@@ -647,7 +647,7 @@ export default function AdminPanel() {
           {auth.setupRequired && !auth.setupEnabled && !auth.backendError && (
             <div className="mt-4 rounded-xl border border-line bg-canvas p-3.5 text-xs leading-relaxed text-ink-muted">
               <strong className="block font-semibold text-ink">No admin account exists yet</strong>
-              Run <code className="rounded bg-surface px-1 py-0.5 font-mono text-[11px]">npm run hash:admin -- admin@yourdomain.com "StrongPass123!"</code> and execute the printed SQL command against D1, then sign in below.
+              Run <code className="rounded bg-surface px-1 py-0.5 font-mono text-[11px]">npm run hash:admin</code> to add the authorized admin Gmail hash to Cloudflare D1, then sign in below.
             </div>
           )}
 
@@ -686,7 +686,7 @@ export default function AdminPanel() {
                 required
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
-                placeholder="admin@yourdomain.com…"
+                placeholder="Enter authorized admin Gmail…"
                 autoComplete="email"
                 spellCheck={false}
                 className="h-11 w-full rounded-md border border-line bg-canvas px-3.5 text-sm focus:border-brand focus:bg-surface focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand"
