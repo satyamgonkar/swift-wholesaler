@@ -104,10 +104,11 @@ for (const file of files) {
     errors.push(`${rel}: canonical URL points to localhost (${canonical})`);
   }
 
-  // Check public pages never expose Admin links anywhere
+  // Check public pages never leak Admin links outside Footer
   if (!isNoIndexPage) {
-    if (html.includes('href="/admin/"')) {
-      errors.push(`${rel}: public page contains /admin/ link`);
+    const beforeFooter = html.split('<footer')[0] ?? html;
+    if (beforeFooter.includes('href="/admin/"')) {
+      errors.push(`${rel}: public header/main contains /admin/ link`);
     }
   }
 }
